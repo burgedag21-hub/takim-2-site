@@ -4,118 +4,155 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kampüs Sağlık Asistanı · Takım 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #f0fdfa;
+      --border: #e2e8f0;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fef2f2;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      color: #0f172a;
-      min-height: 100vh;
-      display: flex;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#cbd5e1 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 48px 44px 36px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+    }
+
+    .pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 720px;
-      background-color: #ffffff;
-      border-radius: 20px;
-      padding: 40px 32px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e2e8f0;
-    }
-
-    .badge {
-      display: inline-block;
-      background-color: #dcfce7;
-      color: #166534;
-      font-size: 0.85rem;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #ccfbf1;
+      font-size: 0.82rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
     }
 
     h1 {
-      font-size: 2rem;
-      line-height: 1.25;
-      color: #0f172a;
-      margin-bottom: 16px;
+      font-size: 2.35rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.2;
     }
 
-    .intro {
-      font-size: 1.05rem;
-      line-height: 1.7;
-      color: #334155;
-      margin-bottom: 24px;
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 28px;
     }
 
-    .actions {
+    .btn-group {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
     }
 
     .btn {
-      display: inline-block;
-      text-decoration: none;
-      font-size: 1rem;
-      font-weight: 600;
-      padding: 13px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
       border-radius: 12px;
-      transition: background-color 0.2s ease, transform 0.15s ease;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
     }
 
     .btn-primary {
-      background-color: #0284c7;
+      background: var(--primary);
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
     }
 
     .btn-primary:hover {
-      background-color: #0369a1;
+      background: var(--primary-hover);
       transform: translateY(-1px);
     }
 
-    .btn-secondary {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      background-color: #e2e8f0;
-      transform: translateY(-1px);
+    .btn-outline:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
     }
 
-    .section {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 24px;
-      margin-bottom: 24px;
+    .content {
+      padding: 36px 44px;
+      display: grid;
+      gap: 36px;
     }
 
-    h2 {
-      font-size: 1.2rem;
-      color: #0f172a;
-      margin-bottom: 12px;
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
-    .video {
+    .video-frame {
       position: relative;
       padding-top: 56.25%;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
+      border: 1px solid var(--border);
       background: #0f172a;
     }
 
-    .video iframe {
+    .video-frame iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -123,86 +160,120 @@
       border: 0;
     }
 
-    .notes-list,
-    .team-list {
-      list-style: none;
+    .changelog-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.96rem;
+    }
+
+    .version-tag {
+      background: var(--text-main);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .team-grid {
       display: grid;
-      gap: 8px;
-      color: #334155;
-      font-size: 0.98rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .member {
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .member strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .member span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .disclaimer {
+      background: var(--accent-red-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 0.88rem;
       line-height: 1.5;
     }
 
-    .footer-notes {
-      display: grid;
-      gap: 6px;
-      font-size: 0.88rem;
+    .footer-meta {
+      text-align: center;
+      font-size: 0.84rem;
       color: #64748b;
+      padding-top: 8px;
     }
 
-    @media (max-width: 480px) {
-      .card {
-        padding: 28px 20px;
-      }
-
-      h1 {
-        font-size: 1.6rem;
-      }
+    @media (max-width: 600px) {
+      .hero, .content { padding: 28px 22px; }
+      h1 { font-size: 1.8rem; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">İlk Yardım &amp; Sağlık Rehberi</span>
-    <h1>Kampüs Sağlık Asistanı</h1>
-    <p class="intro">
-      Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren bir uygulama.
-      Teşhis koymaz, ilaç önermez; sizi doğru ilk yardıma ve sağlık birimine yönlendirir.
-    </p>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">
-        Uygulamayı aç
-      </a>
-      <a class="btn btn-secondary" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">
-        GitHub
-      </a>
-    </div>
-
-    <section class="section">
-      <h2>Short 1</h2>
-      <div class="video">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M"
-          title="Short 1"
-          allowfullscreen
-        ></iframe>
+  <div class="container">
+    <header class="hero">
+      <div class="pill">İlk Yardım &amp; Sağlık Rehberi · Takım 2</div>
+      <h1>Kampüs Sağlık Asistanı</h1>
+      <p class="subtitle">
+        Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren akıllı rehber.
+        Teşhis koymaz, ilaç önermez; sizi doğru ilk yardıma ve sağlık birimine yönlendirir.
+      </p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
+        <a class="btn btn-outline" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
       </div>
-    </section>
+    </header>
 
-    <section class="section">
-      <h2>Sürüm notları</h2>
-      <ul class="notes-list">
-        <li>11. hafta: Short 1 videosu eklendi.</li>
-      </ul>
-    </section>
+    <main class="content">
+      <section>
+        <div class="section-title">Tanıtım · Short 1</div>
+        <div class="video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" allowfullscreen></iframe>
+        </div>
+      </section>
 
-    <section class="section">
-      <h2>Takım</h2>
-      <ul class="team-list">
-        <li>Feyza Belinay Bögrek (Ürün sahibi)</li>
-        <li>Beren Doğan (İçerik yayın)</li>
-        <li>İsmet Baran Kargaoğlu (Teknik lider)</li>
-        <li>Sude Etyemez (Uygulama geliştiricisi)</li>
-        <li>Serhat Mazak (AI ve ölçüm)</li>
-        <li>Bürge Dağ (Web sayfası)</li>
-      </ul>
-    </section>
+      <section>
+        <div class="section-title">Sürüm Notları</div>
+        <div class="changelog-box">
+          <span class="version-tag">11. Hafta</span>
+          <span>Short 1 videosu eklendi.</span>
+        </div>
+      </section>
 
-    <div class="footer-notes">
-      <p>Bilgilendirme amaçlıdır; acil durumlarda 112 ve kampüs sağlık birimiyle iletişime geçin.</p>
-      <p>Bu bir ders projesidir; tüm veriler sentetiktir.</p>
-    </div>
-  </main>
+      <section>
+        <div class="section-title">Proje Ekibi</div>
+        <div class="team-grid">
+          <div class="member"><strong>Feyza Belinay Bögrek</strong><span>Ürün Sahibi</span></div>
+          <div class="member"><strong>Beren Doğan</strong><span>İçerik ve Yayın</span></div>
+          <div class="member"><strong>İsmet Baran Kargaoğlu</strong><span>Teknik Lider</span></div>
+          <div class="member"><strong>Sude Etyemez</strong><span>Uygulama Geliştiricisi</span></div>
+          <div class="member"><strong>Serhat Mazak</strong><span>AI ve Ölçüm</span></div>
+          <div class="member"><strong>Bürge Dağ</strong><span>Web Sayfası</span></div>
+        </div>
+      </section>
+
+      <div class="disclaimer">
+        <strong>Önemli Uyarı:</strong> Bilgilendirme amaçlıdır; acil durumlarda <strong>112</strong> ve kampüs sağlık birimiyle iletişime geçin. Bu bir ders projesidir; tüm veriler sentetiktir.
+      </div>
+    </main>
+  </div>
 </body>
 </html>
