@@ -6,107 +6,139 @@
   <title>Kampüs Sağlık Asistanı · Takım 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf9f6;
-      color: #1c1917;
-      line-height: 1.7;
-      padding: 56px 24px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(14, 165, 233, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.16), transparent 45%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 48px 20px;
+      line-height: 1.65;
     }
 
-    .page {
-      max-width: 740px;
+    .wrap {
+      max-width: 840px;
       margin: 0 auto;
+      display: grid;
+      gap: 24px;
     }
 
-    .kicker {
-      font-size: 0.82rem;
+    .panel {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 38px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #9f1239;
-      margin-bottom: 12px;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(125, 211, 252, 0.25);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
     }
 
     h1 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 2.9rem;
-      font-weight: 600;
+      font-size: 2.55rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       line-height: 1.15;
-      color: #1c1917;
-      margin-bottom: 18px;
-      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 10%, #93c5fd 55%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .summary {
-      font-size: 1.12rem;
-      color: #44403c;
-      margin-bottom: 32px;
+    .desc {
+      color: #cbd5e1;
+      font-size: 1.06rem;
+      max-width: 660px;
+      margin-bottom: 28px;
     }
 
-    .cta-row {
+    .cta-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid #e7e5e4;
+      gap: 12px;
     }
 
     .btn {
-      padding: 13px 26px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 14px;
+      font-weight: 700;
       font-size: 0.95rem;
-      font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-solid {
-      background: #1c1917;
-      color: #faf9f6;
+    .btn-main {
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.45);
     }
 
-    .btn-solid:hover {
-      background: #292524;
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -5px rgba(6, 182, 212, 0.65);
     }
 
     .btn-ghost {
-      background: transparent;
-      color: #1c1917;
-      border: 1px solid #d6d3d1;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .btn-ghost:hover {
-      background: #f5f5f4;
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-1px);
     }
 
-    section {
-      padding: 36px 0;
-      border-bottom: 1px solid #e7e5e4;
+    .sec-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #94a3b8;
+      margin-bottom: 16px;
     }
 
-    h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-      color: #1c1917;
-    }
-
-    .video-container {
+    .video-box {
       position: relative;
       padding-top: 56.25%;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-      background: #1c1917;
-      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #020617;
     }
 
-    .video-container iframe {
+    .video-box iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -114,88 +146,116 @@
       border: 0;
     }
 
-    .release-note {
-      font-size: 1rem;
-      color: #292524;
+    .note-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.96rem;
     }
 
-    .release-note strong {
-      color: #9f1239;
+    .week-badge {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
     }
 
-    .team-table {
-      width: 100%;
-      border-collapse: collapse;
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      list-style: none;
     }
 
-    .team-table tr {
-      border-bottom: 1px solid #f5f5f4;
+    .team-grid li {
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+      padding: 14px 16px;
     }
 
-    .team-table td {
-      padding: 10px 0;
-      font-size: 0.98rem;
+    .team-grid strong {
+      display: block;
+      font-size: 0.96rem;
+      color: #f8fafc;
     }
 
-    .team-table td:last-child {
-      text-align: right;
-      color: #78716c;
-      font-size: 0.9rem;
+    .team-grid span {
+      font-size: 0.84rem;
+      color: #94a3b8;
     }
 
-    footer {
-      padding-top: 28px;
+    .notice {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      color: #fecdd3;
       font-size: 0.88rem;
-      color: #78716c;
     }
+
+    .notice p + p { margin-top: 6px; color: #fda4af; }
 
     @media (max-width: 600px) {
-      h1 { font-size: 2.2rem; }
-      body { padding: 36px 18px; }
+      .panel { padding: 24px 20px; border-radius: 20px; }
+      h1 { font-size: 1.9rem; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="kicker">İlk Yardım &amp; Sağlık Rehberi · Takım 2</div>
-    <h1>Kampüs Sağlık Asistanı</h1>
-    <p class="summary">
-      Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren bir uygulama.
-      Teşhis koymaz, ilaç önermez; sizi doğru ilk yardıma ve sağlık birimine yönlendirir.
-    </p>
-    <div class="cta-row">
-      <a class="btn btn-solid" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
-      <a class="btn btn-ghost" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
+  <div class="wrap">
+    <header class="panel">
+      <div class="chip"><span class="dot"></span> İlk Yardım &amp; Sağlık Rehberi · Takım 2</div>
+      <h1>Kampüs Sağlık Asistanı</h1>
+      <p class="desc">
+        Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren bir uygulama.
+        Teşhis koymaz, ilaç önermez; sizi doğru ilk yardıma ve sağlık birimine yönlendirir.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-main" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
+        <a class="btn btn-ghost" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </header>
 
-    <section>
-      <h2>Short 1</h2>
-      <div class="video-container">
+    <main class="panel">
+      <div class="sec-label">Short 1</div>
+      <div class="video-box">
         <iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" allowfullscreen></iframe>
       </div>
-    </section>
+    </main>
 
-    <section>
-      <h2>Sürüm notları</h2>
-      <p class="release-note"><strong>11. hafta:</strong> Short 1 videosu eklendi.</p>
-    </section>
+    <section class="panel">
+      <div class="sec-label">Sürüm notları</div>
+      <div class="note-card">
+        <span class="week-badge">11. hafta</span>
+        <span>Short 1 videosu eklendi.</span>
+      </div>
 
-    <section>
-      <h2>Takım</h2>
-      <table class="team-table">
-        <tr><td>Feyza Belinay Bögrek</td><td>Ürün sahibi</td></tr>
-        <tr><td>Beren Doğan</td><td>İçerik yayın</td></tr>
-        <tr><td>İsmet Baran Kargaoğlu</td><td>Teknik lider</td></tr>
-        <tr><td>Sude Etyemez</td><td>Uygulama geliştiricisi</td></tr>
-        <tr><td>Serhat Mazak</td><td>AI ve ölçüm</td></tr>
-        <tr><td>Bürge Dağ</td><td>Web sayfası</td></tr>
-      </table>
-    </section>
+      <div class="sec-label" style="margin-top: 28px;">Takım</div>
+      <ul class="team-grid">
+        <li><strong>Feyza Belinay Bögrek</strong><span>Ürün sahibi</span></li>
+        <li><strong>Beren Doğan</strong><span>İçerik yayın</span></li>
+        <li><strong>İsmet Baran Kargaoğlu</strong><span>Teknik lider</span></li>
+        <li><strong>Sude Etyemez</strong><span>Uygulama geliştiricisi</span></li>
+        <li><strong>Serhat Mazak</strong><span>AI ve ölçüm</span></li>
+        <li><strong>Bürge Dağ</strong><span>Web sayfası</span></li>
+      </ul>
 
-    <footer>
-      <p>Bilgilendirme amaçlıdır; acil durumlarda 112 ve kampüs sağlık birimiyle iletişime geçin.</p>
-      <p>Bu bir ders projesidir; tüm veriler sentetiktir.</p>
-    </footer>
+      <div class="notice">
+        <p>Bilgilendirme amaçlıdır; acil durumlarda 112 ve kampüs sağlık birimiyle iletişime geçin.</p>
+        <p>Bu bir ders projesidir; tüm veriler sentetiktir.</p>
+      </div>
+    </section>
   </div>
 </body>
 </html>
