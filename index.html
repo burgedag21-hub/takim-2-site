@@ -24,7 +24,7 @@
     }
 
     .wrap {
-      max-width: 840px;
+      max-width: 880px;
       margin: 0 auto;
       display: grid;
       gap: 24px;
@@ -36,7 +36,7 @@
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 24px;
-      padding: 38px;
+      padding: 36px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
@@ -63,7 +63,7 @@
     }
 
     h1 {
-      font-size: 2.55rem;
+      font-size: 2.5rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -75,8 +75,8 @@
 
     .desc {
       color: #cbd5e1;
-      font-size: 1.06rem;
-      max-width: 660px;
+      font-size: 1.05rem;
+      max-width: 680px;
       margin-bottom: 28px;
     }
 
@@ -90,10 +90,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 13px 24px;
+      padding: 12px 22px;
       border-radius: 14px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
@@ -106,7 +106,17 @@
 
     .btn-main:hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px -5px rgba(6, 182, 212, 0.65);
+    }
+
+    .btn-apk {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    .btn-apk:hover {
+      background: rgba(16, 185, 129, 0.25);
+      transform: translateY(-1px);
     }
 
     .btn-ghost {
@@ -121,12 +131,70 @@
     }
 
     .sec-label {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.09em;
       color: #94a3b8;
       margin-bottom: 16px;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      font-size: 0.96rem;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .shots-grid img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #020617;
+      display: block;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .video-card h3 {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
     }
 
     .video-box {
@@ -146,16 +214,21 @@
       border: 0;
     }
 
+    .notes-stack {
+      display: grid;
+      gap: 10px;
+    }
+
     .note-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 16px 20px;
+      padding: 14px 18px;
       border-radius: 14px;
       background: rgba(30, 41, 59, 0.55);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: #e2e8f0;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .week-badge {
@@ -223,22 +296,57 @@
       </p>
       <div class="cta-group">
         <a class="btn btn-main" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
+        <a class="btn btn-apk" href="#apk" rel="noopener noreferrer">Android APK</a>
         <a class="btn btn-ghost" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </header>
 
+    <section class="panel">
+      <div class="sec-label">Nasıl kullanılır</div>
+      <ol class="steps-list">
+        <li><span class="step-num">1</span><span>Burkulma kartını bul</span></li>
+        <li><span class="step-num">2</span><span>Sağlık biriminin saatini öğren</span></li>
+        <li><span class="step-num">3</span><span>Sor ekranında soru sor</span></li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <div class="sec-label">Ekran görüntüleri</div>
+      <div class="shots-grid">
+        <img src="ekran-1.png" alt="Uygulama ekran görüntüsü 1" />
+        <img src="ekran-2.png" alt="Uygulama ekran görüntüsü 2" />
+      </div>
+    </section>
+
     <main class="panel">
-      <div class="sec-label">Short 1</div>
-      <div class="video-box">
-        <iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" allowfullscreen></iframe>
+      <div class="sec-label">Videolar</div>
+      <div class="videos-grid">
+        <div class="video-card">
+          <h3>Short 1</h3>
+          <div class="video-box">
+            <iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="video-card">
+          <h3>Short 2</h3>
+          <div class="video-box">
+            <iframe src="https://www.youtube-nocookie.com/embed/SHORT_2_ID" title="Short 2" allowfullscreen></iframe>
+          </div>
+        </div>
       </div>
     </main>
 
     <section class="panel">
       <div class="sec-label">Sürüm notları</div>
-      <div class="note-card">
-        <span class="week-badge">11. hafta</span>
-        <span>Short 1 videosu eklendi.</span>
+      <div class="notes-stack">
+        <div class="note-card">
+          <span class="week-badge">12. hafta</span>
+          <span>Ekran görüntüleri, Nasıl kullanılır bölümü, Short 2 ve Android APK butonu eklendi.</span>
+        </div>
+        <div class="note-card">
+          <span class="week-badge">11. hafta</span>
+          <span>Short 1 videosu eklendi.</span>
+        </div>
       </div>
 
       <div class="sec-label" style="margin-top: 28px;">Takım</div>
