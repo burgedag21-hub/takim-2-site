@@ -141,6 +141,41 @@
     .notice p + p { margin-top: 6px; color: #fda4af; }
     footer { text-align: center; color: #b89aa8; font-size: 0.82rem; padding-top: 8px; }
 
+    /* Kalp atışı (EKG) çizgisi */
+    .ecg { margin-top: 26px; padding: 6px 4px; border-radius: 14px; background: rgba(53, 22, 39, 0.4); border: 1px solid rgba(255, 241, 245, 0.08); position: relative; overflow: hidden; }
+    .ecg svg { display: block; width: 100%; height: 64px; }
+    .ecg path { fill: none; stroke: url(#ecgGrad); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: ecgDraw 3.6s linear infinite; filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.7)); }
+    .ecg .base { stroke: rgba(255, 241, 245, 0.07); stroke-dasharray: none; animation: none; filter: none; stroke-width: 1.5; }
+    .ecg-label { position: absolute; right: 14px; top: 8px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: #fb7185; display: flex; align-items: center; gap: 6px; }
+    .ecg-label i { width: 7px; height: 7px; border-radius: 50%; background: #fb7185; animation: beat 1.2s ease-in-out infinite; }
+    @keyframes ecgDraw { 0% { stroke-dashoffset: 1000; opacity: 1; } 70% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes beat { 0%, 100% { transform: scale(1); opacity: 0.7; } 20% { transform: scale(1.7); opacity: 1; } 40% { transform: scale(1); } 55% { transform: scale(1.4); } }
+
+    /* 112 kartında nabız halkası */
+    .ico { position: relative; }
+    .sos .ico { background: rgba(225, 29, 72, 0.3); border-color: rgba(251, 113, 133, 0.6); }
+    .sos .ico::after { content: ""; position: absolute; inset: -1px; border-radius: 10px; border: 2px solid #fb7185; animation: ring 1.8s ease-out infinite; }
+    @keyframes ring { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(2.1); opacity: 0; } }
+    .sos { border-color: rgba(251, 113, 133, 0.35); }
+
+    /* Adımlar sırayla yanar */
+    .steps-list li .step-num { animation: stepGlow 6s ease-in-out infinite; }
+    .steps-list li:nth-child(2) .step-num { animation-delay: 2s; }
+    .steps-list li:nth-child(3) .step-num { animation-delay: 4s; }
+    @keyframes stepGlow { 0%, 28%, 100% { background: rgba(244, 114, 182, 0.18); box-shadow: none; transform: scale(1); } 8%, 18% { background: linear-gradient(135deg, #e11d48, #f59e0b); color: #fff; box-shadow: 0 0 16px rgba(245, 158, 11, 0.6); transform: scale(1.15); } }
+
+    /* Kaydırınca beliren paneller */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .card { transition: transform 0.25s ease, border-color 0.25s ease; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(252, 211, 77, 0.35); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .ecg path { stroke-dashoffset: 0; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+
     @media (max-width: 720px) {
       .hero { grid-template-columns: 1fr; }
       .nav-links { display: none; }
@@ -187,6 +222,18 @@
         </div>
         <div class="hero-shot"><img src="ekran-1.png" alt="Uygulama ana ekranı" /></div>
       </div>
+      <div class="ecg" aria-hidden="true">
+        <span class="ecg-label"><i></i> CANLI</span>
+        <svg viewBox="0 0 600 64" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="ecgGrad" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#e11d48" /><stop offset="1" stop-color="#fcd34d" />
+            </linearGradient>
+          </defs>
+          <path class="base" d="M0 36 H600" />
+          <path pathLength="1000" d="M0 36 H110 L124 36 L134 12 L148 58 L160 20 L170 36 H290 L304 36 L314 12 L328 58 L340 20 L350 36 H470 L484 36 L494 12 L508 58 L520 20 L530 36 H600" />
+        </svg>
+      </div>
       <div class="facts">
         <div class="fact"><small>Sürüm</small><b>v0.4 · 13. hafta</b></div>
         <div class="fact"><small>Canlı</small><a href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">takim-2-ilk-yardim.expo.app</a></div>
@@ -213,7 +260,7 @@
       <div class="features">
         <div class="card"><span class="ico">🩹</span><h3>İlk yardım kartları</h3><p>Burkulmadan boğulmaya 10 temel durum için kısa, adım adım ve kaynaklı kartlar.</p></div>
         <div class="card"><span class="ico">💬</span><h3>Asistana sor</h3><p>Sorunu yaz; yapay zekâ yalnızca uygulamadaki kartlara dayanarak, numaralı adımlarla yanıt verir.</p></div>
-        <div class="card"><span class="ico">🚑</span><h3>Ciddi vakada 112</h3><p>Ağır belirtilerde asistan önce 112'yi aramanı söyler ve arama düğmesini gösterir.</p></div>
+        <div class="card sos"><span class="ico">🚑</span><h3>Ciddi vakada 112</h3><p>Ağır belirtilerde asistan önce 112'yi aramanı söyler ve arama düğmesini gösterir.</p></div>
         <div class="card"><span class="ico">🔗</span><h3>Benzer kartlar</h3><p>Her kartın altında Embedding Gemma 2 ile hesaplanan en yakın içerikler listelenir.</p></div>
         <div class="card"><span class="ico">🏥</span><h3>Sağlık birimi</h3><p>Çalışma saatleri ve konum tek ekranda; arama yapmadan önce onay istenir.</p></div>
         <div class="card"><span class="ico">♿</span><h3>Erişilebilirlik</h3><p>Büyük yazı modu, koyu mod ve ansiklopedik olmayan sade dil seçimi.</p></div>
@@ -312,10 +359,12 @@
       <div class="sec-label">Takım</div>
       <h2>Takım 2</h2>
       <ul class="team-grid">
-        <li><strong>Ad Soyad</strong><span>Rol</span></li>
-        <li><strong>Ad Soyad</strong><span>Rol</span></li>
-        <li><strong>Ad Soyad</strong><span>Rol</span></li>
-        <li><strong>Ad Soyad</strong><span>Rol</span></li>
+        <li><strong>Feyza Belinay Bögrek</strong><span>Ürün sahibi</span></li>
+        <li><strong>Beren Doğan</strong><span>İçerik ve yayın sorumlusu</span></li>
+        <li><strong>İsmet Baran Kargaoğlu</strong><span>Teknik lider</span></li>
+        <li><strong>Sude Etyemez</strong><span>Uygulama geliştiricisi</span></li>
+        <li><strong>Serhat Mazak</strong><span>AI ve ölçüm sorumlusu</span></li>
+        <li><strong>Bürge Dağ</strong><span>Web sayfası sorumlusu</span></li>
       </ul>
       <div class="notice">
         <p>Bu uygulama tıbbi tavsiye vermez ve profesyonel sağlık hizmetinin yerini tutmaz.</p>
@@ -325,5 +374,22 @@
 
     <footer>© 2026 Takım 2 · Kampüs Sağlık Asistanı</footer>
   </div>
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.wrap > .panel');
+      if (!('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('js');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el, i) {
+        el.classList.add('reveal');
+        if (i === 0) el.classList.add('in');
+        else io.observe(el);
+      });
+    })();
+  </script>
 </body>
 </html>
