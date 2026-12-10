@@ -170,7 +170,37 @@
     .card { transition: transform 0.25s ease, border-color 0.25s ease; }
     .card:hover { transform: translateY(-4px); border-color: rgba(252, 211, 77, 0.35); }
 
+    /* Açılış animasyonu */
+    #intro {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: #12080d;
+      background-image:
+        radial-gradient(circle at 20% 25%, rgba(225, 29, 72, 0.3), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(245, 158, 11, 0.22), transparent 45%);
+      animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards;
+    }
+    #intro .logo {
+      width: 76px; height: 76px; border-radius: 22px; display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; background: linear-gradient(135deg, #e11d48, #f59e0b);
+      box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6), 0 20px 50px -10px rgba(225, 29, 72, 0.6);
+      animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, logoPulse 1.4s ease-out 0.8s 1;
+    }
+    #intro .title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; animation: fadeUp 0.7s ease 0.5s both; }
+    #intro .sub { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #b89aa8; margin-top: -10px; animation: fadeUp 0.7s ease 0.7s both; }
+    #intro svg { width: min(320px, 70vw); height: 48px; }
+    #intro svg path { fill: none; stroke: url(#introGrad); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: introDraw 1.4s ease-in-out 0.6s forwards; filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.7)); }
+    @keyframes logoIn { from { opacity: 0; transform: scale(0.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+    @keyframes logoPulse { 0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.6), 0 20px 50px -10px rgba(225, 29, 72, 0.6); } 100% { box-shadow: 0 0 0 34px rgba(225, 29, 72, 0), 0 20px 50px -10px rgba(225, 29, 72, 0.6); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes introDraw { to { stroke-dashoffset: 0; } }
+    @keyframes introOut { 0% { opacity: 1; transform: none; visibility: visible; } 100% { opacity: 0; transform: scale(1.08); visibility: hidden; } }
+    @keyframes settle { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+    .wrap { animation: settle 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 2.5s both; }
+    .nav { animation: fadeUp 0.9s ease 2.6s both; }
+
     @media (prefers-reduced-motion: reduce) {
+      #intro { display: none; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .ecg path { stroke-dashoffset: 0; }
       .js .reveal { opacity: 1; transform: none; }
@@ -187,6 +217,19 @@
   </style>
 </head>
 <body>
+  <div id="intro" aria-hidden="true">
+    <div class="logo">✚</div>
+    <div class="title">Kampüs Sağlık Asistanı</div>
+    <div class="sub">Takım 2 · İlk yardım rehberi</div>
+    <svg viewBox="0 0 320 48" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="introGrad" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="#e11d48" /><stop offset="1" stop-color="#fcd34d" />
+        </linearGradient>
+      </defs>
+      <path pathLength="1000" d="M0 28 H90 L100 28 L108 8 L120 46 L130 16 L138 28 H200 L208 28 L214 14 L222 40 L230 22 L236 28 H320" />
+    </svg>
+  </div>
   <nav class="nav">
     <a class="brand" href="#top"><i>✚</i> Kampüs Sağlık Asistanı</a>
     <div class="nav-links">
