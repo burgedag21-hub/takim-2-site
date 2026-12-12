@@ -967,22 +967,6 @@
         v.innerHTML = '<button class="fc" type="button" aria-label="Videoyu oynat" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><i>▶</i></button><a class="yt" href="https://www.youtube.com/shorts/' + id + '" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>';
         v.querySelector('.fc').onclick = function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1'; f.title = 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; v.innerHTML = ''; v.appendChild(f); }; }); });
 
-      /* önce / sonra kaydırıcı */
-      T(function () {
-        var b = $('ba'), inp = b.querySelector('input'), drag = false;
-        function setP(p) { p = Math.max(5, Math.min(95, p)); b.style.setProperty('--p', p + '%'); inp.value = p; }
-        function setX(x) { var r = b.getBoundingClientRect(); setP((x - r.left) / r.width * 100); }
-        b.addEventListener('pointerdown', function (e) { drag = true; try { b.setPointerCapture(e.pointerId); } catch (_) { } setX(e.clientX); });
-        b.addEventListener('pointermove', function (e) { if (drag) setX(e.clientX); });
-        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { b.addEventListener(n, function () { drag = false; }); });
-        inp.addEventListener('input', function () { setP(+inp.value); });
-        if ('IntersectionObserver' in window) {
-          var o = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; o.disconnect(); var t0 = performance.now();
-            (function f(t) { var k = (t - t0) / 1800; if (k >= 1 || drag) return; setP(50 + Math.sin(k * Math.PI * 2) * 26); requestAnimationFrame(f); })(t0); }, { threshold: 0.6 });
-          o.observe(b);
-        }
-      });
-
       /* sayaç */
       T(function () { q('.bigno').forEach(function (b) { if (!('IntersectionObserver' in window)) return;
         var o = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; o.disconnect();
