@@ -7,7 +7,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("tema");if(!t&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <meta name="description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez. Takım 2 ders projesi.">
+  <meta name="theme-color" content="#140c0d">
+  <meta property="og:type" content="website"><meta property="og:title" content="Kampüs Sağlık Asistanı · Takım 2"><meta property="og:description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı.">
+  <meta property="og:url" content="https://burgedag21-hub.github.io/takim-2-site/"><meta property="og:image" content="https://burgedag21-hub.github.io/takim-2-site/og.png"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23dc2626'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kampüs Sağlık Asistanı","inLanguage":"tr","url":"https://burgedag21-hub.github.io/takim-2-site/","description":"Kampüs için ilk yardım asistanı (ders projesi)."}</script>
   <style>
     :root {
       --bg: #140c0d; --card: #1c1113; --line: #2c1d1f; --text: #f7f1f1; --muted: #bcaeaf; --soft: #d6cacb;
@@ -298,12 +306,111 @@
     html.present { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
     html.present #phint { display: block; }
     html.present .nav { display: none; }
-    html.present main > section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; padding: 48px 0; }
+    html.present .pg.on > section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; padding: 48px 0; }
     html.present .how { width: 100%; }
 
     @media (max-width: 800px) {
       .unit { grid-template-columns: 1fr; } .tl { grid-template-columns: 1fr; padding-left: 4px; } .tl::before { left: 12px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
       .tl li { padding: 0 0 0 36px; } .mch div { grid-template-columns: 1fr; gap: 4px; } .mch em { text-align: left; }
+    }
+
+
+    /* iki sayfa */
+    .pg { display: none; }
+    .pg.on { display: block; animation: pgIn 0.45s ease both; }
+    @keyframes pgIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .tabs { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+    .tab { font: inherit; font-size: 13px; font-weight: 700; padding: 7px 16px; border: 0; border-radius: 9px; background: transparent; color: var(--soft); cursor: pointer; transition: background 0.2s ease, color 0.2s ease; letter-spacing: -0.02em; white-space: nowrap; }
+    .tab:hover { color: var(--text); }
+    .tab.on { background: var(--red); color: #fff; }
+    .pnext { display: flex; justify-content: center; padding: 56px 0 8px; }
+    @media (max-width: 800px) { .brand .bt { display: none; } .tab { padding: 7px 11px; } .nav .btn { padding: 0 14px; } }
+
+
+    /* v7: görünüm */
+    .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: var(--red); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none; }
+    .skip:focus { left: 8px; }
+    .orb { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.26; pointer-events: none; z-index: -1; animation: drift 18s ease-in-out infinite alternate; }
+    .o1 { width: 420px; height: 420px; background: #dc2626; top: -120px; left: -100px; }
+    .o2 { width: 360px; height: 360px; background: #ff6b5b; bottom: -100px; right: -80px; animation-delay: -8s; }
+    @keyframes drift { to { transform: translate(60px, 80px) scale(1.15); } }
+    html[data-theme="light"] .orb { opacity: 0.1; }
+    .nav .box { transition: height 0.3s ease; } .nav.sc .box { height: 46px; } .nav.sc { box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+    .card { position: relative; }
+    .card::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0; transition: opacity 0.3s; background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 100, 85, 0.9), transparent 60%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+    .card:hover::after { opacity: 1; }
+    h2::after { content: ""; display: block; height: 3px; width: 48px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, #dc2626, #ff6b5b); transition: width 0.9s ease 0.2s; }
+    .js .rv h2::after { width: 0; } .js .rv.in h2::after { width: 48px; } .try h2::after, .demo h2::after { display: none; }
+    .js .rv { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .js .rv.in { opacity: 1; transform: none; }
+    .js .rv.in .card, .js .rv.in .team li, .js .rv.in .tl li, .js .rv.in .tech span { animation: up 0.6s ease backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+    .w { display: inline-block; animation: up 0.7s ease backwards; }
+    .hero .frame { transition: transform 0.25s ease; will-change: transform; }
+    @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    .try { position: relative; isolation: isolate; }
+    .try::before { content: ""; position: absolute; inset: -2px; border-radius: 28px; z-index: -1; background: conic-gradient(from var(--a), transparent 0 70%, #ffb4a8 85%, transparent); animation: spin 4s linear infinite; }
+    @keyframes spin { to { --a: 360deg; } }
+    #up { position: fixed; right: 16px; bottom: 16px; z-index: 55; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--red); color: #fff; font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: 0.3s; box-shadow: 0 10px 25px -8px rgba(220, 38, 38, 0.7); }
+    #up.on { opacity: 1; pointer-events: auto; transform: none; }
+    .rain { position: fixed; top: -30px; z-index: 250; font-size: 22px; color: #ef4444; animation: fall linear forwards; pointer-events: none; }
+    @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    /* ipucu */
+    [data-tip] { position: relative; cursor: help; }
+    [data-tip]::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%) translateY(4px); width: max-content; max-width: 230px; background: #000; color: #fff; font-size: 12px; font-weight: 500; line-height: 1.4; padding: 7px 10px; border-radius: 8px; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 20; white-space: normal; }
+    [data-tip]:hover::after, [data-tip]:focus::after { opacity: 1; transform: translateX(-50%); }
+    /* canlı uygulama + önce/sonra */
+    .live { display: grid; grid-template-columns: 320px 1fr; gap: 40px; align-items: center; }
+    .phone { width: 300px; height: 600px; border-radius: 38px; border: 9px solid #2a1a1c; background: #000; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(220, 38, 38, 0.35); margin: auto; }
+    .phone iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .ba { position: relative; height: 240px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); --p: 50%; }
+    .ba > div { position: absolute; inset: 0; padding: 26px 30px; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: 14.5px; }
+    .ba-l { background: #2a1215; } html[data-theme="light"] .ba-l { background: #fbe3e5; }
+    .ba-l p { max-width: 44%; color: var(--soft); }
+    .ba-r { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; clip-path: inset(0 0 0 var(--p)); padding-left: 56% !important; }
+    .ba-r ol { padding-left: 18px; }
+    .ba::after { content: "↔"; position: absolute; top: 50%; left: var(--p); width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #fff; color: #dc2626; display: flex; align-items: center; justify-content: center; font-weight: 800; pointer-events: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; z-index: 2; }
+    .mut { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    /* video kapağı */
+    .fc { position: absolute; inset: 0; border: 0; background: #0f0809 center / cover; cursor: pointer; }
+    .fc i { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 62px; height: 62px; border-radius: 50%; background: var(--red); color: #fff; font-style: normal; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.25); transition: transform 0.2s; }
+    .fc:hover i { transform: translate(-50%, -50%) scale(1.1); }
+    .yt { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-size: 11px; font-weight: 700; background: rgba(0, 0, 0, 0.65); color: #fff; padding: 5px 10px; border-radius: 99px; text-decoration: none; }
+    /* sayılar */
+    .bigno { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; margin: 12px 0 2px; } .bigno i { font-style: normal; color: var(--red); }
+    .mch.wait em { animation: blink 1.4s infinite; } .mch.wait .mtr i { width: 30% !important; animation: scan 1.6s ease-in-out infinite; }
+    @keyframes scan { 0% { margin-left: -30%; } 100% { margin-left: 100%; } }
+    .pp { margin-bottom: 22px; font-size: 13px; font-weight: 700; color: var(--soft); } .pp .mtr { margin-top: 8px; height: 10px; } .pp .mtr i { transition: none; }
+    /* değerlendirme */
+    .rate { margin-top: 22px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13.5px; }
+    #stars button, .th button { font: inherit; background: none; border: 0; cursor: pointer; font-size: 22px; color: var(--line); padding: 0 2px; transition: transform 0.15s; }
+    #stars button.on { color: #f59e0b; } #stars button:hover { transform: scale(1.2); } .th button { color: inherit; font-size: 20px; } .th button:hover { transform: scale(1.2); }
+    /* palet, yardım, erişilebilirlik */
+    #cmd, #help { position: fixed; inset: 0; z-index: 150; display: none; align-items: flex-start; justify-content: center; padding-top: 14vh; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(4px); }
+    #cmd.on, #help.on { display: flex; }
+    .cbox { width: min(520px, 92vw); background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+    #ci { width: 100%; padding: 16px 18px; font: inherit; font-size: 15px; background: transparent; border: 0; border-bottom: 1px solid var(--line); color: var(--text); outline: 0; }
+    #cl button { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 11px 18px; background: transparent; border: 0; color: var(--text); cursor: pointer; }
+    #cl button.on, #cl button:hover { background: var(--red); color: #fff; }
+    .hl { padding: 20px 22px; display: grid; gap: 10px; font-size: 14px; } .hl b { display: inline-block; min-width: 92px; color: var(--red); }
+    #aa { position: fixed; left: 16px; bottom: 16px; z-index: 55; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+    #apanel { position: fixed; left: 16px; bottom: 66px; z-index: 55; display: none; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 13px; gap: 10px; flex-direction: column; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    #apanel.on { display: flex; } #apanel .r { display: flex; gap: 8px; } #apanel button { font: inherit; font-weight: 700; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; }
+    html[data-contrast] { --muted: #f2e8e8; --soft: #fff; --line: #8a6065; --text: #fff; }
+    html[data-font="lexend"] body { font-family: 'Lexend', sans-serif; letter-spacing: 0; }
+    /* mobil alt menü */
+    .bnav { display: none; }
+    @media (max-width: 800px) {
+      .bnav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); gap: 8px; background: rgba(20, 12, 13, 0.94); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+      html[data-theme="light"] .bnav { background: rgba(251, 245, 245, 0.95); }
+      .bnav a, .bnav button { flex: 1; font: inherit; font-size: 12px; font-weight: 700; padding: 9px 0; border-radius: 10px; border: 0; background: transparent; color: var(--soft); text-align: center; text-decoration: none; cursor: pointer; }
+      .bnav .on { background: var(--red); color: #fff; } body { padding-bottom: 64px; } #up { bottom: 76px; } #aa { bottom: 76px; } #apanel { bottom: 126px; } .tabs { display: none; }
+      .live { grid-template-columns: 1fr; } .ba-l p { max-width: 50%; } .ba-r { padding-left: 52% !important; }
+    }
+    @media print {
+      .nav, #prog, #intro, .orb, #up, #aa, #apanel, .bnav, .phone, .video, .pnext, #phint, .qr, .rate, #cmd, #help, .tbtn { display: none !important; }
+      .pg, .pg.on { display: block !important; animation: none !important; } main, .rv { animation: none !important; opacity: 1 !important; transform: none !important; }
+      :root { --bg: #fff; --card: #fff; --line: #ddd; --text: #000; --muted: #333; --soft: #222; --tile: #eee; } body { background: #fff; color: #000; } .card, .unit, .quiz { break-inside: avoid; } section { padding-top: 24px; }
     }
 
     /* açılış animasyonu */
@@ -342,6 +449,14 @@
 <body>
   <div id="prog" aria-hidden="true"></div>
   <div id="phint">← → ile ilerle · Esc ile çık</div>
+  <a class="skip" href="#top">İçeriğe atla</a>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <button id="up" type="button" aria-label="Yukarı çık">↑</button>
+  <button id="aa" type="button" aria-label="Erişilebilirlik">Aa</button>
+  <div id="apanel"><b>Erişilebilirlik</b><div class="r"><button type="button" data-a="-">A−</button><button type="button" data-a="+">A+</button></div><label><input type="checkbox" id="hc"> Yüksek kontrast</label><label><input type="checkbox" id="lx"> Okunaklı yazı tipi</label></div>
+  <nav class="bnav" aria-label="Alt menü"><button data-pg="uygulama" class="on" type="button">Uygulama</button><button data-pg="proje" type="button">Proje</button><a href="#dene">Dene</a></nav>
+  <div id="cmd"><div class="cbox"><input id="ci" placeholder="Ara veya komut yaz… (örn. burkulma)" autocomplete="off"><div id="cl"></div></div></div>
+  <div id="help"><div class="cbox"><div class="hl"><div><b>Ctrl + K</b>Arama ve komutlar</div><div><b>P</b>Sunum modu</div><div><b>← →</b>Sunumda ilerle</div><div><b>?</b>Bu pencere</div><div><b>Esc</b>Kapat</div></div></div></div>
   <div id="intro" aria-hidden="true">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div>
     <div class="t">Kampüs Sağlık Asistanı</div>
@@ -351,13 +466,14 @@
 
   <nav class="nav">
     <div class="box">
-      <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>Kampüs Sağlık Asistanı</a>
-      <div class="links"><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl kullanılır</a><a href="#olcum">Ölçüm</a><a href="#videolar">Videolar</a><a href="#takim">Takım</a></div>
+      <a class="brand" href="#uygulama" data-pg="uygulama"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span><span class="bt">Kampüs Sağlık Asistanı</span></a>
+      <div class="tabs"><button class="tab on" data-pg="uygulama" type="button">Uygulama</button><button class="tab" data-pg="proje" type="button">Proje &amp; Ekip</button></div>
       <div class="nr"><button class="tbtn" id="theme" type="button" aria-label="Temayı değiştir">🌙</button><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a></div>
     </div>
   </nav>
 
   <main id="top" class="box">
+    <div class="pg on" id="pg-app">
     <section class="hero-sec">
       <div class="crumbs">Takım 2<i>›</i>Projeler<i>›</i>Kampüs Sağlık Asistanı</div>
       <div class="hero">
@@ -457,12 +573,6 @@
       </div>
     </section>
 
-    <section id="test">
-      <div class="label">Mini test</div>
-      <h2>İlk yardımı ne kadar biliyorsun?</h2>
-      <div class="quiz" id="quiz"></div>
-    </section>
-
     <section id="nasil">
       <div class="how">
         <div>
@@ -495,6 +605,55 @@
       </div>
     </section>
 
+    <section id="videolar">
+      <div class="label">Videolar</div>
+      <h2>İzleyin</h2>
+      <div class="videos">
+        <div class="video" data-yt="ojJh-AvQC1M"></div>
+        <div class="video" data-yt="LkYVSN-sEf8"></div>
+        <div class="video" data-yt="Fd38APkMliU"></div>
+      </div>
+    </section>
+
+    <section id="canli">
+      <div class="label">Canlı uygulama</div>
+      <h2>Burada hemen dene</h2>
+      <div class="live">
+        <div class="phone"><iframe src="https://takim-2-ilk-yardim.expo.app" title="Kampüs Sağlık Asistanı uygulaması" loading="lazy"></iframe></div>
+        <div><p class="txt">Gerçek uygulama telefon çerçevesinin içinde çalışıyor. Kartlara dokun, Soru Sor ekranını dene.</p><p class="mut">Açılmazsa tarayıcı çerçeveye izin vermiyor demektir; yeni sekmede aç.</p><div class="cta" style="margin-top:18px"><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Yeni sekmede aç</a></div></div>
+      </div>
+    </section>
+
+    <section id="onsonra">
+      <div class="label">Fark</div>
+      <h2>Panikte mi, asistanla mı?</h2>
+      <div class="ba" id="ba">
+        <div class="ba-l"><b>😰 Panikte</b><p>“Ne yapacağım? Bu normal mi? Kime sorsam?” Dakikalar geçer, yanlış müdahale riski artar.</p></div>
+        <div class="ba-r"><b>✅ Asistanla</b><ol><li>Hareketi bırak</li><li>Buzu bezle uygula</li><li>Gerekirse 112’yi ara</li></ol></div>
+        <input type="range" min="5" max="95" value="50" aria-label="Karşılaştırma kaydırıcısı">
+      </div>
+      <p class="mut">Kaydırıcıyı sağa sola çek.</p>
+    </section>
+
+    <section id="dene">
+      <div class="try">
+        <h2>Telefonunda dene</h2>
+        <p>Web’de hemen açılır. Android için APK’yı indir; iPhone’da Safari’de aç, Paylaş → Ana Ekrana Ekle.</p>
+        <div class="cta">
+          <a class="btn btn-white" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Web’de aç</a>
+          <a class="btn btn-line" href="https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
+          <a class="btn btn-line" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <div class="qr"><div id="qrbox"></div><span>Telefonunla okut,<br>uygulama açılsın</span></div>
+      </div>
+      <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2z" fill="#f59e0b"/><path d="M12 9v5M12 16.5v1.5" stroke="#1c1113" stroke-width="2" stroke-linecap="round"/></svg>Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.</div>
+      <div class="rate"><b>Uygulamayı değerlendir</b><span id="stars"><button type="button" aria-label="1 yıldız">★</button><button type="button" aria-label="2 yıldız">★</button><button type="button" aria-label="3 yıldız">★</button><button type="button" aria-label="4 yıldız">★</button><button type="button" aria-label="5 yıldız">★</button></span><span class="th"><button type="button" aria-label="Beğendim">👍</button><button type="button" aria-label="Beğenmedim">👎</button></span><span id="rtx" class="mut" style="margin:0"></span></div>
+    </section>
+
+    <div class="pnext"><button class="btn btn-red" data-pg="proje" type="button">Proje &amp; Ekip sayfasına geç →</button></div>
+    </div>
+
+    <div class="pg" id="pg-proje">
     <section>
       <div class="label">Nasıl yaptık</div>
       <h2>Arka planda</h2>
@@ -511,6 +670,7 @@
       <h2>Şimdiye kadar</h2>
       <div class="g3">
         <div class="card"><h3>~3 saniye</h3><p>Model karşılaştırmasıyla asistanın yanıt süresi 70 saniyeden yaklaşık 3 saniyeye indi.</p>
+          <div class="bigno"><span data-c="70">70</span> sn <i>→</i> <span data-c="3">3</span> sn</div>
           <div class="speed" id="speed">
             <div>Önce · 70 sn<span class="tr"><i style="--w:100%"></i></span></div>
             <div class="fast">Şimdi · ~3 sn<span class="tr"><i style="--w:5%"></i></span></div>
@@ -529,7 +689,7 @@
           <div><strong>–</strong>Model B ortalama puan (0–2)</div>
           <div><strong>–</strong>Ortalama yanıt süresi</div>
         </div>
-        <div class="mch" id="mch">
+        <div class="mch wait" id="mch">
           <div><span>Model A (0–2)</span><span class="mtr"><i data-k="a"></i></span><em data-v="a">–</em></div>
           <div><span>Model B (0–2)</span><span class="mtr"><i data-k="b"></i></span><em data-v="b">–</em></div>
           <div><span>Yanıt süresi (sn)</span><span class="mtr"><i data-k="sn"></i></span><em data-v="sn">–</em></div>
@@ -538,21 +698,17 @@
       </div>
     </section>
 
-    <section id="videolar">
-      <div class="label">Videolar</div>
-      <h2>İzleyin</h2>
-      <div class="videos">
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/LkYVSN-sEf8" title="Short 2" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Fd38APkMliU" title="Short 3" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-      </div>
+    <section id="test">
+      <div class="label">Mini test</div>
+      <h2>İlk yardımı ne kadar biliyorsun?</h2>
+      <div class="quiz" id="quiz"></div>
     </section>
 
     <section>
       <div class="label">Kullanılanlar</div>
       <h2>Teknolojiler</h2>
       <div class="tech">
-        <span>Expo · React Native</span><span>Expo Router (API route)</span><span>Yapay zekâ modeli</span><span>Agent Skill (SKILL.md)</span><span>Gömme modeli</span><span>EAS Hosting · EAS Build</span><span>GitHub Pages</span>
+        <span tabindex="0" data-tip="Mobil ve web uygulamayı tek kodla yapmayı sağlayan araç">Expo · React Native</span><span tabindex="0" data-tip="Sayfaları ve sunucu uç noktalarını dosya yapısıyla tanımlar">Expo Router (API route)</span><span tabindex="0" data-tip="Asistanın cevaplarını üreten yapay zekâ">Yapay zekâ modeli</span><span tabindex="0" data-tip="Asistanın uyacağı kuralların yazıldığı dosya">Agent Skill (SKILL.md)</span><span tabindex="0" data-tip="Metni sayıya çevirip benzer kartları bulur">Gömme modeli</span><span tabindex="0" data-tip="Expo’nun derleme ve barındırma hizmeti">EAS Hosting · EAS Build</span><span tabindex="0" data-tip="Siteyi ücretsiz yayınlayan GitHub hizmeti">GitHub Pages</span>
       </div>
     </section>
 
@@ -570,22 +726,9 @@
     </section>
 
     <section>
-      <div class="try">
-        <h2>Telefonunda dene</h2>
-        <p>Web’de hemen açılır. Android için APK’yı indir; iPhone’da Safari’de aç, Paylaş → Ana Ekrana Ekle.</p>
-        <div class="cta">
-          <a class="btn btn-white" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Web’de aç</a>
-          <a class="btn btn-line" href="https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
-          <a class="btn btn-line" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-        <div class="qr"><div id="qrbox"></div><span>Telefonunla okut,<br>uygulama açılsın</span></div>
-      </div>
-      <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2z" fill="#f59e0b"/><path d="M12 9v5M12 16.5v1.5" stroke="#1c1113" stroke-width="2" stroke-linecap="round"/></svg>Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.</div>
-    </section>
-
-    <section>
       <div class="label">Sürüm notları</div>
       <h2>Haftadan haftaya</h2>
+      <div class="pp">Proje ilerlemesi · 13 / 14 hafta<div class="mtr"><i style="width:93%"></i></div></div>
       <ol class="tl">
         <li><b>10. hafta</b><span>İlk ekranlar, 10 ilk yardım kartı, tanıtım sayfası.</span></li>
         <li><b>11. hafta</b><span>Soru Sor ekranı yayında, Short 1.</span></li>
@@ -593,12 +736,15 @@
         <li><b>13. hafta</b><span>Yeni ekranlar (Sağlık Birimi, Duyurular, ayarlar), ciddi vakalarda 112 uyarısı, Android APK güncellendi.</span></li>
       </ol>
     </section>
+
+    <div class="pnext"><button class="btn btn-dark" data-pg="uygulama" type="button">← Uygulama sayfasına dön</button></div>
+    </div>
   </main>
 
   <footer>
     <div class="box foot">
-      <span>Kampüs Sağlık Asistanı · Takım 2 · Bu bir ders projesidir; tüm veriler sentetiktir.</span>
-      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button></span>
+      <span>Kampüs Sağlık Asistanı · Takım 2 · Bu bir ders projesidir; tüm veriler sentetiktir.<span id="upd"></span></span>
+      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button> · <button class="plink" id="rd" type="button">🔊 Sesli oku</button></span>
     </div>
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -673,7 +819,7 @@
           var bar = document.querySelector('[data-k="' + k[0] + '"]');
           setTimeout(function () { bar.style.width = Math.min(100, v / k[1] * 100) + '%'; }, 300);
         });
-        if (any) $('mnote').textContent = 'Sonuçlar: 25 vaka üzerinde ortalama değerler.';
+        if (any) { $('mch').classList.remove('wait'); $('mnote').textContent = 'Sonuçlar: 25 vaka üzerinde ortalama değerler.'; }
       })();
 
       /* QR kod */
@@ -682,12 +828,13 @@
       else { document.querySelector('.qr').style.display = 'none'; }
 
       /* sunum modu */
-      var secs = function () { return Array.prototype.slice.call(document.querySelectorAll('main > section')); };
+      var secs = function () { return Array.prototype.slice.call(document.querySelectorAll('.pg.on > section')); };
       function cur() { var l = secs(), best = 0, bd = 1e9; l.forEach(function (e, i) { var d = Math.abs(e.getBoundingClientRect().top); if (d < bd) { bd = d; best = i; } }); return best; }
       function go(n) { var l = secs(); n = Math.max(0, Math.min(l.length - 1, n)); l[n].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       function toggle(on) { root.classList.toggle('present', on); if (on) go(cur()); }
       $('pbtn').addEventListener('click', function () { toggle(true); });
       document.addEventListener('keydown', function (e) {
+        if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
         if (e.key === 'p' || e.key === 'P') { if (!e.ctrlKey && !e.metaKey) toggle(!root.classList.contains('present')); return; }
         if (!root.classList.contains('present')) return;
         if (e.key === 'Escape') toggle(false);
@@ -755,6 +902,139 @@
           }, 800);
         });
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var pages = { uygulama: document.getElementById('pg-app'), proje: document.getElementById('pg-proje') };
+      var tabs = document.querySelectorAll('.tab,.bnav button');
+      function show(n, keep) {
+        Object.keys(pages).forEach(function (k) { pages[k].classList.toggle('on', k === n); });
+        tabs.forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-pg') === n); });
+        if (!keep) window.scrollTo(0, 0);
+      }
+      function route() {
+        var h = decodeURIComponent(location.hash.slice(1));
+        if (pages[h]) { show(h); return; }
+        var el = h && document.getElementById(h), pg = el && el.closest('.pg');
+        if (pg) { show(pg.id === 'pg-proje' ? 'proje' : 'uygulama', true); setTimeout(function () { el.scrollIntoView(); }, 30); return; }
+        show('uygulama', !!h);
+      }
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pg]'); if (!b) return;
+        e.preventDefault(); var n = b.getAttribute('data-pg');
+        if (location.hash.slice(1) === n) show(n); else location.hash = n;
+      });
+      window.addEventListener('hashchange', route); route();
+    })();
+  </script>
+  <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i); }, q = function (x, r) { return Array.prototype.slice.call((r || document).querySelectorAll(x)); }, root = document.documentElement;
+      var fine = matchMedia('(pointer:fine)').matches;
+      function T(f) { try { f(); } catch (e) { } }
+      root.classList.add('js');
+      var secs = q('.pg > section');
+      secs.forEach(function (s, i) { if (!s.id) s.id = 'b' + i; if (i) s.classList.add('rv'); });
+      q('.card,.team li,.tl li,.tech span').forEach(function (c) { c.style.setProperty('--i', Array.prototype.indexOf.call(c.parentNode.children, c)); });
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.08 });
+        q('.rv').forEach(function (s) { io.observe(s); });
+      } else { q('.rv').forEach(function (s) { s.classList.add('in'); }); }
+
+      /* menü gölgesi + yukarı çık */
+      T(function () { var nav = document.querySelector('.nav'), up = $('up');
+        function f() { nav.classList.toggle('sc', scrollY > 20); up.classList.toggle('on', scrollY > 600); }
+        addEventListener('scroll', f, { passive: true }); f(); up.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); }; });
+
+      /* başlık kelime kelime */
+      T(function () { var h = document.querySelector('h1'), w = h.textContent.trim().split(/\s+/); h.textContent = '';
+        w.forEach(function (x, i) { var s = document.createElement('span'); s.className = 'w'; s.style.animationDelay = (2.6 + i * 0.12) + 's'; s.textContent = x; h.appendChild(s); h.appendChild(document.createTextNode(' ')); }); });
+
+      /* eğilme, spot ışığı, manyetik düğme */
+      if (fine) {
+        T(function () { var f = document.querySelector('.hero .frame'), p = f.parentNode;
+          p.addEventListener('mousemove', function (e) { var r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; f.style.transform = 'perspective(800px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg)'; });
+          p.addEventListener('mouseleave', function () { f.style.transform = ''; }); });
+        document.addEventListener('mousemove', function (e) { var c = e.target.closest && e.target.closest('.card'); if (c) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); } });
+        q('.hero .btn,.try .btn').forEach(function (b) {
+          b.addEventListener('mousemove', function (e) { var r = b.getBoundingClientRect(); b.style.transform = 'translate(' + (e.clientX - r.left - r.width / 2) * 0.2 + 'px,' + (e.clientY - r.top - r.height / 2) * 0.3 + 'px)'; });
+          b.addEventListener('mouseleave', function () { b.style.transform = ''; }); });
+      }
+
+      /* video kapağı */
+      T(function () { q('.video[data-yt]').forEach(function (v) { var id = v.getAttribute('data-yt');
+        v.innerHTML = '<button class="fc" type="button" aria-label="Videoyu oynat" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><i>▶</i></button><a class="yt" href="https://www.youtube.com/shorts/' + id + '" target="_blank" rel="noopener noreferrer">YouTube’da aç ↗</a>';
+        v.querySelector('.fc').onclick = function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1'; f.title = 'Video'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; v.innerHTML = ''; v.appendChild(f); }; }); });
+
+      /* önce / sonra kaydırıcı */
+      T(function () { var b = $('ba'); b.querySelector('input').addEventListener('input', function (e) { b.style.setProperty('--p', e.target.value + '%'); }); });
+
+      /* sayaç */
+      T(function () { q('.bigno').forEach(function (b) { if (!('IntersectionObserver' in window)) return;
+        var o = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; o.disconnect();
+          q('[data-c]', b).forEach(function (n) { var to = +n.getAttribute('data-c'), t0 = performance.now(); (function f(t) { var p = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); }); }, { threshold: 0.5 }); o.observe(b); }); });
+
+      /* değerlendirme */
+      T(function () { var st = q('#stars button'), n0 = 0; try { n0 = +localStorage.getItem('puan') || 0; } catch (e) { }
+        function paint(n) { st.forEach(function (b, i) { b.classList.toggle('on', i < n); }); $('rtx').textContent = n ? 'Teşekkürler! ' + n + '/5 puan verdin. (Sadece bu tarayıcıda saklanır.)' : 'Yıldıza dokunarak puan ver.'; }
+        st.forEach(function (b, i) { b.onclick = function () { paint(i + 1); try { localStorage.setItem('puan', i + 1); } catch (e) { } }; }); paint(n0);
+        q('.th button').forEach(function (b) { b.onclick = function () { $('rtx').textContent = 'Geri bildirimin için teşekkürler!'; }; }); });
+
+      /* gizli sürpriz: logoya 5 tık */
+      T(function () { var c = 0, t; q('.brand .logo').forEach(function (l) { l.addEventListener('click', function () { c++; clearTimeout(t); t = setTimeout(function () { c = 0; }, 3000);
+        if (c >= 5) { c = 0; for (var i = 0; i < 34; i++) { (function (i) { var s = document.createElement('span'); s.className = 'rain'; s.textContent = i % 2 ? '❤' : '✚'; s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = (2 + Math.random() * 2.5) + 's'; s.style.animationDelay = Math.random() + 's'; document.body.appendChild(s); setTimeout(function () { s.remove(); }, 6000); })(i); } } }); }); });
+
+      /* son güncelleme */
+      T(function () { $('upd').textContent = ' · v0.4 · güncelleme: ' + new Date(document.lastModified).toLocaleDateString('tr-TR'); });
+
+      /* sesli oku */
+      function read() { var ss = window.speechSynthesis; if (!ss) return; if (ss.speaking) { ss.cancel(); return; }
+        var t = q('.pg.on > section').slice(0, 3).map(function (s) { return s.innerText; }).join('. ').slice(0, 1800), u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; ss.speak(u); }
+      T(function () { $('rd').onclick = read; });
+
+      /* komut paleti + yardım */
+      var cmd = $('cmd'), ci = $('ci'), cl = $('cl'), help = $('help'), sel = 0, cur = [];
+      var acts = [
+        { t: 'Temayı değiştir', f: function () { $('theme').click(); } },
+        { t: 'Sunum modunu aç / kapat', f: function () { $('pbtn').click(); } },
+        { t: 'Sayfayı sesli oku', f: read },
+        { t: 'Uygulamayı aç', f: function () { open('https://takim-2-ilk-yardim.expo.app', '_blank'); } },
+        { t: 'Klavye kısayolları', f: function () { help.classList.add('on'); } }];
+      function items(v) { v = v.toLocaleLowerCase('tr'); var r = [];
+        acts.forEach(function (a) { if (!v || a.t.toLocaleLowerCase('tr').indexOf(v) > -1) r.push({ t: '⚡ ' + a.t, f: a.f }); });
+        secs.forEach(function (s) { var h = s.querySelector('h2') || s.querySelector('h1'); if (!v || s.textContent.toLocaleLowerCase('tr').indexOf(v) > -1) r.push({ t: '📄 ' + h.textContent.trim(), f: function () { location.hash = s.id; } }); });
+        return r.slice(0, 8); }
+      function draw() { cl.innerHTML = ''; cur = items(ci.value); sel = 0;
+        cur.forEach(function (it, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = it.t; if (!i) b.className = 'on'; b.onclick = function () { cmd.classList.remove('on'); it.f(); }; cl.appendChild(b); }); }
+      function mark() { q('button', cl).forEach(function (b, i) { b.classList.toggle('on', i === sel); }); }
+      function openCmd() { cmd.classList.add('on'); ci.value = ''; draw(); ci.focus(); }
+      ci.addEventListener('input', draw);
+      ci.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { sel = Math.min(cur.length - 1, sel + 1); mark(); e.preventDefault(); }
+        else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); mark(); e.preventDefault(); }
+        else if (e.key === 'Enter' && cur[sel]) { cmd.classList.remove('on'); cur[sel].f(); } });
+      [cmd, help].forEach(function (o) { o.addEventListener('click', function (e) { if (e.target === o) o.classList.remove('on'); }); });
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); cmd.classList.contains('on') ? cmd.classList.remove('on') : openCmd(); return; }
+        if (e.key === 'Escape') { cmd.classList.remove('on'); help.classList.remove('on'); }
+        if (e.key === '?' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) help.classList.toggle('on'); });
+
+      /* erişilebilirlik */
+      T(function () { var A = {}; try { A = JSON.parse(localStorage.getItem('erisim') || '{}'); } catch (e) { }
+        function ap() { document.body.style.zoom = A.z || 1; if (A.c) root.setAttribute('data-contrast', ''); else root.removeAttribute('data-contrast'); root.setAttribute('data-font', A.f ? 'lexend' : ''); $('hc').checked = !!A.c; $('lx').checked = !!A.f; try { localStorage.setItem('erisim', JSON.stringify(A)); } catch (e) { } }
+        $('aa').onclick = function () { $('apanel').classList.toggle('on'); };
+        q('#apanel [data-a]').forEach(function (b) { b.onclick = function () { var z = (A.z || 1) + (b.getAttribute('data-a') === '+' ? 0.1 : -0.1); A.z = Math.max(0.9, Math.min(1.3, Math.round(z * 10) / 10)); ap(); }; });
+        $('hc').onchange = function () { A.c = this.checked; ap(); }; $('lx').onchange = function () { A.f = this.checked; ap(); }; ap(); });
+
+      /* kaydırarak sayfa değiştir (telefon) */
+      var sx = 0, sy = 0;
+      document.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      document.addEventListener('touchend', function (e) { if (e.target.closest && e.target.closest('input,.phone,.ba,.chat-body,.sw,.opts')) return;
+        var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 90 && Math.abs(dy) < 50) location.hash = dx < 0 ? 'proje' : 'uygulama'; }, { passive: true });
+
+      /* uygulama gibi kur (PWA) */
+      if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
     })();
   </script>
 </body>
