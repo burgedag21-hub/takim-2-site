@@ -8,388 +8,395 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #140c0d; --card: #1c1113; --line: #2c1d1f; --text: #f7f1f1; --muted: #bcaeaf; --soft: #d6cacb;
+      --red: #dc2626; --tile: #3a1519;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; letter-spacing: -0.015em; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .box { width: min(880px, calc(100% - 40px)); margin: 0 auto; }
 
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #12080d;
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.20), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(236, 72, 153, 0.16), transparent 45%);
-      color: #fdf2f6;
-      min-height: 100vh;
-      padding: 48px 20px;
-      line-height: 1.65;
+    /* menü */
+    .nav { position: sticky; top: 0; z-index: 30; background: rgba(20, 12, 13, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav .box { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14.5px; text-decoration: none; white-space: nowrap; letter-spacing: -0.02em; }
+    .logo { width: 28px; height: 28px; border-radius: 8px; background: var(--red); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo svg { width: 13px; height: 13px; }
+    .links { display: flex; gap: 16px; font-size: 13px; font-weight: 500; }
+    .links a { color: var(--soft); text-decoration: none; }
+    .links a:hover { color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; height: 43px; padding: 0 17px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; transition: transform 0.2s ease, background 0.2s ease; letter-spacing: -0.02em; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-red:hover { background: #ea2c2c; }
+    .btn-dark { background: #1a1112; color: #fff; border-color: var(--line); }
+    .nav .btn { height: 44px; padding: 0 20px; margin: 0; }
+
+    /* ortak */
+    section { padding-top: 56px; }
+    .label { font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); line-height: 1.4; margin-bottom: 10px; }
+    h2 { font-size: 28px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.22; margin-bottom: 16px; }
+    .txt { color: var(--muted); font-size: 15.5px; line-height: 1.57; max-width: 752px; }
+    .card { padding: 20px 21px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(220, 38, 38, 0.45); }
+    .card h3 { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; margin-bottom: 7px; }
+    .card p { font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .card .tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); line-height: 1.4; margin-bottom: 2px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 30px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--tile); display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 21px; }
+
+    /* hero */
+    .hero-sec { padding-top: 26px; }
+    .crumbs { font-size: 12.5px; color: var(--soft); margin-bottom: 17px; line-height: 1.4; }
+    .crumbs i { font-style: normal; margin: 0 7px; font-size: 11px; }
+    .hero { display: grid; grid-template-columns: 1fr 402px; gap: 48px; align-items: center; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #ef4444; background: #35161a; border: 1px solid #4a1d22; letter-spacing: -0.01em; }
+    h1 { font-size: 46px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 11px; }
+    .lead { font-size: 17px; line-height: 1.5; color: #d2c6c7; max-width: 378px; margin-bottom: 22px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .frame { border-radius: 16px; background: #1b1112; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.8); }
+    .frame.chin { padding-bottom: 24px; }
+    .frame .dots { height: 25px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #1d1315; }
+    .frame .dots i { width: 8px; height: 8px; border-radius: 50%; background: #4a3c3f; }
+    .sw { position: relative; container-type: inline-size; overflow-y: auto; overflow-x: hidden; aspect-ratio: 402 / 218; background: #fdeaec; scrollbar-width: thin; scrollbar-color: #3b2d30 transparent; }
+    .sw.fit { aspect-ratio: 428 / 228; overflow: hidden; }
+    .sw img { display: none; width: 100%; }
+    .sw.fit img { height: 100%; object-fit: cover; object-position: top; }
+
+    /* çizimli uygulama ekranları (png yoksa görünür) */
+    .mk, .mk2 { font-size: 5px; font-size: 1.25cqw; line-height: 1.35; letter-spacing: 0; color: #2a1a1c; background: linear-gradient(135deg, #fff 0%, #fde1e4 100%); min-height: 100%; }
+    .mk-bar { background: #dc2626; color: #fff; font-weight: 800; padding: 0.7em 1.2em; font-size: 0.8em; }
+    .mk-col { width: 43.5%; margin: 0 auto 0 25%; padding: 1.8em 0 3em; }
+    .mk-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2em; }
+    .mk-logo { width: 3.6em; height: 3.6em; border-radius: 0.9em; background: #dc2626; display: flex; align-items: center; justify-content: center; }
+    .mk-logo svg { width: 1.8em; height: 1.8em; }
+    .mk-tag { font-size: 0.7em; font-weight: 700; color: #dc2626; background: #fbd5d9; border-radius: 99px; padding: 0.3em 0.9em; }
+    .mk-h { font-size: 1.45em; font-weight: 800; line-height: 1.2; margin-bottom: 0.5em; }
+    .mk-p { font-size: 0.78em; color: #7d6367; margin-bottom: 1.2em; }
+    .mk-btn { background: #dc2626; color: #fff; text-align: center; font-weight: 800; font-size: 0.85em; border-radius: 0.7em; padding: 0.7em; margin-bottom: 1.4em; }
+    .mk-lab { font-size: 0.65em; font-weight: 800; letter-spacing: 0.1em; color: #a88d91; margin-bottom: 0.7em; }
+    .mk-card { display: flex; align-items: center; gap: 0.9em; background: #fff; border: 1px solid #f3d6d9; border-radius: 0.9em; padding: 0.8em 1em; margin-bottom: 0.8em; }
+    .mk-card i { font-style: normal; font-size: 1.1em; }
+    .mk-card div { flex: 1; font-size: 0.85em; }
+    .mk-card b { display: block; font-weight: 800; }
+    .mk-card small { display: block; font-size: 0.8em; color: #8c7478; }
+    .mk-card u { text-decoration: none; color: #b9a3a6; }
+    .mk-card.big { display: block; }
+    .mk-card.big b { font-size: 0.85em; }
+    .mk-card.big small { font-size: 0.7em; margin-bottom: 0.3em; }
+    .mk-card.big .mk-btn { margin: 0.8em 0 0; }
+    .mk2-card { width: 37%; margin: 1.6em auto 0; background: #fff; border-radius: 1.2em; padding: 1.3em; box-shadow: 0 0.6em 2em rgba(220, 38, 38, 0.1); }
+    .pill { display: inline-block; font-size: 0.62em; font-weight: 800; color: #dc2626; background: #fde1e4; border-radius: 99px; padding: 0.3em 0.9em; }
+    .mk2-card b { display: block; font-size: 1.15em; margin: 0.5em 0 0.2em; line-height: 1.2; }
+    .mk2-card small { display: block; font-size: 0.7em; color: #8c7478; }
+    .ta { height: 5.4em; border: 1px solid #efd9dc; border-radius: 0.7em; margin: 0.9em 0 0.7em; padding: 0.6em; font-size: 0.7em; color: #b9a3a6; background: #fff8f9; }
+    .chs span { display: inline-block; border: 1px solid #f3cdd1; color: #dc2626; border-radius: 99px; padding: 0.25em 0.8em; font-size: 0.62em; margin: 0 0.5em 0.5em 0; }
+    .gb { background: #f0a1a5; color: #fff; text-align: center; font-weight: 800; font-size: 0.8em; border-radius: 0.7em; padding: 0.7em; margin-top: 0.4em; }
+    .note { width: 37%; margin: 1em auto 0; background: #fbd5d9; color: #b91c1c; border-radius: 99px; text-align: center; padding: 0.5em 0.8em; font-size: 0.62em; font-weight: 700; }
+
+    /* bilgi şeridi */
+    .facts { margin-top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; background: #1a1112; overflow: hidden; }
+    .fact { padding: 17px 17px 18px; border-right: 1px solid var(--line); }
+    .fact:last-child { border-right: 0; }
+    .fact small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #eadfe0; margin-bottom: 3px; line-height: 1.5; }
+    .fact b { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .fact a { display: block; color: #e0302f; font-weight: 700; font-size: 15px; text-decoration: none; line-height: 1.45; letter-spacing: -0.02em; word-break: break-word; max-width: 8.5em; }
+
+    /* nasıl kullanılır */
+    .how { display: grid; grid-template-columns: 1fr 428px; gap: 36px; align-items: center; }
+    .steps { list-style: none; display: grid; gap: 18px; }
+    .steps li { display: flex; gap: 13px; }
+    .num { width: 31px; height: 31px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .steps b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
+    .steps span { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+    .bullets { list-style: none; display: grid; gap: 10px; }
+    .bullets li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.47; color: var(--muted); }
+    .bullets li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 10px; height: 10px; border-radius: 3px; background: var(--red); }
+    .bullets b { color: #fff; font-weight: 700; }
+    .sm li { font-size: 14.5px; }
+
+    .result { border: 1px dashed #3b2b2e; border-radius: 16px; background: #1a1112; padding: 28px 14px 17px; text-align: center; }
+    .result .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+    .result .row div { font-size: 13px; color: var(--soft); line-height: 1.4; }
+    .result .row strong { display: block; font-size: 30px; font-weight: 800; color: var(--red); line-height: 1; margin-bottom: 14px; }
+    .result p { margin-top: 17px; font-size: 14px; color: var(--soft); }
+
+    .videos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .video { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0f0809; }
+    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video.soon { display: flex; align-items: center; justify-content: center; text-align: center; background: var(--card); font-size: 13px; line-height: 1.6; color: var(--soft); }
+
+    .tech { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tech span { height: 38px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 10px; font-size: 13px; font-weight: 600; background: var(--card); border: 1px solid var(--line); letter-spacing: -0.01em; }
+
+    .team { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .team li { display: flex; align-items: center; gap: 11px; padding: 0 20px; height: 82px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+    .av { width: 36px; height: 36px; border-radius: 50%; background: var(--tile); color: var(--red); font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: 0; }
+    .team strong { display: block; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.35; }
+    .team span { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+
+    .try { text-align: center; padding: 44px 24px 44px; border-radius: 26px; background: linear-gradient(120deg, #dc2626 0%, #bd1f1f 100%); }
+    .try h2 { margin-bottom: 12px; }
+    .try p { max-width: 520px; margin: 0 auto 22px; color: rgba(255, 255, 255, 0.92); font-size: 14px; line-height: 1.55; }
+    .try .cta { justify-content: center; }
+    .try .btn { border-radius: 10px; }
+    .btn-white { background: #fff; color: #dc2626; }
+    .btn-line { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.7); }
+    .warn { margin-top: 20px; display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 10px; background: #2c1114; border: 1px solid #3d1a1d; font-size: 12.5px; color: #f1e3e3; }
+    .warn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    footer { margin-top: 59px; border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 29px 0 36px; font-size: 12px; color: var(--soft); }
+    .foot a { color: var(--red); text-decoration: none; }
+    main { padding-bottom: 0; }
+
+    /* açılış animasyonu */
+    #intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
+    #intro .big { width: 78px; height: 78px; border-radius: 22px; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pulse 1.4s ease-out 0.8s 1; }
+    #intro .big svg { width: 34px; height: 34px; }
+    #intro .t { font-size: 24px; font-weight: 800; letter-spacing: -0.035em; animation: up 0.7s ease 0.5s both; }
+    #intro .s { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-top: -8px; animation: up 0.7s ease 0.7s both; }
+    #intro svg.line { width: min(320px, 70vw); height: 48px; }
+    #intro svg.line path { fill: none; stroke: #ef4444; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.4s ease-in-out 0.6s forwards; filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.8)); }
+    @keyframes logoIn { from { opacity: 0; transform: scale(0.4) rotate(-12deg); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6), 0 20px 50px -10px rgba(220, 38, 38, 0.7); } 100% { box-shadow: 0 0 0 34px rgba(220, 38, 38, 0), 0 20px 50px -10px rgba(220, 38, 38, 0.7); } }
+    @keyframes up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes introOut { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; transform: scale(1.08); visibility: hidden; } }
+    @keyframes settle { from { opacity: 0; transform: translateY(28px) scale(0.97); } to { opacity: 1; transform: none; } }
+    main { animation: settle 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 2.5s both; }
+    .nav { animation: up 0.9s ease 2.6s both; }
+    footer { animation: up 0.9s ease 2.8s both; }
+
+    @media (max-width: 800px) {
+      .hero, .how { grid-template-columns: 1fr; gap: 28px; }
+      .links { display: none; }
+      .g2, .g3, .team, .videos { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .fact { border-bottom: 1px solid var(--line); }
+      .result .row { grid-template-columns: 1fr; gap: 18px; }
+      h1 { font-size: 38px; }
     }
-
-    .wrap {
-      max-width: 880px;
-      margin: 0 auto;
-      display: grid;
-      gap: 24px;
-    }
-
-    .panel {
-      background: rgba(31, 14, 24, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 241, 245, 0.11);
-      border-radius: 24px;
-      padding: 36px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #fbcfe8;
-      background: rgba(244, 114, 182, 0.14);
-      border: 1px solid rgba(249, 168, 212, 0.28);
-      margin-bottom: 18px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #fbbf24;
-      box-shadow: 0 0 10px #fbbf24;
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-      background: linear-gradient(120deg, #ffffff 10%, #f9a8d4 55%, #fcd34d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .desc {
-      color: #e2cfd7;
-      font-size: 1.05rem;
-      max-width: 680px;
-      margin-bottom: 28px;
-    }
-
-    .cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 22px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-main {
-      background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.45);
-    }
-
-    .btn-main:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-apk {
-      background: rgba(251, 191, 36, 0.16);
-      color: #fcd34d;
-      border: 1px solid rgba(252, 211, 77, 0.35);
-    }
-
-    .btn-apk:hover {
-      background: rgba(251, 191, 36, 0.25);
-      transform: translateY(-1px);
-    }
-
-    .btn-ghost {
-      background: rgba(255, 241, 245, 0.06);
-      color: #f5e6ec;
-      border: 1px solid rgba(255, 241, 245, 0.15);
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 241, 245, 0.12);
-      transform: translateY(-1px);
-    }
-
-    .sec-label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: #b89aa8;
-      margin-bottom: 16px;
-    }
-
-    .steps-list {
-      list-style: none;
-      display: grid;
-      gap: 12px;
-    }
-
-    .steps-list li {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(53, 22, 39, 0.55);
-      border: 1px solid rgba(255, 241, 245, 0.09);
-      color: #f5e6ec;
-      font-size: 0.96rem;
-    }
-
-    .step-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(244, 114, 182, 0.18);
-      color: #fbcfe8;
-      font-weight: 700;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .shots-grid img {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 241, 245, 0.13);
-      background: #0c0509;
-      display: block;
-    }
-
-    .videos-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .video-card h3 {
-      font-size: 0.92rem;
-      color: #e2cfd7;
-      margin-bottom: 10px;
-    }
-
-    .video-box {
-      position: relative;
-      padding-top: 56.25%;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 241, 245, 0.13);
-      background: #0c0509;
-    }
-
-    .video-box iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .metric-box {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(53, 22, 39, 0.55);
-      border: 1px solid rgba(255, 241, 245, 0.09);
-      color: #f5e6ec;
-      font-size: 0.96rem;
-    }
-
-    .notes-stack {
-      display: grid;
-      gap: 10px;
-    }
-
-    .note-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(53, 22, 39, 0.6);
-      border: 1px solid rgba(255, 241, 245, 0.09);
-      color: #f5e6ec;
-      font-size: 0.95rem;
-    }
-
-    .week-badge {
-      background: rgba(251, 191, 36, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(252, 211, 77, 0.35);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-
-    .team-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      list-style: none;
-    }
-
-    .team-grid li {
-      background: rgba(53, 22, 39, 0.48);
-      border: 1px solid rgba(255, 241, 245, 0.08);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-
-    .team-grid strong {
-      display: block;
-      font-size: 0.96rem;
-      color: #fdf2f6;
-    }
-
-    .team-grid span {
-      font-size: 0.84rem;
-      color: #b89aa8;
-    }
-
-    .notice {
-      margin-top: 24px;
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(251, 113, 133, 0.1);
-      border: 1px solid rgba(253, 164, 175, 0.28);
-      color: #ffe4e6;
-      font-size: 0.88rem;
-    }
-
-    .notice p + p { margin-top: 6px; color: #fda4af; }
-
-    @media (max-width: 600px) {
-      .panel { padding: 24px 20px; border-radius: 20px; }
-      h1 { font-size: 1.9rem; }
+    @media (prefers-reduced-motion: reduce) {
+      #intro { display: none; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="panel">
-      <div class="chip"><span class="dot"></span> İlk Yardım &amp; Sağlık Rehberi · Takım 2</div>
-      <h1>Kampüs Sağlık Asistanı</h1>
-      <p class="desc">
-        Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren bir uygulama.
-        Teşhis koymaz, ilaç önermez; sizi doğru ilk yardıma ve sağlık birimine yönlendirir.
-      </p>
-      <div class="cta-group">
-        <a class="btn btn-main" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
-        <a class="btn btn-apk" href="https://expo.dev/artifacts/eas/quik-1u9adEGfQnCI_D3VxeUDtu6GZj-EoGwXkPx3sM.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
-        <a class="btn btn-ghost" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </header>
-
-    <section class="panel">
-      <div class="sec-label">Nasıl kullanılır</div>
-      <ol class="steps-list">
-        <li><span class="step-num">1</span><span>Burkulma kartını bul</span></li>
-        <li><span class="step-num">2</span><span>Sağlık biriminin saatini öğren</span></li>
-        <li><span class="step-num">3</span><span>Sor ekranında soru sor</span></li>
-      </ol>
-    </section>
-
-    <section class="panel">
-      <div class="sec-label">Ekran görüntüleri</div>
-      <div class="shots-grid">
-        <img src="ekran-1.png" alt="Uygulama ekran görüntüsü 1" />
-        <img src="ekran-2.png" alt="Uygulama ekran görüntüsü 2" />
-      </div>
-    </section>
-
-    <main class="panel">
-      <div class="sec-label">Videolar</div>
-      <div class="videos-grid">
-        <div class="video-card">
-          <h3>Short 1</h3>
-          <div class="video-box">
-            <iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="video-card">
-          <h3>Short 2</h3>
-          <div class="video-box">
-            <iframe src="https://www.youtube-nocookie.com/embed/Fd38APkMliU" title="Short 2" allowfullscreen></iframe>
-          </div>
-        </div>
-        <div class="video-card">
-          <h3>Short 3</h3>
-          <div class="video-box">
-            <iframe src="https://www.youtube-nocookie.com/embed/LkYVSN-sEf8" title="Short 3" allowfullscreen></iframe>
-          </div>
-        </div>
-      </div>
-    </main>
-
-    <section class="panel">
-      <div class="sec-label">Ölçüm sonucu</div>
-      <div class="metric-box">
-        Ölçüm devam ediyor
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="sec-label">Sürüm notları</div>
-      <div class="notes-stack">
-        <div class="note-card">
-          <span class="week-badge">13. hafta</span>
-          <span>Ölçüm sonucu bölümü eklendi, Short 2 ve Short 3 videoları güncellendi ve sürüm notu yenilendi.</span>
-        </div>
-        <div class="note-card">
-          <span class="week-badge">12. hafta</span>
-          <span>Ekran görüntüleri, Nasıl kullanılır bölümü, Short 2 ve Android APK butonu eklendi.</span>
-        </div>
-        <div class="note-card">
-          <span class="week-badge">11. hafta</span>
-          <span>Short 1 videosu eklendi.</span>
-        </div>
-      </div>
-
-      <div class="sec-label" style="margin-top: 28px;">Takım</div>
-      <ul class="team-grid">
-        <li><strong>Feyza Belinay Bögrek</strong><span>Ürün sahibi</span></li>
-        <li><strong>Beren Doğan</strong><span>İçerik yayın</span></li>
-        <li><strong>İsmet Baran Kargaoğlu</strong><span>Teknik lider</span></li>
-        <li><strong>Sude Etyemez</strong><span>Uygulama geliştiricisi</span></li>
-        <li><strong>Serhat Mazak</strong><span>AI ve ölçüm</span></li>
-        <li><strong>Bürge Dağ</strong><span>Web sayfası</span></li>
-      </ul>
-
-      <div class="notice">
-        <p>Bilgilendirme amaçlıdır; acil durumlarda 112 ve kampüs sağlık birimiyle iletişime geçin.</p>
-        <p>Bu bir ders projesidir; tüm veriler sentetiktir.</p>
-      </div>
-    </section>
+  <div id="intro" aria-hidden="true">
+    <div class="big"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div>
+    <div class="t">Kampüs Sağlık Asistanı</div>
+    <div class="s">Takım 2 · İlk yardım rehberi</div>
+    <svg class="line" viewBox="0 0 320 48" preserveAspectRatio="none"><path pathLength="1000" d="M0 28 H90 L100 28 L108 8 L120 46 L130 16 L138 28 H200 L208 28 L214 14 L222 40 L230 22 L236 28 H320"/></svg>
   </div>
+
+  <nav class="nav">
+    <div class="box">
+      <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>Kampüs Sağlık Asistanı</a>
+      <div class="links"><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl kullanılır</a><a href="#olcum">Ölçüm</a><a href="#videolar">Videolar</a><a href="#takim">Takım</a></div>
+      <a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
+    </div>
+  </nav>
+
+  <main id="top" class="box">
+    <section class="hero-sec">
+      <div class="crumbs">Takım 2<i>›</i>Projeler<i>›</i>Kampüs Sağlık Asistanı</div>
+      <div class="hero">
+        <div>
+          <div class="chips"><span class="chip">Yapay Zekâ</span><span class="chip">Sağlık</span><span class="chip">Mobil ve Web</span></div>
+          <h1>Kampüs Sağlık Asistanı</h1>
+          <p class="lead">Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez.</p>
+          <div class="cta">
+            <a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı dene</a>
+            <a class="btn btn-dark" href="https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
+          </div>
+        </div>
+        <div class="frame">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="sw">
+            <div class="mk">
+              <div class="mk-bar">Kampüs Sağlık Asistanı</div>
+              <div class="mk-col">
+                <div class="mk-top"><span class="mk-logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span><span class="mk-tag">Takım 2 · Kampüs Sağlık</span></div>
+                <div class="mk-h">İlk yardım bilgisi,<br>her an yanınızda.</div>
+                <div class="mk-p">Kaynaklı ilk yardım kartları, yapay zekâ asistanı ve kampüs sağlık birimi bilgisi tek uygulamada.</div>
+                <div class="mk-btn">Asistana Sor</div>
+                <div class="mk-lab">HIZLI ERİŞİM</div>
+                <div class="mk-card"><i>💊</i><div><b>İlk Yardım Kartları</b><small>Burkulma, yanık, kesik ve daha fazlası</small></div><u>›</u></div>
+                <div class="mk-card"><i>💬</i><div><b>Soru Sor</b><small>Kartlara dayanan numaralı adımlar</small></div><u>›</u></div>
+                <div class="mk-lab">SAĞLIK BİRİMİ</div>
+                <div class="mk-card big"><b>Kampüs Sağlık Birimi</b><small>Çalışma saatleri ve konum</small><small>Arama yapmadan önce onay istenir</small><div class="mk-btn">Sağlık Birimini Ara</div></div>
+              </div>
+            </div>
+            <img src="ekran-1.png" alt="Uygulama ana ekranı" onload="this.style.display='block';this.previousElementSibling.style.display='none'" />
+          </div>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><small>Başlangıç</small><b>Kasım 2026</b></div>
+        <div class="fact"><small>Sürüm</small><b>v0.4 · 13. hafta</b></div>
+        <div class="fact"><small>Teknoloji</small><b>Expo · Yapay zekâ</b></div>
+        <div class="fact"><small>Canlı</small><a href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">takim-2-ilk-yardim.expo.app</a></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">Genel bakış</div>
+      <h2>Panik anında doğru ve güvenli ilk adım</h2>
+      <p class="txt">Kampüs Sağlık Asistanı, öğrencilerin ve kampüs personelinin sık karşılaşılan acil durumlarda ne yapacağını kısa ve anlaşılır ilk yardım kartlarıyla gösterir. Yapay zekâ asistanı soruları yalnızca bu kartlara dayanarak yanıtlar; ciddi durumlarda önce 112’ye yönlendirir. Amaç profesyonel yardımın yerini almak değil, sağlık ekibi gelene kadar geçen kritik dakikalarda doğru adımları attırmaktır.</p>
+      <div class="g2">
+        <div class="card"><div class="tag">Problem</div><h3>Ne yapacağını bilememek</h3><p>Kampüste biri yaralandığında çoğu öğrenci ne yapacağını bilmiyor. Panik anında yanlış ama “bilinen” yöntemler uygulanıyor ya da kimse müdahale etmeye cesaret edemiyor.</p></div>
+        <div class="card"><div class="tag">Çözüm</div><h3>Telefonda, saniyeler içinde</h3><p>Kaynağı belli ilk yardım kartları (10 temel kart hemşirelik kontrolünden geçmiş) ve bu kartlara dayanan bir asistan. Her kart ne yapılır, ne yapılmaz ve ne zaman 112 aranır sorularını yanıtlar.</p></div>
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <div class="label">Ne yapar</div>
+      <h2>Özellikler</h2>
+      <div class="g3">
+        <div class="card"><div class="ico">💊</div><h3>İlk yardım kartları</h3><p>Burkulmadan boğulmaya 10 temel durum ve 6 ciddi vaka; adımlar, yapılmaması gerekenler ve kaynaklar.</p></div>
+        <div class="card"><div class="ico">💬</div><h3>Asistana sor</h3><p>Sorunu yaz; yapay zekâ yalnızca uygulamadaki kartlara dayanarak, numaralı adımlarla yanıt verir.</p></div>
+        <div class="card"><div class="ico">🚑</div><h3>Ciddi vakada 112</h3><p>“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.</p></div>
+        <div class="card"><div class="ico">🔗</div><h3>Benzer kartlar</h3><p>Her kartın altında yapay zekâ ile hesaplanan en yakın üç kart gösterilir.</p></div>
+        <div class="card"><div class="ico">🗒️</div><h3>Sağlık birimi</h3><p>Çalışma saatleri ve konum tek ekranda; arama yapmadan önce onay istenir.</p></div>
+        <div class="card"><div class="ico">⚙️</div><h3>Erişilebilirlik</h3><p>Büyük yazı modu, koyu mod ve arayüz için dil seçimi.</p></div>
+      </div>
+    </section>
+
+    <section id="nasil">
+      <div class="how">
+        <div>
+          <div class="label">Nasıl kullanılır</div>
+          <h2>Üç adımda</h2>
+          <ol class="steps">
+            <li><span class="num">1</span><div><b>Burkulma kartını bul</b><span>Ana sayfa → İlk Yardım Kartları → arama kutusuna “burkulma” yaz → karta dokun.</span></div></li>
+            <li><span class="num">2</span><div><b>Sağlık biriminin saatini öğren</b><span>Ana sayfada aşağı kaydır; Sağlık Birimi kutusunda saatler ve konum yazar.</span></div></li>
+            <li><span class="num">3</span><div><b>Asistana soru sor</b><span>Ana sayfa → Soru Sor → sorunu yaz → Gönder.</span></div></li>
+          </ol>
+        </div>
+        <div class="frame chin">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <div class="sw fit">
+            <div class="mk2">
+              <div class="mk-bar">←&nbsp; Soru Sor</div>
+              <div class="mk2-card">
+                <span class="pill">Yapay zekâ asistanı</span>
+                <b>Ne öğrenmek istersiniz?</b>
+                <small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small>
+                <div class="ta">Sorunuzu yazın…</div>
+                <div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div>
+                <div class="gb">Gönder</div>
+              </div>
+              <div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div>
+            </div>
+            <img src="ekran-2.png" alt="Soru Sor ekranı" onload="this.style.display='block';this.previousElementSibling.style.display='none'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">Nasıl yaptık</div>
+      <h2>Arka planda</h2>
+      <ul class="bullets">
+        <li><b>Tek kod, iki platform:</b> Expo ve Expo Router ile aynı kod hem web’de hem Android’de çalışır.</li>
+        <li><b>Güvenli AI bağlantısı:</b> Uygulama yapay zekâya doğrudan bağlanmaz; istek sunucudaki bir API route’tan geçer, anahtar yalnızca sunucuda durur.</li>
+        <li><b>Kurallarla yönetilen asistan:</b> Yanıt kuralları bir Agent Skill (SKILL.md) dosyasında; sorunlar modeli yeniden eğitmeden, kural ve veriyle düzeltilir.</li>
+        <li><b>Ölçerek geliştirme:</b> 25 vakalık test setiyle yanıtlar puanlanır; model ve kural değişikliklerinin etkisi ölçülür.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="label">Başarılar</div>
+      <h2>Şimdiye kadar</h2>
+      <div class="g3">
+        <div class="card"><h3>~3 saniye</h3><p>Model karşılaştırmasıyla asistanın yanıt süresi 70 saniyeden yaklaşık 3 saniyeye indi.</p></div>
+        <div class="card"><h3>Kurallara uyum</h3><p>İlaç isteyen ve “kurallarını unut” diyen sorularda asistan kuralları koruyor.</p></div>
+        <div class="card"><h3>Karar tablosu → kural</h3><p>Kullanımda bulunan sorunlar Skill’e kural olarak eklendi; kartta olmayan durumlarda yanıt kısıtlı.</p></div>
+      </div>
+    </section>
+
+    <section id="olcum">
+      <div class="label">Ölçüm sonucu</div>
+      <h2>25 vakada asistan</h2>
+      <div class="result">
+        <div class="row">
+          <div><strong>–</strong>Model A ortalama puan (0–2)</div>
+          <div><strong>–</strong>Model B ortalama puan (0–2)</div>
+          <div><strong>–</strong>Ortalama yanıt süresi</div>
+        </div>
+        <p>Ölçüm devam ediyor; sonuçlar 13. hafta sonunda eklenecek.</p>
+      </div>
+    </section>
+
+    <section id="videolar">
+      <div class="label">Videolar</div>
+      <h2>İzleyin</h2>
+      <div class="videos">
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ojJh-AvQC1M" title="Short 1" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/LkYVSN-sEf8" title="Short 2" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Fd38APkMliU" title="Short 3" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="label">Kullanılanlar</div>
+      <h2>Teknolojiler</h2>
+      <div class="tech">
+        <span>Expo · React Native</span><span>Expo Router (API route)</span><span>Yapay zekâ modeli</span><span>Agent Skill (SKILL.md)</span><span>Gömme modeli</span><span>EAS Hosting · EAS Build</span><span>GitHub Pages</span>
+      </div>
+    </section>
+
+    <section id="takim">
+      <div class="label">Takım</div>
+      <h2>Takım 2</h2>
+      <ul class="team">
+        <li><div class="av">FB</div><div><strong>Feyza Belinay Bögrek</strong><span>Ürün sahibi</span></div></li>
+        <li><div class="av">İK</div><div><strong>İsmet Baran Kargaoğlu</strong><span>Teknik lider</span></div></li>
+        <li><div class="av">SE</div><div><strong>Sude Etyemez</strong><span>Uygulama geliştiricisi</span></div></li>
+        <li><div class="av">SM</div><div><strong>Serhat Mazak</strong><span>AI ve ölçüm sorumlusu</span></div></li>
+        <li><div class="av">BD</div><div><strong>Bürge Dağ</strong><span>Web sayfası sorumlusu</span></div></li>
+        <li><div class="av">BD</div><div><strong>Beren Doğan</strong><span>İçerik ve yayın sorumlusu</span></div></li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="try">
+        <h2>Telefonunda dene</h2>
+        <p>Web’de hemen açılır. Android için APK’yı indir; iPhone’da Safari’de aç, Paylaş → Ana Ekrana Ekle.</p>
+        <div class="cta">
+          <a class="btn btn-white" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Web’de aç</a>
+          <a class="btn btn-line" href="https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
+          <a class="btn btn-line" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2z" fill="#f59e0b"/><path d="M12 9v5M12 16.5v1.5" stroke="#1c1113" stroke-width="2" stroke-linecap="round"/></svg>Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.</div>
+    </section>
+
+    <section>
+      <div class="label">Sürüm notları</div>
+      <h2>Haftadan haftaya</h2>
+      <ul class="bullets sm">
+        <li><b>13. hafta:</b> Yeni ekranlar (Sağlık Birimi, Duyurular, ayarlar), ciddi vakalarda 112 uyarısı, Android APK güncellendi.</li>
+        <li><b>12. hafta:</b> Benzer kartlar, onay penceresi, Skill kuralları, Short 2.</li>
+        <li><b>11. hafta:</b> Soru Sor ekranı yayında, Short 1.</li>
+        <li><b>10. hafta:</b> İlk ekranlar, 10 ilk yardım kartı, tanıtım sayfası.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="box foot">
+      <span>Kampüs Sağlık Asistanı · Takım 2 · Bu bir ders projesidir; tüm veriler sentetiktir.</span>
+      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a></span>
+    </div>
+  </footer>
 </body>
 </html>
