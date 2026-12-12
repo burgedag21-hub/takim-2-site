@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <style>
     :root {
       --bg: #140c0d; --card: #1c1113; --line: #2c1d1f; --text: #f7f1f1; --muted: #bcaeaf; --soft: #d6cacb;
@@ -208,6 +209,103 @@
 
     @media (max-width: 800px) { .demo { grid-template-columns: 1fr; } }
 
+
+    /* tema düğmesi + açık tema */
+    .nr { display: flex; align-items: center; gap: 10px; }
+    .tbtn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.2s ease; }
+    .tbtn:hover { transform: rotate(18deg) scale(1.08); }
+    html[data-theme="light"] { --bg: #fbf5f5; --card: #ffffff; --line: #ead8da; --text: #261719; --muted: #6e5a5d; --soft: #4b393c; --tile: #fde1e4; }
+    html[data-theme="light"] .nav { background: rgba(251, 245, 245, 0.92); }
+    html[data-theme="light"] .facts, html[data-theme="light"] .result, html[data-theme="light"] .chat, html[data-theme="light"] .frame, html[data-theme="light"] .btn-dark, html[data-theme="light"] .unit, html[data-theme="light"] .quiz { background: #fff; }
+    html[data-theme="light"] .frame .dots { background: #f3e6e8; }
+    html[data-theme="light"] .frame .dots i { background: #d9c4c7; }
+    html[data-theme="light"] .btn-dark { color: #261719; }
+    html[data-theme="light"] .lead { color: #5a4649; }
+    html[data-theme="light"] .chip { background: #fde1e4; border-color: #f6c3c8; }
+    html[data-theme="light"] .fact small { color: #4b393c; }
+    html[data-theme="light"] .bullets b, html[data-theme="light"] .steps b { color: #261719; }
+    html[data-theme="light"] .q.on { background: #fde8ea; }
+    html[data-theme="light"] .dont { color: #8f1d1d; }
+    html[data-theme="light"] .when { background: #faf1f2; }
+    html[data-theme="light"] .warn { background: #fdecee; border-color: #f4c4c9; color: #5a2024; }
+    html[data-theme="light"] .result { border-color: #e2c7ca; }
+    html[data-theme="light"] .speed .tr, html[data-theme="light"] .mtr { background: #f1e2e4; }
+    html[data-theme="light"] #intro { --bg: #140c0d; --text: #f7f1f1; --muted: #bcaeaf; color: #f7f1f1; }
+
+    /* sağlık birimi */
+    .unit { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 18px; background: #1a1112; overflow: hidden; }
+    .uinfo { padding: 26px 26px 22px; }
+    .st { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 800; background: rgba(34, 197, 94, 0.14); color: #4ade80; margin-bottom: 14px; }
+    .st i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: blink 1.4s infinite; }
+    .st.off { background: rgba(220, 38, 38, 0.16); color: #f87171; }
+    html[data-theme="light"] .st { color: #15803d; } html[data-theme="light"] .st.off { color: #b91c1c; }
+    .uinfo h3 { font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
+    .uinfo p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .hrs { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
+    .hrs li { display: flex; justify-content: space-between; font-size: 13.5px; padding: 9px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+    .hrs li.today { border-color: var(--red); }
+    .hrs span { color: var(--muted); }
+    .uinfo small { color: var(--muted); font-size: 12px; }
+    .umap { position: relative; min-height: 240px; background: linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 36px 36px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 36px 36px, #211416; }
+    html[data-theme="light"] .umap { background-color: #fdf0f1; }
+    .umap::before { content: ""; position: absolute; left: -10%; right: -10%; top: 46%; height: 16px; background: rgba(220, 38, 38, 0.18); transform: rotate(-8deg); }
+    .pin { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -100%); font-size: 30px; animation: bob 1.6s ease-in-out infinite; }
+    .pin::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 18px; height: 6px; border-radius: 50%; background: rgba(220, 38, 38, 0.5); transform: translateX(-50%); }
+    @keyframes bob { 0%, 100% { transform: translate(-50%, -100%); } 50% { transform: translate(-50%, -112%); } }
+
+    /* mini test */
+    .quiz { max-width: 640px; border: 1px solid var(--line); border-radius: 18px; background: #1a1112; padding: 24px; }
+    .qtop { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 10px; }
+    .qbar { height: 5px; border-radius: 99px; background: var(--line); margin-bottom: 18px; overflow: hidden; }
+    .qbar i { display: block; height: 100%; background: var(--red); transition: width 0.4s ease; }
+    .qq { font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; margin-bottom: 14px; }
+    .opts { display: grid; gap: 9px; }
+    .opt { font: inherit; text-align: left; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; font-size: 14px; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease; }
+    .opt:hover:not(:disabled) { transform: translateX(4px); border-color: rgba(220, 38, 38, 0.5); }
+    .opt.ok { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); }
+    .opt.no { border-color: var(--red); background: rgba(220, 38, 38, 0.16); animation: shake 0.4s ease 1; }
+    .opt:disabled { cursor: default; }
+    .fb { margin-top: 14px; font-size: 13.5px; color: var(--soft); min-height: 20px; }
+    .qnext { margin-top: 14px; }
+    .score { text-align: center; padding: 10px 0; }
+    .score b { display: block; font-size: 52px; font-weight: 800; letter-spacing: -0.04em; color: var(--red); line-height: 1.1; }
+    .score p { color: var(--muted); margin: 6px 0 16px; }
+
+    /* ölçüm grafiği */
+    .mch { margin-top: 20px; display: grid; gap: 10px; text-align: left; }
+    .mch div { display: grid; grid-template-columns: 150px 1fr 46px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--soft); }
+    .mtr { height: 9px; border-radius: 99px; background: #2a1c1e; overflow: hidden; }
+    .mtr i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #dc2626, #ff6b5b); transition: width 1.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .mch em { font-style: normal; font-weight: 800; text-align: right; }
+
+    /* zaman çizelgesi */
+    .tl { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; position: relative; }
+    .tl::before { content: ""; position: absolute; left: 8px; right: 8px; top: 8px; height: 2px; background: var(--line); }
+    .tl li { position: relative; padding-top: 28px; }
+    .tl li::before { content: ""; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--bg); border: 3px solid var(--red); }
+    .tl li:last-child::before { background: var(--red); box-shadow: 0 0 0 5px rgba(220, 38, 38, 0.25); }
+    .tl b { display: block; font-size: 15px; font-weight: 800; margin-bottom: 3px; }
+    .tl span { font-size: 13px; line-height: 1.5; color: var(--muted); display: block; }
+
+    /* QR */
+    .qr { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; padding: 10px 18px 10px 10px; border-radius: 16px; background: rgba(0, 0, 0, 0.18); text-align: left; font-size: 13px; font-weight: 600; line-height: 1.4; }
+    #qrbox { background: #fff; padding: 7px; border-radius: 10px; line-height: 0; }
+    #qrbox img, #qrbox canvas { width: 104px !important; height: 104px !important; }
+
+    /* sunum modu */
+    .plink { font: inherit; background: none; border: 0; color: var(--red); cursor: pointer; padding: 0; }
+    #phint { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 70; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 12px; font-weight: 600; padding: 8px 16px; border-radius: 99px; backdrop-filter: blur(8px); }
+    html.present { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
+    html.present #phint { display: block; }
+    html.present .nav { display: none; }
+    html.present main > section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; scroll-snap-align: start; padding: 48px 0; }
+    html.present .how { width: 100%; }
+
+    @media (max-width: 800px) {
+      .unit { grid-template-columns: 1fr; } .tl { grid-template-columns: 1fr; padding-left: 4px; } .tl::before { left: 12px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+      .tl li { padding: 0 0 0 36px; } .mch div { grid-template-columns: 1fr; gap: 4px; } .mch em { text-align: left; }
+    }
+
     /* açılış animasyonu */
     #intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
     #intro .big { width: 78px; height: 78px; border-radius: 22px; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pulse 1.4s ease-out 0.8s 1; }
@@ -243,6 +341,7 @@
 </head>
 <body>
   <div id="prog" aria-hidden="true"></div>
+  <div id="phint">← → ile ilerle · Esc ile çık</div>
   <div id="intro" aria-hidden="true">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div>
     <div class="t">Kampüs Sağlık Asistanı</div>
@@ -254,7 +353,7 @@
     <div class="box">
       <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>Kampüs Sağlık Asistanı</a>
       <div class="links"><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl kullanılır</a><a href="#olcum">Ölçüm</a><a href="#videolar">Videolar</a><a href="#takim">Takım</a></div>
-      <a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a>
+      <div class="nr"><button class="tbtn" id="theme" type="button" aria-label="Temayı değiştir">🌙</button><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a></div>
     </div>
   </nav>
 
@@ -343,6 +442,27 @@
       </div>
     </section>
 
+    <section id="birim">
+      <div class="label">Sağlık birimi</div>
+      <h2>Şu an açık mı?</h2>
+      <div class="unit">
+        <div class="uinfo">
+          <div class="st" id="ust"><i></i><span id="utx">Kontrol ediliyor…</span></div>
+          <h3>Kampüs Sağlık Birimi</h3>
+          <p>Merkez kampüs · Sağlık Birimi</p>
+          <ul class="hrs"><li id="hwd"><span>Pazartesi – Cuma</span><b>08:30 – 17:00</b></li><li id="hwe"><span>Cumartesi – Pazar</span><b>Kapalı</b></li></ul>
+          <small>Örnek veridir. Acil durumda önce 112’yi ara.</small>
+        </div>
+        <div class="umap" aria-hidden="true"><div class="pin">📍</div></div>
+      </div>
+    </section>
+
+    <section id="test">
+      <div class="label">Mini test</div>
+      <h2>İlk yardımı ne kadar biliyorsun?</h2>
+      <div class="quiz" id="quiz"></div>
+    </section>
+
     <section id="nasil">
       <div class="how">
         <div>
@@ -409,7 +529,12 @@
           <div><strong>–</strong>Model B ortalama puan (0–2)</div>
           <div><strong>–</strong>Ortalama yanıt süresi</div>
         </div>
-        <p>Ölçüm devam ediyor; sonuçlar 13. hafta sonunda eklenecek.</p>
+        <div class="mch" id="mch">
+          <div><span>Model A (0–2)</span><span class="mtr"><i data-k="a"></i></span><em data-v="a">–</em></div>
+          <div><span>Model B (0–2)</span><span class="mtr"><i data-k="b"></i></span><em data-v="b">–</em></div>
+          <div><span>Yanıt süresi (sn)</span><span class="mtr"><i data-k="sn"></i></span><em data-v="sn">–</em></div>
+        </div>
+        <p id="mnote">Ölçüm devam ediyor; sonuçlar 13. hafta sonunda eklenecek.</p>
       </div>
     </section>
 
@@ -453,6 +578,7 @@
           <a class="btn btn-line" href="https://expo.dev/artifacts/eas/5tw6fUGO3IEKMBCcrhtv_FuBeIm8rNPraoKcpQx4yW4.apk" target="_blank" rel="noopener noreferrer">Android APK</a>
           <a class="btn btn-line" href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
+        <div class="qr"><div id="qrbox"></div><span>Telefonunla okut,<br>uygulama açılsın</span></div>
       </div>
       <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2z" fill="#f59e0b"/><path d="M12 9v5M12 16.5v1.5" stroke="#1c1113" stroke-width="2" stroke-linecap="round"/></svg>Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.</div>
     </section>
@@ -460,21 +586,116 @@
     <section>
       <div class="label">Sürüm notları</div>
       <h2>Haftadan haftaya</h2>
-      <ul class="bullets sm">
-        <li><b>13. hafta:</b> Yeni ekranlar (Sağlık Birimi, Duyurular, ayarlar), ciddi vakalarda 112 uyarısı, Android APK güncellendi.</li>
-        <li><b>12. hafta:</b> Benzer kartlar, onay penceresi, Skill kuralları, Short 2.</li>
-        <li><b>11. hafta:</b> Soru Sor ekranı yayında, Short 1.</li>
-        <li><b>10. hafta:</b> İlk ekranlar, 10 ilk yardım kartı, tanıtım sayfası.</li>
-      </ul>
+      <ol class="tl">
+        <li><b>10. hafta</b><span>İlk ekranlar, 10 ilk yardım kartı, tanıtım sayfası.</span></li>
+        <li><b>11. hafta</b><span>Soru Sor ekranı yayında, Short 1.</span></li>
+        <li><b>12. hafta</b><span>Benzer kartlar, onay penceresi, Skill kuralları, Short 2.</span></li>
+        <li><b>13. hafta</b><span>Yeni ekranlar (Sağlık Birimi, Duyurular, ayarlar), ciddi vakalarda 112 uyarısı, Android APK güncellendi.</span></li>
+      </ol>
     </section>
   </main>
 
   <footer>
     <div class="box foot">
       <span>Kampüs Sağlık Asistanı · Takım 2 · Bu bir ders projesidir; tüm veriler sentetiktir.</span>
-      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a></span>
+      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button></span>
     </div>
   </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var root = document.documentElement;
+
+      /* tema */
+      var tb = $('theme');
+      function icon() { tb.textContent = root.getAttribute('data-theme') === 'light' ? '☀️' : '🌙'; }
+      icon();
+      tb.addEventListener('click', function () {
+        var n = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', n); icon();
+        try { localStorage.setItem('tema', n); } catch (e) {}
+      });
+
+      /* sağlık birimi: açık / kapalı (Türkiye saati) */
+      (function () {
+        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        var d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
+        var wk = d >= 1 && d <= 5, open = wk && m >= 510 && m < 1020;
+        $('ust').className = 'st' + (open ? '' : ' off');
+        $('utx').textContent = open ? 'Şu an açık · 17:00’ye kadar' : 'Şu an kapalı · iş günlerinde 08:30’da açılır';
+        $(wk ? 'hwd' : 'hwe').classList.add('today');
+      })();
+
+      /* mini test */
+      var Q = [
+        { q: 'Burkulmada buzu nasıl uygularsın?', o: ['Doğrudan cilde koyarım', 'İnce bir beze sarıp 15–20 dakika uygularım', 'Saatlerce kesintisiz tutarım'], a: 1, e: 'Buz doğrudan cilde konmaz; bezle ve kısa süreli uygulanır.' },
+        { q: 'Burun kanamasında baş nasıl durmalı?', o: ['Geriye atılır', 'Hafifçe öne eğilir', 'Yatarak durulur'], a: 1, e: 'Dik oturup başı hafif öne eğmek, kanın boğaza akmasını önler.' },
+        { q: 'Nefes almayan biri için ilk yapılacak şey nedir?', o: ['Su içirmek', '112’yi aramak', 'Beklemek'], a: 1, e: 'Ciddi durumlarda ilk adım her zaman 112’yi aramaktır.' },
+        { q: 'Hafif bir yanıkta ilk adım nedir?', o: ['Diş macunu sürmek', 'Akan serin suyun altında tutmak', 'Buz koymak'], a: 1, e: 'Yanık bölge akan serin suyla soğutulur; macun ve buz kullanılmaz.' }
+      ];
+      var qi = 0, sc = 0, quiz = $('quiz');
+      function mk(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; }
+      function renderQ() {
+        quiz.innerHTML = '';
+        if (qi >= Q.length) {
+          var s = mk('div', 'score'); s.appendChild(mk('b', '', sc + ' / ' + Q.length));
+          s.appendChild(mk('p', '', sc === Q.length ? 'Harika! Hepsini bildin.' : sc >= 2 ? 'İyi gidiyorsun, uygulamadaki kartlara bir göz at.' : 'Uygulamadaki ilk yardım kartları tam sana göre.'));
+          var r = mk('button', 'btn btn-red', 'Tekrar dene'); r.type = 'button';
+          r.onclick = function () { qi = 0; sc = 0; renderQ(); }; s.appendChild(r); quiz.appendChild(s); return;
+        }
+        var d = Q[qi], top = mk('div', 'qtop'); top.appendChild(mk('span', '', 'Soru ' + (qi + 1) + ' / ' + Q.length)); top.appendChild(mk('span', '', 'Puan: ' + sc));
+        var bar = mk('div', 'qbar'), bi = mk('i'); bi.style.width = (qi / Q.length * 100) + '%'; bar.appendChild(bi);
+        quiz.appendChild(top); quiz.appendChild(bar); quiz.appendChild(mk('div', 'qq', d.q));
+        var box = mk('div', 'opts'), fb = mk('div', 'fb'), btns = [];
+        d.o.forEach(function (t, i) {
+          var b = mk('button', 'opt', t); b.type = 'button'; btns.push(b);
+          b.onclick = function () {
+            btns.forEach(function (x) { x.disabled = true; });
+            if (i === d.a) { sc++; b.classList.add('ok'); fb.textContent = '✅ Doğru! ' + d.e; }
+            else { b.classList.add('no'); btns[d.a].classList.add('ok'); fb.textContent = '❌ Olmadı. ' + d.e; }
+            var n = mk('button', 'btn btn-red qnext', qi === Q.length - 1 ? 'Sonucu gör' : 'Sonraki soru'); n.type = 'button';
+            n.onclick = function () { qi++; renderQ(); }; quiz.appendChild(n);
+          };
+          box.appendChild(b);
+        });
+        quiz.appendChild(box); quiz.appendChild(fb);
+      }
+      renderQ();
+
+      /* ölçüm grafiği: sonuçlar gelince sayıları buraya yaz (örn. a: 1.6, b: 1.8, sn: 3.2) */
+      var OLCUM = { a: null, b: null, sn: null };
+      (function () {
+        var any = false;
+        [['a', 2], ['b', 2], ['sn', 10]].forEach(function (k) {
+          var v = OLCUM[k[0]]; if (v == null) return; any = true;
+          document.querySelector('[data-v="' + k[0] + '"]').textContent = v;
+          var bar = document.querySelector('[data-k="' + k[0] + '"]');
+          setTimeout(function () { bar.style.width = Math.min(100, v / k[1] * 100) + '%'; }, 300);
+        });
+        if (any) $('mnote').textContent = 'Sonuçlar: 25 vaka üzerinde ortalama değerler.';
+      })();
+
+      /* QR kod */
+      var url = 'https://takim-2-ilk-yardim.expo.app';
+      if (window.QRCode) { new QRCode($('qrbox'), { text: url, width: 104, height: 104, colorDark: '#7f1d1d', colorLight: '#ffffff' }); }
+      else { document.querySelector('.qr').style.display = 'none'; }
+
+      /* sunum modu */
+      var secs = function () { return Array.prototype.slice.call(document.querySelectorAll('main > section')); };
+      function cur() { var l = secs(), best = 0, bd = 1e9; l.forEach(function (e, i) { var d = Math.abs(e.getBoundingClientRect().top); if (d < bd) { bd = d; best = i; } }); return best; }
+      function go(n) { var l = secs(); n = Math.max(0, Math.min(l.length - 1, n)); l[n].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      function toggle(on) { root.classList.toggle('present', on); if (on) go(cur()); }
+      $('pbtn').addEventListener('click', function () { toggle(true); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'p' || e.key === 'P') { if (!e.ctrlKey && !e.metaKey) toggle(!root.classList.contains('present')); return; }
+        if (!root.classList.contains('present')) return;
+        if (e.key === 'Escape') toggle(false);
+        else if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) > -1) { e.preventDefault(); go(cur() + 1); }
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) > -1) { e.preventDefault(); go(cur() - 1); }
+      });
+    })();
+  </script>
   <script>
     (function () {
       document.documentElement.classList.add('js');
