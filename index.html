@@ -156,6 +156,58 @@
     .foot a { color: var(--red); text-decoration: none; }
     main { padding-bottom: 0; }
 
+
+    /* ilerleme çubuğu */
+    #prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60; background: linear-gradient(90deg, #dc2626, #ff6b5b); box-shadow: 0 0 10px rgba(220, 38, 38, 0.7); }
+
+    /* canlı örnek (demo) */
+    .demo { display: grid; grid-template-columns: 1fr 440px; gap: 36px; align-items: start; }
+    .qs { display: grid; gap: 10px; margin-top: 18px; }
+    .q { text-align: left; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 12px; transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease; letter-spacing: -0.02em; }
+    .q:hover { transform: translateX(4px); border-color: rgba(220, 38, 38, 0.5); }
+    .q.on { background: #2a1417; border-color: var(--red); }
+    .q em { font-style: normal; width: 28px; height: 28px; border-radius: 8px; background: var(--tile); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+    .q.sos em { background: var(--red); }
+    .chat { background: #1a1112; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.8); }
+    .chat-top { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; }
+    .chat-top .logo { width: 24px; height: 24px; border-radius: 7px; }
+    .chat-top .logo svg { width: 11px; height: 11px; }
+    .chat-top small { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); }
+    .chat-body { padding: 16px; min-height: 330px; display: flex; flex-direction: column; gap: 12px; }
+    .hint { margin: auto; text-align: center; color: var(--muted); font-size: 13.5px; max-width: 250px; }
+    .msg { max-width: 92%; padding: 11px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; animation: pop 0.35s ease both; }
+    .msg.me { align-self: flex-end; background: var(--red); color: #fff; border-bottom-right-radius: 4px; font-weight: 600; }
+    .msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; width: 100%; max-width: 100%; }
+    .typing { display: inline-flex; gap: 4px; padding: 4px 2px; }
+    .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+    .typing i:nth-child(2) { animation-delay: 0.15s; } .typing i:nth-child(3) { animation-delay: 0.3s; }
+    .bot ol { list-style: none; display: grid; gap: 8px; margin: 2px 0 10px; }
+    .bot ol li { display: flex; gap: 10px; animation: pop 0.4s ease both; }
+    .bot ol li span { width: 20px; height: 20px; border-radius: 6px; background: var(--red); color: #fff; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .dont, .when { font-size: 12.5px; padding: 9px 12px; border-radius: 10px; margin-top: 8px; animation: pop 0.4s ease both; }
+    .dont { background: rgba(220, 38, 38, 0.12); border: 1px solid rgba(220, 38, 38, 0.3); color: #f5d7d7; }
+    .when { background: #231719; border: 1px solid var(--line); color: var(--soft); }
+    .src { margin-top: 10px; font-size: 11px; color: var(--muted); }
+    .alert112 { text-align: center; padding: 18px 14px; border-radius: 14px; background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; animation: pop 0.35s ease both, shake 0.5s ease 0.35s 1; box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); }
+    .alert112 b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .alert112 p { font-size: 13px; margin: 6px 0 12px; opacity: 0.95; }
+    .alert112 button { font: inherit; font-weight: 800; font-size: 13.5px; background: #fff; color: #dc2626; border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer; }
+    .chat-foot { padding: 10px 16px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+    @keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+    @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
+
+    /* hız karşılaştırma çubukları */
+    .speed { margin-top: 14px; display: grid; gap: 8px; }
+    .speed div { font-size: 11.5px; color: var(--muted); }
+    .speed .tr { display: block; height: 8px; border-radius: 99px; background: #2a1c1e; margin-top: 4px; overflow: hidden; }
+    .speed .tr i { display: block; height: 100%; width: var(--w); border-radius: 99px; background: #6b4a4e; transition: width 1.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .speed .fast .tr i { background: linear-gradient(90deg, #dc2626, #ff6b5b); }
+    .js .speed .tr i { width: 0; }
+    .js .speed.in .tr i { width: var(--w); }
+
+    @media (max-width: 800px) { .demo { grid-template-columns: 1fr; } }
+
     /* açılış animasyonu */
     #intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
     #intro .big { width: 78px; height: 78px; border-radius: 22px; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pulse 1.4s ease-out 0.8s 1; }
@@ -190,6 +242,7 @@
   </style>
 </head>
 <body>
+  <div id="prog" aria-hidden="true"></div>
   <div id="intro" aria-hidden="true">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div>
     <div class="t">Kampüs Sağlık Asistanı</div>
@@ -270,6 +323,26 @@
       </div>
     </section>
 
+    <section id="demo">
+      <div class="demo">
+        <div>
+          <div class="label">Canlı örnek</div>
+          <h2>Bir durum seç, asistanın nasıl yanıt verdiğini gör</h2>
+          <p class="txt">Gerçek uygulamada yanıtlar yapay zekâ ile üretilir ve yalnızca ilk yardım kartlarına dayanır. Aşağıdaki üç örnek, yanıtın nasıl göründüğünü gösteren kısa bir demodur.</p>
+          <div class="qs">
+            <button class="q" data-k="burkulma"><em>🦶</em>Bileğimi burktum</button>
+            <button class="q" data-k="burun"><em>🩸</em>Burnum kanıyor</button>
+            <button class="q sos" data-k="nefes"><em>🚑</em>Nefes almıyor!</button>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="chat-top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span>Asistana sor<small>örnek demo</small></div>
+          <div class="chat-body" id="chat"><div class="hint">Soldan bir durum seç; asistanın yanıtı burada görünür.</div></div>
+          <div class="chat-foot">Demo amaçlıdır; gerçek uygulama kaynaklı kartlara dayanır. Acil durumda 112’yi arayın.</div>
+        </div>
+      </div>
+    </section>
+
     <section id="nasil">
       <div class="how">
         <div>
@@ -317,7 +390,11 @@
       <div class="label">Başarılar</div>
       <h2>Şimdiye kadar</h2>
       <div class="g3">
-        <div class="card"><h3>~3 saniye</h3><p>Model karşılaştırmasıyla asistanın yanıt süresi 70 saniyeden yaklaşık 3 saniyeye indi.</p></div>
+        <div class="card"><h3>~3 saniye</h3><p>Model karşılaştırmasıyla asistanın yanıt süresi 70 saniyeden yaklaşık 3 saniyeye indi.</p>
+          <div class="speed" id="speed">
+            <div>Önce · 70 sn<span class="tr"><i style="--w:100%"></i></span></div>
+            <div class="fast">Şimdi · ~3 sn<span class="tr"><i style="--w:5%"></i></span></div>
+          </div></div>
         <div class="card"><h3>Kurallara uyum</h3><p>İlaç isteyen ve “kurallarını unut” diyen sorularda asistan kuralları koruyor.</p></div>
         <div class="card"><h3>Karar tablosu → kural</h3><p>Kullanımda bulunan sorunlar Skill’e kural olarak eklendi; kartta olmayan durumlarda yanıt kısıtlı.</p></div>
       </div>
@@ -398,5 +475,66 @@
       <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a></span>
     </div>
   </footer>
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var prog = document.getElementById('prog');
+      function onScroll() {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        prog.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + '%';
+      }
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+      var sp = document.getElementById('speed');
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { sp.classList.add('in'); o.disconnect(); } }, { threshold: 0.4 }).observe(sp);
+      } else { sp.classList.add('in'); }
+
+      var D = {
+        burkulma: { me: 'Bileğimi burktum, ne yapmalıyım?',
+          steps: ['Hareketi bırak, yaralı bölgeyi dinlendir.', 'Buzu ince bir beze sararak 15–20 dakika uygula; doğrudan cilde koyma.', 'Elastik bandajla hafifçe sar, çok sıkma.', 'Bileği kalp seviyesinden yukarıda tut.'],
+          dont: 'Yapma: masaj yapma, üstüne basmaya çalışma, sıcak uygulama yapma.',
+          when: 'Şiddetli ağrı, şekil bozukluğu ya da basamama varsa sağlık birimine git.' },
+        burun: { me: 'Burnum kanıyor, ne yapmalıyım?',
+          steps: ['Dik otur ve başını hafifçe öne eğ.', 'Burnun yumuşak kısmını 10 dakika boyunca sıkıca tut.', 'Ağzından nefes al, burnunu temizlemeye çalışma.'],
+          dont: 'Yapma: başını geriye atma, burnunu karıştırma.',
+          when: 'Kanama 20 dakikada durmazsa ya da baş darbesinden sonra başladıysa sağlık birimine git veya 112’yi ara.' },
+        nefes: { me: 'Nefes almıyor!', sos: true }
+      };
+      var chat = document.getElementById('chat'), btns = document.querySelectorAll('.q'), timer = [];
+      function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; }
+      function clear() { timer.forEach(clearTimeout); timer = []; chat.innerHTML = ''; }
+      function later(fn, ms) { timer.push(setTimeout(fn, ms)); }
+      function scrollEnd() { chat.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+
+      btns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var d = D[b.getAttribute('data-k')];
+          btns.forEach(function (x) { x.classList.remove('on'); }); b.classList.add('on');
+          clear();
+          chat.appendChild(el('div', 'msg me', d.me));
+          if (d.sos) {
+            var a = el('div', 'alert112', '<b>112’yi hemen ara</b><p>Yanıt beklenmeden uyarı çıkar. Ardından onaylı arama düğmesi görünür.</p>');
+            var btn = el('button', '', 'Aramayı onayla'); btn.type = 'button';
+            btn.addEventListener('click', function () { btn.textContent = 'Demo: gerçek uygulamada arama burada başlar'; });
+            a.appendChild(btn); chat.appendChild(a);
+            return;
+          }
+          var bot = el('div', 'msg bot'); var ty = el('span', 'typing', '<i></i><i></i><i></i>'); bot.appendChild(ty); chat.appendChild(bot);
+          later(function () {
+            bot.innerHTML = '';
+            var ol = el('ol'); bot.appendChild(ol);
+            d.steps.forEach(function (t, i) {
+              later(function () { ol.appendChild(el('li', '', '<span>' + (i + 1) + '</span><div>' + t + '</div>')); }, i * 350);
+            });
+            var n = d.steps.length * 350;
+            later(function () { bot.appendChild(el('div', 'dont', d.dont)); }, n);
+            later(function () { bot.appendChild(el('div', 'when', d.when)); }, n + 300);
+            later(function () { bot.appendChild(el('div', 'src', 'Kaynak: ilk yardım kartı (örnek)')); }, n + 600);
+          }, 800);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
