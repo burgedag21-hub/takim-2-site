@@ -1541,5 +1541,69 @@ langMenu.classList.remove('on');
 applyLang(currentLang);
 })();
 </script>
+  <script>
+(function() {
+  // 1. CSS Ekle
+  var style = document.createElement('style');
+  style.textContent = `
+    .lang { position: relative; }
+    .lang-btn { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: border-color 0.2s; margin-right: 8px; }
+    .lang-btn:hover { border-color: var(--red); }
+    .lang-menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 120px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: none; z-index: 40; }
+    .lang-menu.on { display: block; }
+    .lang-menu button { width: 100%; text-align: left; font: inherit; font-size: 13px; padding: 9px 12px; border-radius: 8px; border: 0; background: transparent; color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .lang-menu button:hover { background: rgba(220,38,38,0.12); }
+    .lang-menu button.on { background: var(--red); color: #fff; }
+  `;
+  document.head.appendChild(style);
+
+  // 2. Nav'a Dil Butonu Ekle (Otomatik)
+  var nr = document.querySelector('.nr');
+  if (nr && !document.getElementById('langBtn')) {
+    var langDiv = document.createElement('div');
+    langDiv.className = 'lang';
+    langDiv.innerHTML = `
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Dil seç">🌐 <span id="langName">TR</span></button>
+      <div class="lang-menu" id="langMenu">
+        <button type="button" data-lang="tr" class="on">Türkçe</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    `;
+    nr.insertBefore(langDiv, nr.firstChild);
+  }
+
+  // 3. Dil Değiştirme Mantığı
+  var currentLang = localStorage.getItem('lang') || 'tr';
+  var LANG_NAME = { tr: 'TR', en: 'EN' };
+
+  function applyLang(lang) {
+    if (!LANG_NAME[lang]) return;
+    currentLang = lang;
+    var nameEl = document.getElementById('langName');
+    if (nameEl) nameEl.textContent = LANG_NAME[lang];
+    document.querySelectorAll('.lang-menu button').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+    });
+    document.documentElement.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  var langBtn = document.getElementById('langBtn');
+  var langMenu = document.getElementById('langMenu');
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) { e.stopPropagation(); langMenu.classList.toggle('on'); });
+    document.addEventListener('click', function () { langMenu.classList.remove('on'); });
+  }
+  document.querySelectorAll('.lang-menu button').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      applyLang(b.getAttribute('data-lang'));
+      langMenu.classList.remove('on');
+    });
+  });
+
+  applyLang(currentLang);
+})();
+</script>
 </body>
 </html>
