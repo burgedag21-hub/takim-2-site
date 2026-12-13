@@ -1610,5 +1610,74 @@
       try { addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(f); } }, { passive: true }); f(); } catch (e) { }
     })();
   </script>
+  <script>
+(function () {
+  var root = document.documentElement, idx = { en: 0, de: 1, ru: 2 };
+  var D = {
+    'Hemşirelik × Yazılım': ['Nursing × Software', 'Pflege × Software', 'Сестринское дело × Программирование'],
+    'Yapay Zekâ': ['AI', 'KI', 'ИИ'],
+    'Sağlık': ['Health', 'Gesundheit', 'Здоровье'],
+    'Mobil ve Web': ['Mobile & web', 'Mobil & Web', 'Мобильное и веб'],
+    '🚑 112 uyarısı hazır': ['🚑 112 alert ready', '🚑 112-Warnung bereit', '🚑 Оповещение 112 готово'],
+    '✅ Adım 2 / 4': ['✅ Step 2 / 4', '✅ Schritt 2 / 4', '✅ Шаг 2 / 4'],
+    'Başlangıç': ['Start', 'Beginn', 'Начало'],
+    'Kasım 2026': ['November 2026', 'November 2026', 'Ноябрь 2026'],
+    'Sürüm': ['Version', 'Version', 'Версия'],
+    'v0.4 · 13. hafta': ['v0.4 · week 13', 'v0.4 · Woche 13', 'v0.4 · 13-я неделя'],
+    'Teknoloji': ['Technology', 'Technik', 'Технологии'],
+    'Expo · Yapay zekâ': ['Expo · AI', 'Expo · KI', 'Expo · ИИ'],
+    'Canlı': ['Live', 'Live', 'Онлайн'],
+    'temel kart': ['core cards', 'Basiskarten', 'базовых карточек'],
+    'ciddi vaka': ['serious cases', 'schwere Fälle', 'тяжёлых случаев'],
+    'test vakası': ['test cases', 'Testfälle', 'тестовых случаев'],
+    'hafta': ['weeks', 'Wochen', 'недель'],
+    'yanıt süresi': ['response time', 'Antwortzeit', 'время ответа'],
+    'Kampüste biri yaralandığında ne': ['A first-aid assistant that shows step by step what to do when someone is hurt on campus. It does not diagnose and does not recommend medication.', 'Ein Erste-Hilfe-Assistent, der Schritt für Schritt zeigt, was zu tun ist, wenn sich jemand auf dem Campus verletzt. Er stellt keine Diagnose und empfiehlt keine Medikamente.', 'Помощник по первой помощи: шаг за шагом показывает, что делать, если кто-то получил травму в кампусе. Не ставит диагноз и не советует лекарства.'],
+    'Kampüs Sağlık Asistanı, öğrencilerin': ['Campus Health Assistant shows students and campus staff what to do in common emergencies, using short, clear first-aid cards. The AI assistant answers only from these cards and, in serious cases, sends you to 112 first. The goal is not to replace professional help, but to get the right steps done in the critical minutes before the health team arrives.', 'Der Campus-Gesundheitsassistent zeigt Studierenden und Campus-Personal anhand kurzer, verständlicher Erste-Hilfe-Karten, was bei häufigen Notfällen zu tun ist. Der KI-Assistent antwortet ausschließlich auf Grundlage dieser Karten und verweist bei schweren Fällen zuerst an die 112. Ziel ist nicht, professionelle Hilfe zu ersetzen, sondern in den kritischen Minuten bis zum Eintreffen des Sanitätsteams die richtigen Schritte zu ermöglichen.', 'Кампусный помощник по здоровью с помощью коротких понятных карточек показывает студентам и сотрудникам, что делать в частых экстренных ситуациях. ИИ-помощник отвечает только на основе этих карточек, а в тяжёлых случаях сначала направляет на 112. Цель — не заменить профессиональную помощь, а помочь сделать правильные шаги в критические минуты до приезда медиков.'],
+    'Problem': ['Problem', 'Problem', 'Проблема'],
+    'Çözüm': ['Solution', 'Lösung', 'Решение'],
+    'Ne yapacağını bilememek': ['Not knowing what to do', 'Nicht wissen, was zu tun ist', 'Не знать, что делать'],
+    'Kampüste biri yaralandığında çoğu': ['When someone gets hurt on campus, most students do not know what to do. In a panic, “well-known” but wrong methods get applied, or nobody dares to step in.', 'Wenn sich jemand auf dem Campus verletzt, wissen die meisten Studierenden nicht, was zu tun ist. In der Panik werden „bekannte“, aber falsche Methoden angewendet, oder niemand traut sich einzugreifen.', 'Когда кто-то получает травму в кампусе, большинство студентов не знают, что делать. В панике применяют «известные», но неверные способы или никто не решается помочь.'],
+    'Telefonda, saniyeler içinde': ['On your phone, in seconds', 'Auf dem Handy, in Sekunden', 'В телефоне, за секунды'],
+    'Kaynağı belli ilk yardım kartları': ['First-aid cards with clear sources (the 10 core cards have been reviewed by nurses) and an assistant that relies on them. Each card answers what to do, what not to do, and when to call 112.', 'Erste-Hilfe-Karten mit klarer Quelle (die 10 Basiskarten wurden von Pflegefachkräften geprüft) und ein Assistent, der sich darauf stützt. Jede Karte beantwortet: Was tun, was nicht tun und wann die 112 anrufen?', 'Карточки первой помощи с понятным источником (10 базовых карточек проверены медсёстрами) и помощник, который опирается на них. Каждая карточка отвечает: что делать, чего не делать и когда звонить на 112.'],
+    'Hemşirelik kontrolünden geçti': ['Nurse-reviewed', 'Pflegefachlich geprüft', 'Проверено медсёстрами'],
+    'İlk yardım kartları': ['First-aid cards', 'Erste-Hilfe-Karten', 'Карточки первой помощи'],
+    'Burkulmadan boğulmaya': ['From sprains to choking: 10 core situations and 6 serious cases, with steps, what not to do, and sources.', 'Von Verstauchung bis Ersticken: 10 Basissituationen und 6 schwere Fälle, mit Schritten, Verbotenem und Quellen.', 'От растяжения до удушья: 10 базовых ситуаций и 6 тяжёлых случаев, с шагами, запретами и источниками.'],
+    'Asistana sor': ['Ask the assistant', 'Den Assistenten fragen', 'Спросить помощника'],
+    'Sorunu yaz; yapay zekâ': ['Type your problem; the AI answers only from the cards in the app, with numbered steps.', 'Beschreibe dein Problem; die KI antwortet nur anhand der Karten in der App, mit nummerierten Schritten.', 'Опишите проблему: ИИ отвечает только по карточкам приложения, с нумерованными шагами.'],
+    'Bileğimi burktum': ['I sprained my ankle', 'Ich habe mir den Knöchel verstaucht', 'Я подвернул лодыжку'],
+    'Ciddi vakada 112': ['112 for serious cases', '112 bei schweren Fällen', '112 при тяжёлых случаях'],
+    '“Nefes almıyor” gibi ifadelerde yanıt': ['With phrases like “not breathing”, the 112 alert appears without waiting for an answer.', 'Bei Aussagen wie „atmet nicht“ erscheint die 112-Warnung, ohne auf eine Antwort zu warten.', 'При фразах вроде «не дышит» предупреждение 112 появляется, не дожидаясь ответа.'],
+    'Benzer kartlar': ['Similar cards', 'Ähnliche Karten', 'Похожие карточки'],
+    'Her kartın altında': ['The three closest cards are shown under every card.', 'Unter jeder Karte werden die drei ähnlichsten Karten angezeigt.', 'Под каждой карточкой показаны три ближайшие карточки.'],
+    'Sağlık birimi': ['Health unit', 'Krankenstation', 'Медпункт'],
+    'Çalışma saatleri ve konum tek': ['Opening hours and location on one screen; you are asked to confirm before a call is made.', 'Öffnungszeiten und Standort auf einem Bildschirm; vor einem Anruf wird um Bestätigung gebeten.', 'Часы работы и расположение на одном экране; перед звонком запрашивается подтверждение.'],
+    'Erişilebilirlik': ['Accessibility', 'Barrierefreiheit', 'Доступность'],
+    'Büyük yazı modu': ['Large-text mode, dark mode and a language choice for the interface.', 'Großschrift-Modus, Dunkelmodus und Sprachauswahl für die Oberfläche.', 'Режим крупного шрифта, тёмная тема и выбор языка интерфейса.']
+  };
+  var M2 = ['1 · Hareketi bırak<br>2 · Buzu bezle uygula<br>3 · Gerekirse sağlık birimine git',
+    ['1 · Stop moving<br>2 · Apply ice wrapped in cloth<br>3 · Go to the health unit if needed', '1 · Nicht mehr bewegen<br>2 · Eis in ein Tuch gewickelt auflegen<br>3 · Bei Bedarf zur Krankenstation', '1 · Прекратите движение<br>2 · Приложите лёд через ткань<br>3 · При необходимости идите в медпункт']];
+  var keys = Object.keys(D).sort(function (a, b) { return b.length - a.length; });
+  var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
+  function find(t) { if (D[t]) return t; for (var i = 0; i < keys.length; i++) if (keys[i].length > 20 && t.indexOf(keys[i]) === 0) return keys[i]; return null; }
+  var els = [];
+  Array.prototype.forEach.call(document.querySelectorAll('body *'), function (e) {
+    if (/^(SCRIPT|STYLE|SVG|PATH|IFRAME|H1|BR)$/i.test(e.tagName) || e.closest('#intro,#cmd,#help,.lang,.ph2,#bg,.chat,.qs,.mini .m2')) return;
+    if (e.children.length && !e.matches('.lead,.txt,.card p,.try p')) return;
+    var k = find(norm(e.textContent)); if (k) els.push({ e: e, h: e.innerHTML, k: k });
+  });
+  var m2 = document.querySelector('.mini .m2'), m2h = m2 && m2.innerHTML;
+  function apply(l) {
+    els.forEach(function (o) { if (l === 'tr') o.e.innerHTML = o.h; else o.e.textContent = D[o.k][idx[l]]; });
+    if (m2) m2.innerHTML = l === 'tr' ? m2h : M2[1][idx[l]];
+    var f2 = document.querySelector('.fl.f2');
+    if (f2) f2.lastChild.textContent = { tr: 'Sağlık birimi · tek ekranda', en: 'Health unit · on one screen', de: 'Krankenstation · auf einem Bildschirm', ru: 'Медпункт · на одном экране' }[l];
+    var mt = document.querySelector('.mk-h'); /* sadece çizim ekranı: değişmez */
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.lang button'); if (b) apply(b.getAttribute('data-l')); });
+  var s = 'tr'; try { s = localStorage.getItem('dil') || 'tr'; } catch (x) { }
+  apply(s);
+})();
+</script>
 </body>
 </html>
