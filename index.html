@@ -532,7 +532,7 @@
     @keyframes rip { to { transform: scale(1); opacity: 0; } }
     #fab { position: fixed; right: 68px; bottom: 16px; z-index: 54; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; height: 42px; border-radius: 99px; background: var(--red); color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 10px 25px -8px rgba(220, 38, 38, 0.7); opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.7); transform-origin: right bottom; transition: 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
     #fab.on { opacity: 1; pointer-events: auto; transform: none; } #fab span { font-size: 16px; }
-    .k112 { max-width: 640px; } .kl { display: flex; gap: 8px; margin-bottom: 14px; }
+    .k112 { max-width: 640px; } .kl { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .kb { font: inherit; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: 0.2s; } .kb.on { background: var(--red); border-color: var(--red); color: #fff; }
     .kbody { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 24px; }
     .knum { font-size: 72px; font-weight: 800; letter-spacing: -0.05em; color: var(--red); line-height: 1; margin-bottom: 14px; animation: glow 2.4s ease-in-out infinite; display: inline-block; border-radius: 16px; padding: 0 6px; }
@@ -935,7 +935,7 @@
       <div class="label">Acil durum kartı</div>
       <h2>112’yi ararken ne söylenir?</h2>
       <div class="k112">
-        <div class="kl"><button class="kb on" data-l="en" type="button">English</button><button class="kb" data-l="ru" type="button">Русский</button><button class="kb" data-l="de" type="button">Deutsch</button></div>
+        <div class="kl"><button class="kb on" data-l="tr" type="button">Türkçe</button><button class="kb" data-l="en" type="button">English</button><button class="kb" data-l="ru" type="button">Русский</button><button class="kb" data-l="de" type="button">Deutsch</button></div>
         <div class="kbody" id="kbody"><div class="knum">112</div><ol class="kph" id="kph"></ol>
           <div class="kfoot"><button id="kcopy" class="btn btn-red" type="button">Kopyala</button><small>Çeviriler örnektir; bir ana dil konuşuru ile doğrulanmalı. Operatör söyleyene kadar hattan ayrılma.</small></div></div>
       </div>
@@ -1482,14 +1482,15 @@
           root.style.setProperty('--t1', C[k][0]); root.style.setProperty('--t2', C[k][1]); }
         addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(f); } }, { passive: true }); f(); });
 
-      /* 112 kartı (İngilizce · Rusça · Almanca) */
+      /* 112 kartı (Türkçe · İngilizce · Rusça · Almanca) */
       T(function () { var L = {
+        tr: { d: 'ltr', p: ['Yardıma ihtiyacım var.', 'Adres: ______ (bina / kapı adını söyleyin)', 'Biri yaralandı.', 'Nefes almıyor / bilinci kapalı.', 'Lütfen hemen gelin.'] },
         en: { d: 'ltr', p: ['I need help.', 'Address: ______ (name the building / gate)', 'Someone is injured.', 'Not breathing / unconscious.', 'Please come immediately.'] },
         ru: { d: 'ltr', p: ['Мне нужна помощь.', 'Адрес: ______ (назовите здание / вход)', 'Человек ранен.', 'Не дышит / без сознания.', 'Пожалуйста, приезжайте немедленно.'] },
-        de: { d: 'ltr', p: ['Ich brauche Hilfe.', 'Adresse: ______ (Gebäude / Tor nennen)', 'Jemand ist verletzt.', 'Atmet nicht / bewusstlos.', 'Bitte kommen Sie sofort.'] } }, cur = 'en';
+        de: { d: 'ltr', p: ['Ich brauche Hilfe.', 'Adresse: ______ (Gebäude / Tor nennen)', 'Jemand ist verletzt.', 'Atmet nicht / bewusstlos.', 'Bitte kommen Sie sofort.'] } }, cur = 'tr';
         function draw(l) { cur = l; var d = L[l], ol = $('kph'); ol.innerHTML = ''; $('kbody').setAttribute('dir', d.d); $('kbody').setAttribute('lang', l);
           d.p.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); }); q('.kb').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); }); }
-        q('.kb').forEach(function (b) { b.onclick = function () { draw(b.getAttribute('data-l')); }; }); draw('en');
+        q('.kb').forEach(function (b) { b.onclick = function () { draw(b.getAttribute('data-l')); }; }); draw('tr');
         $('kcopy').onclick = function () { var t = L[cur].p.join('\n'), b = $('kcopy'); function ok() { b.textContent = 'Kopyalandı ✓'; setTimeout(function () { b.textContent = 'Kopyala'; }, 1500); }
           if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { }); else ok(); }; });
 
