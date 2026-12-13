@@ -117,12 +117,12 @@
     .fact a { display: block; color: #e0302f; font-weight: 700; font-size: 15px; text-decoration: none; line-height: 1.45; letter-spacing: -0.02em; word-break: break-word; max-width: 8.5em; }
 
     /* nasıl kullanılır */
-    .how { display: grid; grid-template-columns: 1fr 428px; gap: 36px; align-items: center; }
+    .how { display: grid; grid-template-columns: 1fr 340px; gap: 36px; align-items: center; }
     .steps { list-style: none; display: grid; gap: 18px; }
     .steps li { display: flex; gap: 13px; }
     .num { width: 31px; height: 31px; border-radius: 8px; background: var(--red); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
     .steps b { display: block; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; }
-    .steps span { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .steps li > div > span { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
 
     .bullets { list-style: none; display: grid; gap: 10px; }
     .bullets li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.47; color: var(--muted); }
@@ -527,9 +527,6 @@
     mark { background: linear-gradient(transparent 62%, rgba(220, 38, 38, 0.5) 62%) no-repeat 0 0 / 0 100%; color: inherit; padding: 0 1px; transition: background-size 0.9s ease 0.35s; }
     .in mark, .hero-sec mark { background-size: 100% 100%; } .hero-sec mark { transition-delay: 3s; }
     .b-c mark, .try mark { background-image: linear-gradient(transparent 62%, rgba(255, 255, 255, 0.4) 62%); }
-    .ecgd { height: 26px; margin-top: 36px; } .ecgd svg { width: 100%; height: 26px; overflow: visible; }
-    .ecgd path { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.8s ease-out; opacity: 0.85; filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.6)); }
-    .ecgd.in path { stroke-dashoffset: 0; }
     .btn, .q, .opt, .ai, .tab, .tbtns button { position: relative; overflow: hidden; }
     .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0.25; transform: scale(0); animation: rip 0.6s ease-out forwards; pointer-events: none; }
     @keyframes rip { to { transform: scale(1); opacity: 0; } }
@@ -552,9 +549,9 @@
     #tourhl { position: fixed; display: none; z-index: 300; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.68), 0 0 0 2px #ef4444; pointer-events: none; transition: all 0.35s ease; }
     #tourpop { position: fixed; display: none; z-index: 301; background: var(--card); border: 1px solid var(--red); border-radius: 14px; padding: 14px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); font-size: 13px; } #tourpop b { display: block; font-size: 15px; margin-bottom: 4px; } #tourpop p { color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
     .tpb { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .tpb span { color: var(--muted); font-size: 12px; } .tpb button { font: inherit; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; } #tnxb { background: var(--red); border-color: var(--red); color: #fff; }
-    html.present .ecgd, html.present #fab { display: none; }
+    html.present #fab { display: none; }
     @media (max-width: 800px) { .flow { grid-template-columns: 1fr; } .flow::before, .pkt { display: none; } .fn { opacity: 1; } #fab { bottom: 76px; right: 64px; } .fbr { flex-direction: column; } }
-    @media print { #fab, .ecgd, #tourhl, #tourpop { display: none !important; } }
+    @media print { #fab, #tourhl, #tourpop { display: none !important; } }
     @keyframes n0{0%,0.9%{opacity:.55;border-color:var(--line);transform:none;}1%,15%{opacity:1;border-color:#dc2626;transform:translateY(-4px);box-shadow:0 12px 26px -12px rgba(220,38,38,.7);}17%,100%{opacity:.55;border-color:var(--line);transform:none;}} .n0 { animation: n0 8s linear infinite; }
     @keyframes n1{0%,18.9%{opacity:.55;border-color:var(--line);transform:none;}19%,33%{opacity:1;border-color:#dc2626;transform:translateY(-4px);box-shadow:0 12px 26px -12px rgba(220,38,38,.7);}35%,100%{opacity:.55;border-color:var(--line);transform:none;}} .n1 { animation: n1 8s linear infinite; }
     @keyframes n2{0%,36.9%{opacity:.55;border-color:var(--line);transform:none;}37%,51%{opacity:1;border-color:#dc2626;transform:translateY(-4px);box-shadow:0 12px 26px -12px rgba(220,38,38,.7);}53%,100%{opacity:.55;border-color:var(--line);transform:none;}} .n2 { animation: n2 8s linear infinite; }
@@ -668,6 +665,19 @@
       #intro { display: none; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
     }
+
+    /* v15: nasıl kullanılır · telefon mockup */
+    .pshow { position: relative; display: flex; justify-content: center; padding: 20px 0; isolation: isolate; }
+    .pshow::before { content: ""; position: absolute; inset: 4% 0; background: radial-gradient(closest-side, rgba(220, 38, 38, 0.38), transparent 75%); filter: blur(34px); z-index: -1; }
+    .pphone { position: relative; width: 280px; height: 560px; border-radius: 40px; border: 9px solid #2a1a1c; background: #fff; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(220, 38, 38, 0.5), 0 0 0 1px var(--line); transform: rotate(2.5deg); transition: transform 0.4s ease; }
+    .pphone:hover { transform: rotate(0) translateY(-4px); }
+    .pphone::before { content: ""; position: absolute; top: 0; left: 50%; width: 86px; height: 20px; transform: translateX(-50%); background: #2a1a1c; border-radius: 0 0 14px 14px; z-index: 3; }
+    .pscr { position: absolute; inset: 0; container-type: inline-size; overflow: hidden; }
+    .pscr .mk2 { font-size: 4.4cqw; height: 100%; }
+    .pscr .mk-bar { padding-top: calc(0.7em + 14px); }
+    .pscr .mk2-card, .pscr .note { width: 84%; }
+    .pscr img { display: none; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    @media (max-width: 800px) { .how { grid-template-columns: 1fr; } .pphone { transform: none; } }
   </style>
 </head>
 <body>
@@ -778,10 +788,6 @@
       </div>
     </section>
 
-    
-
-    
-
     <section id="ipucu">
       <div class="label">Günün ipucu</div>
       <h2>Bugün ne öğrenelim?</h2>
@@ -807,22 +813,23 @@
             <li><span class="num">3</span><div><b>Asistana soru sor</b><span>Ana sayfa → Soru Sor → sorunu yaz → Gönder.</span></div></li>
           </ol>
         </div>
-        <div class="frame chin">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="sw fit">
-            <div class="mk2">
-              <div class="mk-bar">←&nbsp; Soru Sor</div>
-              <div class="mk2-card">
-                <span class="pill">Yapay zekâ asistanı</span>
-                <b>Ne öğrenmek istersiniz?</b>
-                <small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small>
-                <div class="ta">Sorunuzu yazın…</div>
-                <div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div>
-                <div class="gb">Gönder</div>
+        <div class="pshow">
+          <div class="pphone">
+            <div class="pscr">
+              <div class="mk2">
+                <div class="mk-bar">←&nbsp; Soru Sor</div>
+                <div class="mk2-card">
+                  <span class="pill">Yapay zekâ asistanı</span>
+                  <b>Ne öğrenmek istersiniz?</b>
+                  <small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small>
+                  <div class="ta">Sorunuzu yazın…</div>
+                  <div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div>
+                  <div class="gb">Gönder</div>
+                </div>
+                <div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div>
               </div>
-              <div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div>
+              <img src="ekran-2.png" alt="Soru Sor ekranı" onload="this.style.display='block';this.previousElementSibling.style.display='none'" />
             </div>
-            <img src="ekran-2.png" alt="Soru Sor ekranı" onload="this.style.display='block';this.previousElementSibling.style.display='none'" />
           </div>
         </div>
       </div>
@@ -859,8 +866,6 @@
         <div><p class="txt">Gerçek uygulama telefon çerçevesinin içinde çalışıyor. Kartlara dokun, Soru Sor ekranını dene.</p><p class="mut">Açılmazsa tarayıcı çerçeveye izin vermiyor demektir; yeni sekmede aç.</p><div class="cta" style="margin-top:18px"><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Yeni sekmede aç</a></div></div>
       </div>
     </section>
-
-    
 
     <section id="dene">
       <div class="try">
@@ -915,6 +920,13 @@
       </div>
     </section>
 
+    <section id="test">
+      <div class="duo">
+        <div><div class="label">Vaka oyunu</div><h2>Sen olsan ne yapardın?</h2><div class="quiz" id="vaka"></div></div>
+        <div><div class="label">Mini test</div><h2>Ne kadar biliyorsun?</h2><div class="quiz" id="quiz"></div></div>
+      </div>
+    </section>
+
     <section id="olcum">
       <div class="label">Ölçüm sonucu</div>
       <h2>25 vakada asistan</h2>
@@ -937,7 +949,7 @@
       <div class="label">Acil durum kartı</div>
       <h2>112’yi ararken ne söylenir?</h2>
       <div class="k112">
-        <div class="kl"><button class="kb on" data-l="tr" type="button">Türkçe</button><button class="kb" data-l="en" type="button">English</button><button class="kb" data-l="ar" type="button">العربية</button></div>
+        <div class="kl"><button class="kb on" data-l="en" type="button">English</button><button class="kb" data-l="ru" type="button">Русский</button><button class="kb" data-l="de" type="button">Deutsch</button></div>
         <div class="kbody" id="kbody"><div class="knum">112</div><ol class="kph" id="kph"></ol>
           <div class="kfoot"><button id="kcopy" class="btn btn-red" type="button">Kopyala</button><small>Çeviriler örnektir; bir ana dil konuşuru ile doğrulanmalı. Operatör söyleyene kadar hattan ayrılma.</small></div></div>
       </div>
@@ -1004,15 +1016,6 @@
     </section>
 
     <div class="marq" aria-hidden="true"><div><span>112  ·  İLK YARDIM  ·  KAMPÜS  ·  HEMŞİRELİK KONTROLLÜ  ·  TANI KOYMAZ  ·  İLAÇ ÖNERMEZ  ·  </span><span>112  ·  İLK YARDIM  ·  KAMPÜS  ·  HEMŞİRELİK KONTROLLÜ  ·  TANI KOYMAZ  ·  İLAÇ ÖNERMEZ  ·  </span></div></div>
-
-    
-
-    <section id="test">
-      <div class="duo">
-        <div><div class="label">Vaka oyunu</div><h2>Sen olsan ne yapardın?</h2><div class="quiz" id="vaka"></div></div>
-        <div><div class="label">Mini test</div><h2>Ne kadar biliyorsun?</h2><div class="quiz" id="quiz"></div></div>
-      </div>
-    </section>
 
     <section>
       <div class="label">Kullanılanlar</div>
@@ -1474,13 +1477,6 @@
             v.replace(rg, function (m, off) { f.appendChild(document.createTextNode(v.slice(last, off))); var k = document.createElement('mark'); k.textContent = m; f.appendChild(k); last = off + m.length; return m; });
             f.appendChild(document.createTextNode(v.slice(last))); n.parentNode.replaceChild(f, n); }); }); });
 
-      /* EKG ayraçları */
-      T(function () { var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.6 }) : null;
-        q('.pg').forEach(function (pg) { var sc = q(':scope > section', pg); sc.forEach(function (s, i) { if (i < (pg.id === 'pg-app' ? 2 : 1)) return;
-          var d = document.createElement('div'); d.className = 'ecgd'; d.setAttribute('aria-hidden', 'true');
-          d.innerHTML = '<svg viewBox="0 0 1000 26" preserveAspectRatio="none"><path pathLength="1000" d="M0 13H300L316 13L326 2L340 24L352 6L360 13H640L656 13L666 2L680 24L692 6L700 13H1000"/></svg>';
-          s.parentNode.insertBefore(d, s); if (io) io.observe(d); else d.classList.add('in'); }); }); });
-
       /* daktilo etiketleri */
       T(function () { q('.label').forEach(function (l) { var t = l.textContent; l.setAttribute('aria-label', t); if (calm || !('IntersectionObserver' in window)) return;
         l.textContent = ''; l.style.minHeight = '1.4em';
@@ -1502,14 +1498,14 @@
           root.style.setProperty('--t1', C[k][0]); root.style.setProperty('--t2', C[k][1]); }
         addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(f); } }, { passive: true }); f(); });
 
-      /* 112 kartı (3 dil) */
+      /* 112 kartı (İngilizce · Rusça · Almanca) */
       T(function () { var L = {
-        tr: { d: 'ltr', p: ['Yardıma ihtiyacım var.', 'Adres: ______ (bina / kapı adını söyle)', 'Biri yaralandı.', 'Nefes almıyor / bilinci kapalı.', 'Lütfen hemen gelin.'] },
         en: { d: 'ltr', p: ['I need help.', 'Address: ______ (name the building / gate)', 'Someone is injured.', 'Not breathing / unconscious.', 'Please come immediately.'] },
-        ar: { d: 'rtl', p: ['أحتاج إلى مساعدة.', 'العنوان: ______ (اذكر اسم المبنى / البوابة)', 'هناك شخص مصاب.', 'لا يتنفس / فاقد الوعي.', 'من فضلكم، تعالوا فورًا.'] } }, cur = 'tr';
+        ru: { d: 'ltr', p: ['Мне нужна помощь.', 'Адрес: ______ (назовите здание / вход)', 'Человек ранен.', 'Не дышит / без сознания.', 'Пожалуйста, приезжайте немедленно.'] },
+        de: { d: 'ltr', p: ['Ich brauche Hilfe.', 'Adresse: ______ (Gebäude / Tor nennen)', 'Jemand ist verletzt.', 'Atmet nicht / bewusstlos.', 'Bitte kommen Sie sofort.'] } }, cur = 'en';
         function draw(l) { cur = l; var d = L[l], ol = $('kph'); ol.innerHTML = ''; $('kbody').setAttribute('dir', d.d); $('kbody').setAttribute('lang', l);
           d.p.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); }); q('.kb').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === l); }); }
-        q('.kb').forEach(function (b) { b.onclick = function () { draw(b.getAttribute('data-l')); }; }); draw('tr');
+        q('.kb').forEach(function (b) { b.onclick = function () { draw(b.getAttribute('data-l')); }; }); draw('en');
         $('kcopy').onclick = function () { var t = L[cur].p.join('\n'), b = $('kcopy'); function ok() { b.textContent = 'Kopyalandı ✓'; setTimeout(function () { b.textContent = 'Kopyala'; }, 1500); }
           if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { }); else ok(); }; });
 
