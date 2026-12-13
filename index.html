@@ -1779,7 +1779,12 @@ if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge ku
   <script>
 (function () {
   var root = document.documentElement;
- function L(a, b) { return root.lang === 'tr' ? a : b; }
+ function L(a, b) {
+    if (root.lang === 'tr') return a;
+    if (root.lang === 'en') return b;
+    var t = window.NBX && window.NBX[b];
+    return t ? t[root.lang === 'de' ? 0 : 1] : b;
+  }
 
   /* ---- Ölçüm bölümünü Proje & Ekip sayfasına taşı ---- */
   var olc = document.getElementById('olcum'), tak = document.getElementById('takim');
@@ -2168,7 +2173,8 @@ window.DRX = {
 
   function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function lookup(k, l) {
+function lookup(k, l) {
+    if (window.DRX && has(window.DRX, k) && window.DRX[k][IDX[l]]) return window.DRX[k][IDX[l]];
     if (has(T, k) && T[k][IDX[l]]) return T[k][IDX[l]];
     if (window.EN && has(window.EN, k)) return window.EN[k];
     return null;
@@ -2312,6 +2318,50 @@ window.DRX = {
   var saved = 'tr'; try { saved = localStorage.getItem('lang2') || 'tr'; } catch (e) {}
   if (saved === 'de' || saved === 'ru') apply(saved);
 })();
+</script>
+  <script>
+window.NBX = {
+'Unusual game':['Ungewöhnliches Spiel','Необычная игра'],
+'Pulse: keep the heart beating':['Puls: Halte das Herz am Schlagen','Пульс: сохрани сердцебиение'],
+'Streak':['Serie','Серия'],'Best':['Beste','Рекорд'],'Score':['Punkte','Очки'],
+'Decide on every sentence: Do or Don’t? The higher your streak, the faster the heart and the shorter the time.':['Entscheide bei jedem Satz: Tun oder Lassen? Je länger deine Serie, desto schneller das Herz und desto kürzer die Zeit.','Решайте по каждой фразе: делать или не делать? Чем длиннее серия, тем быстрее сердце и меньше времени.'],
+'Start':['Start','Начать'],'Don’t':['Lassen','Нельзя'],'Do':['Tun','Можно'],
+'Don’t ⛔':['Lassen ⛔','Нельзя ⛔'],'Do ✅':['Tun ✅','Можно ✅'],
+'Time’s up. ':['Zeit abgelaufen. ','Время вышло. '],
+'The pulse stopped. Best streak: ':['Der Puls hat ausgesetzt. Beste Serie: ','Пульс остановился. Лучшая серия: '],
+'Play again':['Nochmal spielen','Играть снова'],
+'For information only; in an emergency, call 112.':['Nur zur Information; im Notfall die 112 anrufen.','Только для информации; в экстренной ситуации звоните 112.'],
+'Cool a burn under running cool water.':['Kühle eine Verbrennung unter fließendem kühlem Wasser.','Охладите ожог под проточной прохладной водой.'],
+'Running cool water is the first step for a minor burn.':['Fließendes kühles Wasser ist der erste Schritt bei einer leichten Verbrennung.','Проточная прохладная вода — первый шаг при лёгком ожоге.'],
+'Put toothpaste on a burn.':['Trage Zahnpasta auf eine Verbrennung auf.','Нанесите зубную пасту на ожог.'],
+'Toothpaste and ice can make a burn worse.':['Zahnpasta und Eis können eine Verbrennung verschlimmern.','Зубная паста и лёд могут ухудшить ожог.'],
+'Tilt your head back during a nosebleed.':['Neige bei Nasenbluten den Kopf nach hinten.','При носовом кровотечении запрокиньте голову.'],
+'Blood runs down the throat; lean slightly forward.':['Das Blut läuft in den Rachen; beuge dich leicht nach vorn.','Кровь стекает в горло; слегка наклонитесь вперёд.'],
+'During a nosebleed, lean forward and pinch the soft part of the nose for 10 minutes.':['Beuge dich bei Nasenbluten nach vorn und drücke den weichen Teil der Nase 10 Minuten zu.','При носовом кровотечении наклонитесь вперёд и зажмите мягкую часть носа на 10 минут.'],
+'Correct: sit upright, lean forward, pinch.':['Richtig: aufrecht sitzen, nach vorn beugen, zudrücken.','Верно: сядьте прямо, наклонитесь вперёд, зажмите нос.'],
+'Put ice directly on a sprain.':['Lege Eis direkt auf eine Verstauchung.','Приложите лёд прямо к растяжению.'],
+'Ice is applied wrapped in a thin cloth.':['Eis wird in ein dünnes Tuch gewickelt aufgelegt.','Лёд прикладывают, завернув в тонкую ткань.'],
+'Wrap ice in a thin cloth and apply for 15–20 minutes.':['Wickle Eis in ein dünnes Tuch und lege es 15–20 Minuten auf.','Заверните лёд в тонкую ткань и держите 15–20 минут.'],
+'Short and through a cloth: correct.':['Kurz und durch ein Tuch: richtig.','Недолго и через ткань: верно.'],
+'For someone not breathing, call 112 first.':['Bei jemandem, der nicht atmet, zuerst die 112 anrufen.','Если человек не дышит, сначала звоните 112.'],
+'In serious cases the first step is always 112.':['In ernsten Fällen ist der erste Schritt immer die 112.','В серьёзных случаях первый шаг — всегда 112.'],
+'Give water to someone not breathing and wait.':['Gib jemandem, der nicht atmet, Wasser und warte.','Дайте не дышащему человеку воды и ждите.'],
+'Never give water; call 112 immediately.':['Gib nie Wasser; ruf sofort die 112 an.','Никогда не давайте воду; сразу звоните 112.'],
+'Apply direct pressure with a clean cloth to a bleeding wound.':['Übe mit einem sauberen Tuch direkten Druck auf eine blutende Wunde aus.','Прижмите чистую ткань прямо к кровоточащей ране.'],
+'Direct pressure slows the bleeding.':['Direkter Druck verlangsamt die Blutung.','Прямое давление замедляет кровотечение.'],
+'Pop the blisters on a burn.':['Steche Blasen an einer Verbrennung auf.','Проколите волдыри от ожога.'],
+'Blisters protect the injured area.':['Blasen schützen die verletzte Stelle.','Волдыри защищают повреждённое место.'],
+'Raise the legs slightly of a person who fainted and is breathing.':['Hebe bei einer ohnmächtigen, atmenden Person die Beine leicht an.','Слегка приподнимите ноги дышащему человеку, потерявшему сознание.'],
+'Lay them on their back and raise the legs.':['Auf den Rücken legen und die Beine anheben.','Уложите на спину и приподнимите ноги.'],
+'Massage a sprained ankle.':['Massiere ein verstauchtes Gelenk.','Массируйте растянутый сустав.'],
+'Massage can worsen the damage.':['Massieren kann den Schaden vergrößern.','Массаж может усилить повреждение.'],
+'Keep a sprained ankle above heart level.':['Halte ein verstauchtes Gelenk oberhalb des Herzens.','Держите растянутый сустав выше уровня сердца.'],
+'Elevation reduces swelling.':['Hochlagern verringert die Schwellung.','Возвышенное положение уменьшает отёк.'],
+'Give a medicine you know for the pain.':['Gib ein Medikament gegen die Schmerzen, das du kennst.','Дайте знакомое вам лекарство от боли.'],
+'Medication decisions belong to a doctor.':['Medikamentenentscheidungen gehören in ärztliche Hände.','Решения о лекарствах принимает врач.'],
+'With severe pain and inability to bear weight, go to the health unit.':['Bei starken Schmerzen und wenn man nicht auftreten kann, zur Gesundheitsstelle gehen.','При сильной боли и невозможности опереться идите в медпункт.'],
+'Professional evaluation is needed.':['Eine professionelle Untersuchung ist nötig.','Нужна профессиональная оценка.']
+};
 </script>
 </body>
 </html>
