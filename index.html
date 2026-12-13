@@ -1474,7 +1474,7 @@ if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge ku
   var $ = function (i) { return document.getElementById(i); };
 
   /* ---------- Çeviri sözlüğü (TR -> EN) ---------- */
-  var EN = {
+  var EN = window.EN = {
     /* genel / navigasyon */
     'İçeriğe atla':'Skip to content','Sesli komutu aç':'Enable voice commands',
     'Uygulama':'App','Oyun & Test':'Game & Quiz','Proje & Ekip':'Project & Team','Oyun':'Game','Proje':'Project','Dene':'Try',
@@ -1779,7 +1779,7 @@ if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge ku
   <script>
 (function () {
   var root = document.documentElement;
-  function L(a, b) { return root.lang === 'en' ? b : a; }
+ function L(a, b) { return root.lang === 'tr' ? a : b; }
 
   /* ---- Ölçüm bölümünü Proje & Ekip sayfasına taşı ---- */
   var olc = document.getElementById('olcum'), tak = document.getElementById('takim');
@@ -1923,6 +1923,256 @@ if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge ku
   }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
   screenStart();
+})();
+</script>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var $ = function (i) { return document.getElementById(i); };
+  var IDX = { de: 0, ru: 1 };
+  var TITLES = { de: 'Campus-Gesundheitsassistent · Erster Schritt bei Panik', ru: 'Кампусный помощник по здоровью · Первый шаг в панике' };
+  var TITLE_TR = 'Kampüs Sağlık Asistanı · Panikte ilk adım';
+
+  /* 'Türkçe': ['Almanca', 'Rusça'] */
+  var T = {
+    'Uygulama':['App','Приложение'],'Oyun & Test':['Spiel & Test','Игра и тест'],'Proje & Ekip':['Projekt & Team','Проект и команда'],
+    'Oyun':['Spiel','Игра'],'Proje':['Projekt','Проект'],'Dene':['Testen','Попробовать'],
+    'Uygulamayı aç':['App öffnen','Открыть приложение'],'Uygulamayı dene':['App ausprobieren','Попробовать приложение'],
+    'Kampüs Sağlık Asistanı':['Campus-Gesundheitsassistent','Кампусный помощник по здоровью'],
+    'Hemşirelik × Yazılım':['Pflege × Software','Сестринское дело × ПО'],
+    'Yapay Zekâ':['KI','ИИ'],'Sağlık':['Gesundheit','Здоровье'],'Mobil ve Web':['Mobil & Web','Мобильное и веб'],
+    'Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez.':['Ein Erste-Hilfe-Assistent, der Schritt für Schritt zeigt, was zu tun ist, wenn jemand auf dem Campus verletzt wird. Keine Diagnosen, keine Medikamentenempfehlungen.','Помощник по первой помощи: шаг за шагом показывает, что делать, если на кампусе кто-то пострадал. Не ставит диагнозы и не советует лекарства.'],
+    'Başlangıç':['Beginn','Начало'],'Sürüm':['Version','Версия'],'Teknoloji':['Technik','Технологии'],'Canlı':['Live','Онлайн'],
+    'Kasım 2026':['November 2026','Ноябрь 2026'],'v0.4 · 13. hafta':['v0.4 · Woche 13','v0.4 · 13-я неделя'],'Expo · Yapay zekâ':['Expo · KI','Expo · ИИ'],
+    'temel kart':['Kernkarten','основных карточек'],'ciddi vaka':['ernste Fälle','серьёзных случаев'],'test vakası':['Testfälle','тестовых случаев'],
+    'hafta':['Wochen','недель'],'yanıt süresi':['Antwortzeit','время ответа'],'sn':['Sek.','сек'],
+    'Genel bakış':['Überblick','Обзор'],
+    'Panik anında doğru ve güvenli ilk adım':['Der richtige, sichere erste Schritt bei Panik','Правильный и безопасный первый шаг в панике'],
+    'Problem':['Problem','Проблема'],'Ne yapacağını bilememek':['Nicht wissen, was zu tun ist','Не знать, что делать'],
+    'Çözüm':['Lösung','Решение'],'Telefonda, saniyeler içinde':['Auf dem Handy, in Sekunden','В телефоне, за секунды'],
+    'Hemşirelik kontrolünden geçti':['Von Pflegekräften geprüft','Проверено медсёстрами'],
+    'Ne yapar':['Was es kann','Что умеет'],'Özellikler':['Funktionen','Возможности'],
+    'İlk yardım kartları':['Erste-Hilfe-Karten','Карточки первой помощи'],
+    'Burkulmadan boğulmaya 10 temel durum ve 6 ciddi vaka; adımlar, yapılmaması gerekenler ve kaynaklar.':['10 Grundsituationen und 6 ernste Fälle, von der Verstauchung bis zum Ertrinken; Schritte, Dinge, die man vermeiden sollte, und Quellen.','10 основных ситуаций и 6 серьёзных случаев, от растяжения до утопления; шаги, чего делать нельзя, и источники.'],
+    'Asistana sor':['Assistenten fragen','Спросить помощника'],'Asistana Sor':['Assistenten fragen','Спросить помощника'],
+    'Sorunu yaz; yapay zekâ yalnızca uygulamadaki kartlara dayanarak, numaralı adımlarla yanıt verir.':['Schreib dein Problem; die KI antwortet nur auf Basis der Karten in der App, in nummerierten Schritten.','Опишите проблему; ИИ отвечает только по карточкам в приложении, пронумерованными шагами.'],
+    'Ciddi vakada 112':['112 bei ernsten Fällen','112 в серьёзных случаях'],
+    '“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı çıkar.':['Bei Formulierungen wie „atmet nicht“ erscheint sofort ein 112-Hinweis, ohne auf die Antwort zu warten.','При фразах вроде «не дышит» сразу появляется предупреждение о 112, не дожидаясь ответа.'],
+    'Benzer kartlar':['Ähnliche Karten','Похожие карточки'],'Her kartın altında en yakın üç kart gösterilir.':['Unter jeder Karte werden die drei ähnlichsten Karten angezeigt.','Под каждой карточкой показаны три ближайшие карточки.'],
+    'Sağlık birimi':['Gesundheitsstelle','Медпункт'],'Çalışma saatleri ve konum tek ekranda; arama yapmadan önce onay istenir.':['Öffnungszeiten und Standort auf einem Bildschirm; vor dem Anruf wird um Bestätigung gebeten.','Часы работы и адрес на одном экране; перед звонком запрашивается подтверждение.'],
+    'Erişilebilirlik':['Barrierefreiheit','Доступность'],'Büyük yazı modu, koyu mod ve arayüz için dil seçimi.':['Großschriftmodus, Dunkelmodus und Sprachauswahl für die Oberfläche.','Крупный шрифт, тёмная тема и выбор языка интерфейса.'],
+    'Günün ipucu':['Tipp des Tages','Совет дня'],'Bugün ne öğrenelim?':['Was lernen wir heute?','Что узнаем сегодня?'],
+    'Sonraki ipucu ›':['Nächster Tipp ›','Следующий совет ›'],'Bilgilendirme amaçlıdır; acil durumda 112’yi ara.':['Nur zur Information; im Notfall die 112 anrufen.','Только для информации; в экстренной ситуации звоните 112.'],
+    'Burkulma':['Verstauchung','Растяжение'],'Burun kanaması':['Nasenbluten','Носовое кровотечение'],'Yanık':['Verbrennung','Ожог'],'Acil durum':['Notfall','Экстренная ситуация'],
+    'Kesik':['Schnittwunde','Порез'],'Bayılma':['Ohnmacht','Обморок'],'İlaç':['Medikamente','Лекарства'],
+    'Buzu doğrudan cilde koyma; ince bir beze sarıp 15–20 dakika uygula.':['Eis nicht direkt auf die Haut legen; in ein dünnes Tuch wickeln und 15–20 Minuten anwenden.','Не прикладывайте лёд прямо к коже; оберните тонкой тканью и держите 15–20 минут.'],
+    'Başını geriye atma; hafifçe öne eğ ve burnunun yumuşak kısmını 10 dakika sık.':['Den Kopf nicht nach hinten neigen; leicht nach vorn beugen und den weichen Teil der Nase 10 Minuten zudrücken.','Не запрокидывайте голову; слегка наклонитесь вперёд и зажмите мягкую часть носа на 10 минут.'],
+    'Hafif yanıkta ilk adım, bölgeyi akan serin suyun altında soğutmaktır. Diş macunu ve buz sürme.':['Bei einer leichten Verbrennung zuerst die Stelle unter fließendem kühlem Wasser kühlen. Keine Zahnpasta und kein Eis auftragen.','При лёгком ожоге сначала охладите место под проточной прохладной водой. Не наносите зубную пасту и не прикладывайте лёд.'],
+    'Nefes almayan biri için ilk adım 112’yi aramaktır. Sakin kal, adresini net söyle.':['Bei jemandem, der nicht atmet, zuerst die 112 anrufen. Ruhig bleiben und die Adresse klar nennen.','Если человек не дышит, сначала позвоните 112. Сохраняйте спокойствие и чётко назовите адрес.'],
+    'Kanayan bölgeye temiz bir bezle doğrudan baskı uygula; bezi kaldırıp kanamayı kontrol etmeye çalışma.':['Mit einem sauberen Tuch direkten Druck auf die blutende Stelle ausüben; das Tuch nicht abheben, um die Blutung zu prüfen.','Прижмите чистую ткань прямо к кровоточащему месту; не снимайте её, чтобы проверить кровотечение.'],
+    'Nefes alan ama bayılan kişiyi sırtüstü yatır, bacaklarını hafifçe kaldır; kısa sürede ayılmazsa 112’yi ara.':['Eine ohnmächtige Person, die atmet, auf den Rücken legen und die Beine leicht anheben; kommt sie nicht schnell zu sich, die 112 anrufen.','Дышащего человека без сознания уложите на спину и слегка приподнимите ноги; если он быстро не очнётся, позвоните 112.'],
+    'Yanıkta oluşan kabarcıkları patlatma; bölgeyi temiz ve nemli bir bezle koru.':['Brandblasen nicht aufstechen; die Stelle mit einem sauberen, feuchten Tuch schützen.','Не прокалывайте волдыри от ожога; защитите место чистой влажной тканью.'],
+    'İlaç kararı hekime aittir; bu yüzden asistan da hiçbir durumda ilaç önermez.':['Medikamentenentscheidungen gehören in ärztliche Hände; deshalb empfiehlt der Assistent nie Medikamente.','Решения о лекарствах принимает врач; поэтому помощник никогда не советует лекарства.'],
+    'ocak':['Januar','январь'],'şubat':['Februar','февраль'],'mart':['März','март'],'nisan':['April','апрель'],'mayıs':['Mai','май'],'haziran':['Juni','июнь'],
+    'temmuz':['Juli','июль'],'ağustos':['August','август'],'eylül':['September','сентябрь'],'ekim':['Oktober','октябрь'],'kasım':['November','ноябрь'],'aralık':['Dezember','декабрь'],
+    'pazartesi':['Montag','понедельник'],'salı':['Dienstag','вторник'],'çarşamba':['Mittwoch','среда'],'perşembe':['Donnerstag','четверг'],'cuma':['Freitag','пятница'],'cumartesi':['Samstag','суббота'],'pazar':['Sonntag','воскресенье'],
+    'Tur':['Tour','Тур'],'Uygulamayı gez':['App entdecken','Обзор приложения'],
+    '1 · Kartı bul':['1 · Karte finden','1 · Найдите карточку'],'2 · Asistana sor':['2 · Assistenten fragen','2 · Спросите помощника'],'3 · Ciddi vakada 112':['3 · 112 bei ernsten Fällen','3 · 112 в серьёзных случаях'],
+    'Videolar':['Videos','Видео'],'İzleyin':['Ansehen','Смотрите'],'Merak edilenler':['Häufige Fragen','Вам интересно'],'Sık sorulan sorular':['Häufig gestellte Fragen','Частые вопросы'],
+    'Teşhis koyar mı, ilaç önerir mi?':['Stellt es Diagnosen oder empfiehlt es Medikamente?','Ставит ли он диагнозы и советует ли лекарства?'],
+    'Yanıtları nereden alıyor?':['Woher stammen die Antworten?','Откуда берутся ответы?'],
+    'Ciddi bir durumda ne olur?':['Was passiert in einer ernsten Situation?','Что происходит в серьёзной ситуации?'],
+    'Yapay zekâ anahtarı telefonda mı duruyor?':['Liegt der KI-Schlüssel auf dem Handy?','Хранится ли ключ ИИ в телефоне?'],
+    'Hangi cihazlarda çalışır?':['Auf welchen Geräten läuft es?','На каких устройствах работает?'],
+    'Gerçek bir acil durumda buna güvenebilir miyim?':['Kann ich mich in einem echten Notfall darauf verlassen?','Можно ли полагаться на это в настоящей экстренной ситуации?'],
+    'Canlı uygulama':['Live-App','Живое приложение'],'Burada hemen dene':['Gleich hier testen','Попробуйте прямо здесь'],
+    'Yeni sekmede aç':['In neuem Tab öffnen','Открыть в новой вкладке'],'Telefonunda dene':['Auf dem Handy testen','Попробуйте на телефоне'],
+    'Web’de aç':['Im Web öffnen','Открыть в вебе'],'Uygulamayı değerlendir':['App bewerten','Оцените приложение'],'Yıldıza dokunarak puan ver.':['Tippe auf einen Stern zum Bewerten.','Нажмите на звезду, чтобы оценить.'],
+    'Oyun & Test sayfasına geç →':['Zu Spiel & Test →','К игре и тесту →'],'← Uygulama':['← App','← Приложение'],'Proje & Ekip →':['Projekt & Team →','Проект и команда →'],
+    '← Oyun & Test sayfasına dön':['← Zurück zu Spiel & Test','← Назад к игре и тесту'],
+    'Canlı örnek':['Live-Beispiel','Живой пример'],'Bir durum seç, asistanın nasıl yanıt verdiğini gör':['Wähle eine Situation und sieh, wie der Assistent antwortet','Выберите ситуацию и посмотрите, как отвечает помощник'],
+    'Bileğimi burktum':['Ich habe mir das Handgelenk verstaucht','Я растянул запястье'],'Burnum kanıyor':['Meine Nase blutet','У меня идёт кровь из носа'],'Nefes almıyor!':['Atmet nicht!','Не дышит!'],
+    'örnek demo':['Beispiel-Demo','пример'],'Soldan bir durum seç; asistanın yanıtı burada görünür.':['Wähle links eine Situation; die Antwort des Assistenten erscheint hier.','Выберите ситуацию слева; ответ помощника появится здесь.'],
+    'Vaka oyunu':['Fallspiel','Игра-кейс'],'Sen olsan ne yapardın?':['Was würdest du tun?','Что бы сделали вы?'],'Mini test':['Mini-Test','Мини-тест'],'Ne kadar biliyorsun?':['Wie viel weißt du?','Сколько вы знаете?'],
+    'Tekrar dene':['Nochmal versuchen','Попробовать снова'],'Baştan oyna':['Neu spielen','Играть заново'],'Sonraki soru':['Nächste Frage','Следующий вопрос'],'Sonucu gör':['Ergebnis ansehen','Посмотреть результат'],'Devam et':['Weiter','Продолжить'],
+    'Ölçüm sonucu':['Messergebnis','Результат измерения'],'25 vakada asistan':['Der Assistent in 25 Fällen','Помощник на 25 случаях'],
+    'Model A ortalama puan (0–2)':['Modell A Durchschnitt (0–2)','Модель A, средний балл (0–2)'],'Model B ortalama puan (0–2)':['Modell B Durchschnitt (0–2)','Модель B, средний балл (0–2)'],
+    'Ortalama yanıt süresi':['Durchschnittliche Antwortzeit','Среднее время ответа'],'Yanıt süresi (sn)':['Antwortzeit (Sek.)','Время ответа (сек)'],
+    'Model A (0–2)':['Modell A (0–2)','Модель A (0–2)'],'Model B (0–2)':['Modell B (0–2)','Модель B (0–2)'],
+    'Ölçüm devam ediyor; sonuçlar 13. hafta sonunda eklenecek.':['Die Messung läuft; die Ergebnisse werden am Ende von Woche 13 ergänzt.','Измерение продолжается; результаты добавим в конце 13-й недели.'],
+    'Acil durum kartı':['Notfallkarte','Карточка экстренной помощи'],'112’yi ararken ne söylenir?':['Was sagt man beim Anruf der 112?','Что говорить при звонке на 112?'],'Kopyala':['Kopieren','Копировать'],
+    'Nasıl yaptık':['So haben wir es gemacht','Как мы это сделали'],'Arka planda':['Im Hintergrund','За кулисами'],
+    'Veri akışı':['Datenfluss','Поток данных'],'Bir soru nasıl yanıtlanır?':['Wie wird eine Frage beantwortet?','Как отвечают на вопрос?'],
+    'Kullanıcı':['Nutzer','Пользователь'],'soruyu yazar':['schreibt die Frage','вводит вопрос'],'Kartlar':['Karten','Карточки'],
+    'Fark':['Unterschied','Отличие'],'Neden bu asistan?':['Warum dieser Assistent?','Почему этот помощник?'],
+    'Rastgele web araması':['Zufällige Websuche','Случайный веб-поиск'],'Genel sohbet botu':['Allgemeiner Chatbot','Универсальный чат-бот'],
+    'Yanıtın kaynağı belli mi?':['Ist die Quelle der Antwort klar?','Известен ли источник ответа?'],'Ciddi vakada 112 uyarısı':['112-Hinweis bei ernsten Fällen','Предупреждение о 112 в серьёзных случаях'],
+    'İlaç önerir mi?':['Empfiehlt es Medikamente?','Советует ли лекарства?'],'Kampüse özel bilgi':['Campus-spezifische Infos','Информация о кампусе'],
+    'Başarılar':['Erfolge','Достижения'],'Şimdiye kadar':['Bisher','На данный момент'],'~3 saniye':['~3 Sekunden','~3 секунды'],'Kurallara uyum':['Regeltreue','Соблюдение правил'],
+    'Kullanılanlar':['Verwendet','Использовано'],'Teknolojiler':['Technologien','Технологии'],'Takım':['Team','Команда'],'Arkasındaki 6 kişi':['Die 6 Personen dahinter','6 человек в команде'],
+    'Ürün sahibi':['Product Owner','Владелец продукта'],'Teknik lider':['Technischer Leiter','Технический лидер'],'Uygulama geliştiricisi':['App-Entwicklerin','Разработчица приложения'],
+    'AI ve ölçüm sorumlusu':['KI- und Messverantwortlicher','Ответственный за ИИ и измерения'],'Web sayfası sorumlusu':['Verantwortliche für die Webseite','Ответственная за веб-страницу'],
+    'İçerik ve yayın sorumlusu':['Verantwortliche für Inhalt und Veröffentlichung','Ответственная за контент и публикацию'],
+    'Sürüm notları':['Versionshinweise','Заметки о версиях'],'Haftadan haftaya':['Woche für Woche','Неделя за неделей'],
+    'Proje ilerlemesi · 13 / 14 hafta':['Projektfortschritt · Woche 13 / 14','Ход проекта · неделя 13 / 14'],
+    '10. hafta':['Woche 10','10-я неделя'],'11. hafta':['Woche 11','11-я неделя'],'12. hafta':['Woche 12','12-я неделя'],'13. hafta':['Woche 13','13-я неделя'],
+    'Kod deposu':['Code-Repository','Репозиторий'],'Sunum modu (P)':['Präsentationsmodus (P)','Режим презентации (P)'],'İlk ziyaret turu':['Einführungstour','Тур для новичков']
+  };
+  var RX = {
+    de: [[/^Soru (\d+) \/ (\d+)$/, 'Frage $1 / $2'], [/^Adım (\d+) \/ (\d+)$/, 'Schritt $1 / $2'], [/^Puan: (\d+)$/, 'Punkte: $1']],
+    ru: [[/^Soru (\d+) \/ (\d+)$/, 'Вопрос $1 / $2'], [/^Adım (\d+) \/ (\d+)$/, 'Шаг $1 / $2'], [/^Puan: (\d+)$/, 'Очки: $1']]
+  };
+  var TODAY = { de: ' · heute', ru: ' · сегодня' };
+  var FLAGS = { de: '🇩🇪', ru: '🇷🇺' };
+
+  var lang = 'tr', obs = null, busy = false, marked = [], attrsList = [], titleChanged = false;
+  var ATTRS = ['aria-label', 'title', 'placeholder', 'data-tip', 'alt'], SEL = '[aria-label],[title],[placeholder],[data-tip],[alt]';
+
+  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function lookup(k, l) {
+    if (has(T, k) && T[k][IDX[l]]) return T[k][IDX[l]];
+    if (window.EN && has(window.EN, k)) return window.EN[k];
+    return null;
+  }
+  function tr(s, l) {
+    var k = norm(s); if (!k) return null;
+    var t = lookup(k, l); if (t != null) return t;
+    var m = k.match(/^(.*) · bugün$/);
+    if (m) { var c = tr(m[1], l); return (c || m[1]) + TODAY[l]; }
+    var a = RX[l];
+    for (var i = 0; i < a.length; i++) { if (a[i][0].test(k)) return k.replace(a[i][0], a[i][1]); }
+    return null;
+  }
+  function skip(n) {
+    var p = n.parentNode; if (!p) return true;
+    var t = p.nodeName; if (t === 'SCRIPT' || t === 'STYLE' || t === 'TEXTAREA') return true;
+    return !!(p.closest && p.closest('#kph,.lang,.kl,#tourhl'));
+  }
+  function doNode(n) {
+    if (skip(n)) return;
+    var o = n._d !== undefined ? n._d : n.nodeValue, t = tr(o, lang);
+    if (t == null) return;
+    if (n._d === undefined) n._d = n.nodeValue;
+    n._dt = o.match(/^\s*/)[0] + t + o.match(/\s*$/)[0]; n.nodeValue = n._dt;
+  }
+  function walk(node, fn) {
+    var w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), n, list = [];
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach(fn);
+  }
+  function doMarks() {
+    var ps = [];
+    document.querySelectorAll('mark').forEach(function (m) { if (ps.indexOf(m.parentNode) < 0) ps.push(m.parentNode); });
+    var h1 = document.querySelector('h1'); if (h1 && ps.indexOf(h1) < 0) ps.push(h1);
+    ps.forEach(function (p) {
+      if (p._dh !== undefined) return;
+      var t = tr(p.textContent, lang); if (t == null) return;
+      p._dh = p.innerHTML; marked.push(p);
+      if (p.nodeName === 'H1') p.textContent = t; else p.innerHTML = t.replace(/112/g, '<mark>112</mark>');
+    });
+  }
+  function doAttrs(r) {
+    var list = [];
+    if (r.nodeType === 1 && r.matches && r.matches(SEL)) list.push(r);
+    if (r.querySelectorAll) r.querySelectorAll(SEL).forEach(function (e) { list.push(e); });
+    list.forEach(function (e) {
+      if (e.closest('.lang')) return;
+      ATTRS.forEach(function (a) {
+        if (!e.hasAttribute(a)) return;
+        var key = '_da_' + a, cur = e.getAttribute(a), o = e[key] !== undefined ? e[key] : cur, t = tr(o, lang);
+        if (t == null) return;
+        if (e[key] === undefined) { e[key] = cur; attrsList.push([e, a, cur]); }
+        e.setAttribute(a, t);
+      });
+    });
+  }
+  function connect() { if (obs) obs.observe(document.body, { childList: true, subtree: true, characterData: true }); }
+
+  obs = new MutationObserver(function (rs) {
+    if (lang === 'tr') return;
+    obs.disconnect();
+    rs.forEach(function (r) {
+      if (r.type === 'characterData') {
+        var n = r.target; if (n._dt !== undefined && n.nodeValue !== n._dt) n._d = undefined; doNode(n);
+      } else {
+        r.addedNodes.forEach(function (a) {
+          if (a.nodeType === 3) doNode(a);
+          else if (a.nodeType === 1) { walk(a, doNode); doAttrs(a); }
+        });
+      }
+    });
+    doMarks(); connect();
+  });
+
+  function ui(l) {
+    var f = $('langFlag'), nm = $('langName');
+    if (f) f.textContent = FLAGS[l]; if (nm) nm.textContent = l.toUpperCase();
+    document.querySelectorAll('.lang-menu button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === l); });
+  }
+  function apply(l) {
+    obs.disconnect(); lang = l;
+    doMarks(); walk(document.body, doNode); doAttrs(document);
+    document.title = TITLES[l]; titleChanged = true;
+    root.lang = l; ui(l); connect();
+    try { localStorage.setItem('lang2', l); } catch (e) {}
+  }
+  function restore() {
+    if (lang === 'tr') return;
+    obs.disconnect();
+    marked.forEach(function (p) {
+      if (p._dh === undefined) return;
+      p.innerHTML = p._dh; p._dh = undefined;
+      p.querySelectorAll('.w').forEach(function (w) { w.style.animation = 'none'; });
+    });
+    marked = [];
+    walk(document.body, function (n) {
+      if (n._d !== undefined) { if (n.nodeValue === n._dt) n.nodeValue = n._d; n._d = undefined; n._dt = undefined; }
+    });
+    attrsList.forEach(function (x) { x[0].setAttribute(x[1], x[2]); x[0]['_da_' + x[1]] = undefined; });
+    attrsList = [];
+    if (titleChanged) { document.title = TITLE_TR; titleChanged = false; }
+    lang = 'tr'; root.lang = 'tr'; connect();
+  }
+
+  /* menüye DE ve RU düğmelerini ekle */
+  var menu = $('langMenu');
+  if (!menu) return;
+  [['de', '🇩🇪', 'Deutsch'], ['ru', '🇷🇺', 'Русский']].forEach(function (x) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-lang', x[0]);
+    b.innerHTML = '<span class="flag">' + x[1] + '</span>' + x[2]; menu.appendChild(b);
+  });
+
+  /* yakalama aşaması: mevcut TR/EN düğmelerinden ÖNCE çalışır */
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('button[data-lang]');
+    if (!b || busy) return;
+    var l = b.getAttribute('data-lang');
+    restore();
+    if (l === 'tr' || l === 'en') { try { localStorage.setItem('lang2', l); } catch (x) {} return; }
+    e.stopPropagation(); e.stopImmediatePropagation();
+    menu.classList.remove('on');
+    busy = true;
+    var trb = menu.querySelector('button[data-lang="tr"]'); if (trb) trb.click();
+    busy = false;
+    apply(l);
+  }, true);
+
+  /* sesli okuma dili */
+  try {
+    var ss = window.speechSynthesis;
+    if (ss && window.SpeechSynthesis) {
+      var prev = ss.speak.bind(ss);
+      ss.speak = function (u) {
+        if (lang === 'de' || lang === 'ru') { try { u.lang = lang === 'de' ? 'de-DE' : 'ru-RU'; } catch (e) {} return SpeechSynthesis.prototype.speak.call(ss, u); }
+        return prev(u);
+      };
+    }
+  } catch (e) {}
+
+  /* sayfa açılışında kayıtlı dili uygula */
+  var saved = 'tr'; try { saved = localStorage.getItem('lang2') || 'tr'; } catch (e) {}
+  if (saved === 'de' || saved === 'ru') apply(saved);
 })();
 </script>
 </body>
