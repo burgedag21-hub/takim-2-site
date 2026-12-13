@@ -1345,7 +1345,7 @@ q('.card,.team li,.tl li,.tech span,.stats > div').forEach(function (c) { var k 
 T(function () {
 var big = document.querySelector('#intro .big'), tgt = document.querySelector('.nav .brand .logo'), intro = $('intro');
 function $(i) { return document.getElementById(i); }
-if (!big || !tgt || calm || !big.animate) { root.classList.add('landed'); return; }
+if (!big || !tgt || !big.animate) { root.classList.add('landed'); return; }
 function fly() {
 var a = big.getBoundingClientRect(), b = tgt.getBoundingClientRect(), f = big.cloneNode(true);
 f.removeAttribute('class'); f.id = 'fly'; f.style.left = a.left + 'px'; f.style.top = a.top + 'px'; f.style.width = a.width + 'px'; f.style.height = a.height + 'px';
