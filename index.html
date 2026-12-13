@@ -532,9 +532,6 @@
     @keyframes rip { to { transform: scale(1); opacity: 0; } }
     #fab { position: fixed; right: 68px; bottom: 16px; z-index: 54; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 12px; height: 42px; border-radius: 99px; background: var(--red); color: #fff; font-weight: 700; font-size: 13px; text-decoration: none; box-shadow: 0 10px 25px -8px rgba(220, 38, 38, 0.7); opacity: 0; pointer-events: none; transform: translateY(20px) scale(0.7); transform-origin: right bottom; transition: 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
     #fab.on { opacity: 1; pointer-events: auto; transform: none; } #fab span { font-size: 16px; }
-    .fbk { margin-top: 14px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); display: grid; gap: 10px; font-size: 13.5px; }
-    .fbk textarea, .fbk input { font: inherit; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; resize: vertical; outline: 0; } .fbk textarea:focus, .fbk input:focus { border-color: var(--red); }
-    .fbr { display: flex; gap: 10px; } .fbr .btn { height: 40px; flex-shrink: 0; }
     .k112 { max-width: 640px; } .kl { display: flex; gap: 8px; margin-bottom: 14px; }
     .kb { font: inherit; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; transition: 0.2s; } .kb.on { background: var(--red); border-color: var(--red); color: #fff; }
     .kbody { border: 1px solid var(--line); border-radius: 18px; background: var(--card); padding: 24px; }
@@ -550,7 +547,7 @@
     #tourpop { position: fixed; display: none; z-index: 301; background: var(--card); border: 1px solid var(--red); border-radius: 14px; padding: 14px 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); font-size: 13px; } #tourpop b { display: block; font-size: 15px; margin-bottom: 4px; } #tourpop p { color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
     .tpb { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .tpb span { color: var(--muted); font-size: 12px; } .tpb button { font: inherit; font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; } #tnxb { background: var(--red); border-color: var(--red); color: #fff; }
     html.present #fab { display: none; }
-    @media (max-width: 800px) { .flow { grid-template-columns: 1fr; } .flow::before, .pkt { display: none; } .fn { opacity: 1; } #fab { bottom: 76px; right: 64px; } .fbr { flex-direction: column; } }
+    @media (max-width: 800px) { .flow { grid-template-columns: 1fr; } .flow::before, .pkt { display: none; } .fn { opacity: 1; } #fab { bottom: 76px; right: 64px; } }
     @media print { #fab, #tourhl, #tourpop { display: none !important; } }
     @keyframes n0{0%,0.9%{opacity:.55;border-color:var(--line);transform:none;}1%,15%{opacity:1;border-color:#dc2626;transform:translateY(-4px);box-shadow:0 12px 26px -12px rgba(220,38,38,.7);}17%,100%{opacity:.55;border-color:var(--line);transform:none;}} .n0 { animation: n0 8s linear infinite; }
     @keyframes n1{0%,18.9%{opacity:.55;border-color:var(--line);transform:none;}19%,33%{opacity:1;border-color:#dc2626;transform:translateY(-4px);box-shadow:0 12px 26px -12px rgba(220,38,38,.7);}35%,100%{opacity:.55;border-color:var(--line);transform:none;}} .n1 { animation: n1 8s linear infinite; }
@@ -678,6 +675,17 @@
     .pscr .mk2-card, .pscr .note { width: 84%; }
     .pscr img { display: none; width: 100%; height: 100%; object-fit: cover; object-position: top; }
     @media (max-width: 800px) { .how { grid-template-columns: 1fr; } .pphone { transform: none; } }
+  
+    /* v16: nasıl kullanılır kartı + sesli komut */
+    .nsteps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+    .nsteps li { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-right: 1px solid var(--line); }
+    .nsteps li:last-child { border-right: 0; }
+    .nsteps b { display: block; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+    .nsteps div span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+    #mic.on { background: var(--red); border-color: var(--red); color: #fff; animation: glow 2.4s ease-in-out infinite; }
+    #vstat { display: none; position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 260; max-width: 90vw; background: rgba(0, 0, 0, 0.85); color: #fff; font-size: 13px; font-weight: 600; padding: 9px 18px; border-radius: 99px; text-align: center; }
+    #vstat.on { display: block; }
+    @media (max-width: 800px) { .nsteps { grid-template-columns: 1fr; } .nsteps li { border-right: 0; border-bottom: 1px solid var(--line); } .nsteps li:last-child { border-bottom: 0; } #vstat { bottom: 76px; } }
   </style>
 </head>
 <body>
@@ -686,14 +694,16 @@
   <a id="fab" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer"><span>📱</span>Uygulamayı aç</a>
   <div id="tourhl"></div><div id="tourpop"><b></b><p></p><div class="tpb"><button id="tskip" type="button">Geç</button><span id="tstep"></span><button id="tnxb" type="button">İleri</button></div></div>
   <div id="phint">← → ile ilerle · Esc ile çık</div>
+  <div id="vstat" role="status" aria-live="polite"></div>
   <a class="skip" href="#top">İçeriğe atla</a>
+  <button class="skip" id="skipmic" type="button" style="top:52px;border:0">Sesli komutu aç</button>
   <div class="orb o1"></div><div class="orb o2"></div>
   <button id="up" type="button" aria-label="Yukarı çık">↑</button>
   <button id="aa" type="button" aria-label="Erişilebilirlik">Aa</button>
   <div id="apanel"><b>Erişilebilirlik</b><div class="r"><button type="button" data-a="-">A−</button><button type="button" data-a="+">A+</button></div><label><input type="checkbox" id="hc"> Yüksek kontrast</label><label><input type="checkbox" id="lx"> Okunaklı yazı tipi</label></div>
   <nav class="bnav" aria-label="Alt menü"><button data-pg="uygulama" class="on" type="button">Uygulama</button><button data-pg="oyun" type="button">Oyun</button><button data-pg="proje" type="button">Proje</button><a href="#dene">Dene</a></nav>
   <div id="cmd"><div class="cbox"><input id="ci" placeholder="Ara veya komut yaz… (örn. burkulma)" autocomplete="off"><div id="cl"></div></div></div>
-  <div id="help"><div class="cbox"><div class="hl"><div><b>Ctrl + K</b>Arama ve komutlar</div><div><b>P</b>Sunum modu</div><div><b>← →</b>Sunumda ilerle</div><div><b>?</b>Bu pencere</div><div><b>Esc</b>Kapat</div></div></div></div>
+  <div id="help"><div class="cbox"><div class="hl"><div><b>Ctrl + K</b>Arama ve komutlar</div><div><b>P</b>Sunum modu</div><div><b>← →</b>Sunumda ilerle</div><div><b>?</b>Bu pencere</div><div><b>V</b>Sesli komut aç / kapat</div><div><b>R</b>Sesli oku / durdur</div><div><b>Esc</b>Kapat</div></div></div></div>
   <div id="intro" aria-hidden="true">
     <div class="big"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/></svg></div>
     <div class="t">Kampüs Sağlık Asistanı</div>
@@ -704,7 +714,7 @@
     <div class="box">
       <a class="brand" href="#uygulama" data-pg="uygulama"><span class="logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span><span class="bt">Kampüs Sağlık Asistanı</span></a>
       <div class="tabs"><button class="tab on" data-pg="uygulama" type="button">Uygulama</button><button class="tab" data-pg="oyun" type="button">Oyun &amp; Test</button><button class="tab" data-pg="proje" type="button">Proje &amp; Ekip</button></div>
-      <div class="nr"><button class="tbtn" id="theme" type="button" aria-label="Temayı değiştir">🌙</button><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a></div>
+      <div class="nr"><button class="tbtn" id="rdtop" type="button" aria-label="Sayfayı sesli oku (R)" aria-pressed="false" title="Sesli oku (R)">🔊</button><button class="tbtn" id="mic" type="button" aria-label="Sesli komutu aç (V)" aria-pressed="false" title="Sesli komut (V)">🎤</button><button class="tbtn" id="theme" type="button" aria-label="Temayı değiştir">🌙</button><a class="btn btn-red" href="https://takim-2-ilk-yardim.expo.app" target="_blank" rel="noopener noreferrer">Uygulamayı aç</a></div>
     </div>
   </nav>
 
@@ -803,36 +813,13 @@
     </section>
 
     <section id="nasil">
-      <div class="how">
-        <div>
-          <div class="label">Nasıl kullanılır</div>
-          <h2>Üç adımda</h2>
-          <ol class="steps">
-            <li><span class="num">1</span><div><b>Burkulma kartını bul</b><span>Ana sayfa → İlk Yardım Kartları → arama kutusuna “burkulma” yaz → karta dokun.</span></div></li>
-            <li><span class="num">2</span><div><b>Sağlık biriminin saatini öğren</b><span>Ana sayfada aşağı kaydır; Sağlık Birimi kutusunda saatler ve konum yazar.</span></div></li>
-            <li><span class="num">3</span><div><b>Asistana soru sor</b><span>Ana sayfa → Soru Sor → sorunu yaz → Gönder.</span></div></li>
-          </ol>
-        </div>
-        <div class="pshow">
-          <div class="pphone">
-            <div class="pscr">
-              <div class="mk2">
-                <div class="mk-bar">←&nbsp; Soru Sor</div>
-                <div class="mk2-card">
-                  <span class="pill">Yapay zekâ asistanı</span>
-                  <b>Ne öğrenmek istersiniz?</b>
-                  <small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small>
-                  <div class="ta">Sorunuzu yazın…</div>
-                  <div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div>
-                  <div class="gb">Gönder</div>
-                </div>
-                <div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div>
-              </div>
-              <img src="ekran-2.png" alt="Soru Sor ekranı" onload="this.style.display='block';this.previousElementSibling.style.display='none'" />
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="label">Nasıl kullanılır</div>
+      <h2>Üç adımda</h2>
+      <ol class="nsteps">
+        <li><span class="num">1</span><div><b>Kartı bul</b><span>İlk Yardım Kartları → “burkulma” ara</span></div></li>
+        <li><span class="num">2</span><div><b>Saati öğren</b><span>Ana sayfa → Sağlık Birimi kutusu</span></div></li>
+        <li><span class="num">3</span><div><b>Asistana sor</b><span>Soru Sor → yaz → Gönder</span></div></li>
+      </ol>
     </section>
 
     <section id="videolar">
@@ -880,7 +867,6 @@
       </div>
       <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2z" fill="#f59e0b"/><path d="M12 9v5M12 16.5v1.5" stroke="#1c1113" stroke-width="2" stroke-linecap="round"/></svg>Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.</div>
       <div class="rate"><b>Uygulamayı değerlendir</b><span id="stars"><button type="button" aria-label="1 yıldız">★</button><button type="button" aria-label="2 yıldız">★</button><button type="button" aria-label="3 yıldız">★</button><button type="button" aria-label="4 yıldız">★</button><button type="button" aria-label="5 yıldız">★</button></span><span class="th"><button type="button" aria-label="Beğendim">👍</button><button type="button" aria-label="Beğenmedim">👎</button></span><span id="rtx" class="mut" style="margin:0"></span></div>
-      <div class="fbk"><b>Düşüncelerini yaz</b><textarea id="fbt" rows="3" maxlength="500" placeholder="Ne beğendin, ne eksik?"></textarea><div class="fbr"><input id="fbn" type="text" maxlength="60" placeholder="Adın (isteğe bağlı)"><button id="fbb" class="btn btn-red" type="button">Gönder</button></div><span id="fbs" class="mut" style="margin:0"></span></div>
     </section>
 
     <div class="pnext"><button class="btn btn-red" data-pg="oyun" type="button">Oyun &amp; Test sayfasına geç →</button></div>
@@ -896,7 +882,7 @@
           <button class="ai" type="button"><b>2 · Asistana sor</b><p>Durumu kendi cümlelerinle yaz; yanıt yalnızca kartlara dayanır ve numaralı adımlarla gelir.</p></button>
           <button class="ai" type="button"><b>3 · Ciddi vakada 112</b><p>“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.</p></button>
         </div>
-        <div class="tphone"><div class="tscr on"></div><div class="tscr"></div><div class="tscr"><div class="s112"><div class="mk-bar">Kampüs Sağlık Asistanı</div><div class="a112"><b>112’yi hemen ara</b><p>Yanıt beklenmeden uyarı çıkar.</p><span>Aramayı onayla</span></div></div></div></div>
+        <div class="tphone"><div class="tscr on"></div><div class="tscr"><div class="mk2"><div class="mk-bar">←&nbsp; Soru Sor</div><div class="mk2-card"><span class="pill">Yapay zekâ asistanı</span><b>Ne öğrenmek istersiniz?</b><small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small><div class="ta">Sorunuzu yazın…</div><div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div><div class="gb">Gönder</div></div><div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div></div></div><div class="tscr"><div class="s112"><div class="mk-bar">Kampüs Sağlık Asistanı</div><div class="a112"><b>112’yi hemen ara</b><p>Yanıt beklenmeden uyarı çıkar.</p><span>Aramayı onayla</span></div></div></div></div>
       </div></div>
     </section>
 
@@ -1057,8 +1043,8 @@
 
   <footer>
     <div class="box foot">
-      <span>Kampüs Sağlık Asistanı · Panikte ilk adım · Bu bir ders projesidir; tüm veriler sentetiktir.<span id="upd"></span></span>
-      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button> · <button class="plink" id="rd" type="button">🔊 Sesli oku</button> · <button class="plink" id="turbtn" type="button">İlk ziyaret turu</button></span>
+      <span>Kampüs Sağlık Asistanı · Panikte ilk adım · Bu bir ders projesidir; tüm veriler sentetiktir. Sayfanın kodu ve metinleri Claude (Anthropic) yardımıyla hazırlandı.<span id="upd"></span></span>
+      <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button> · <button class="plink" id="turbtn" type="button">İlk ziyaret turu</button></span>
     </div>
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -1311,7 +1297,7 @@
       /* sesli oku */
       function read() { var ss = window.speechSynthesis; if (!ss) return; if (ss.speaking) { ss.cancel(); return; }
         var t = q('.pg.on > section').slice(0, 3).map(function (s) { return s.innerText; }).join('. ').slice(0, 1800), u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR'; ss.speak(u); }
-      T(function () { $('rd').onclick = read; });
+      
 
       /* komut paleti + yardım */
       var cmd = $('cmd'), ci = $('ci'), cl = $('cl'), help = $('help'), sel = 0, cur = [];
@@ -1467,8 +1453,6 @@
       var $ = function (i) { return document.getElementById(i); }, q = function (x, r) { return Array.prototype.slice.call((r || document).querySelectorAll(x)); }, root = document.documentElement;
       function T(f) { try { f(); } catch (e) { } }
       var fine = matchMedia('(pointer:fine)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      /* geri bildirim ayarı: e-posta adresi ya da form linki yaz (ikisi de boşsa yalnızca bu tarayıcıda saklanır) */
-      var GERI = { eposta: '', form: '' };
 
       /* fosforlu vurgu */
       T(function () { var rt = /112|kaynaklı|tanı koymaz|ilaç önermez/i, rg = /112|kaynaklı|tanı koymaz|ilaç önermez/gi;
@@ -1508,14 +1492,6 @@
         q('.kb').forEach(function (b) { b.onclick = function () { draw(b.getAttribute('data-l')); }; }); draw('en');
         $('kcopy').onclick = function () { var t = L[cur].p.join('\n'), b = $('kcopy'); function ok() { b.textContent = 'Kopyalandı ✓'; setTimeout(function () { b.textContent = 'Kopyala'; }, 1500); }
           if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { }); else ok(); }; });
-
-      /* geri bildirim */
-      T(function () { $('fbb').onclick = function () { var t = $('fbt').value.trim(), n = $('fbn').value.trim(), s = $('fbs'); if (!t) { s.textContent = 'Önce bir şeyler yaz.'; return; }
-        var m = t + (n ? '\n— ' + n : '');
-        if (GERI.eposta) { location.href = 'mailto:' + GERI.eposta + '?subject=' + encodeURIComponent('Kampüs Sağlık Asistanı geri bildirim') + '&body=' + encodeURIComponent(m); s.textContent = 'E-posta uygulaman açıldı.'; }
-        else if (GERI.form) { if (navigator.clipboard) navigator.clipboard.writeText(m).catch(function () { }); open(GERI.form, '_blank'); s.textContent = 'Metin kopyalandı; açılan forma yapıştır.'; }
-        else { try { var a = JSON.parse(localStorage.getItem('geri') || '[]'); a.push({ m: m, t: Date.now() }); localStorage.setItem('geri', JSON.stringify(a)); } catch (e) { } s.textContent = 'Teşekkürler! Şimdilik yalnızca bu tarayıcıda saklandı.'; }
-        $('fbt').value = ''; }; });
 
       /* ilk ziyaret turu */
       T(function () { var hl = $('tourhl'), pop = $('tourpop'), i = 0, S = [
@@ -1608,6 +1584,98 @@
       var root = document.documentElement, tk = false;
       function f() { tk = false; var h = document.documentElement.scrollHeight - innerHeight; root.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(3) : 0); }
       try { addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(f); } }, { passive: true }); f(); } catch (e) { }
+    })();
+  </script>
+<script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i); }, q = function (x) { return Array.prototype.slice.call(document.querySelectorAll(x)); };
+      var ss = window.speechSynthesis, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var stat = $('vstat'), mic = $('mic'), rb = $('rdtop'), APP = 'https://takim-2-ilk-yardim.expo.app';
+      var speaking = false, tok = 0, rec = null, active = false, stT;
+
+      function show(m, ms) { stat.textContent = m; stat.classList.add('on'); clearTimeout(stT); stT = setTimeout(function () { stat.classList.remove('on'); }, ms || 4000); }
+      function ui() { mic.classList.toggle('on', active); mic.setAttribute('aria-pressed', active ? 'true' : 'false'); mic.textContent = active ? '🎙️' : '🎤'; rb.textContent = speaking ? '⏹' : '🔊'; rb.setAttribute('aria-pressed', speaking ? 'true' : 'false'); }
+      function stop() { tok++; speaking = false; if (ss) ss.cancel(); ui(); }
+      function chunks(t) { var m = t.replace(/\s+/g, ' ').trim().match(/[^.!?]+[.!?]*/g) || [], out = [], c = ''; m.forEach(function (x) { x = x.trim(); if (!x) return; if (c && (c + ' ' + x).length > 260) { out.push(c); c = x; } else c = c ? c + ' ' + x : x; }); if (c) out.push(c); return out; }
+      function say(text) {
+        if (!ss) return; stop(); var my = tok, a = Array.isArray(text) ? text : chunks(text);
+        a.forEach(function (t, i) { var u = new SpeechSynthesisUtterance(t); u.lang = 'tr-TR';
+          u.onstart = function () { if (my !== tok) return; speaking = true; ui(); };
+          if (i === a.length - 1) u.onend = u.onerror = function () { if (my !== tok) return; setTimeout(function () { if (my !== tok) return; speaking = false; ui(); }, 350); };
+          ss.speak(u); });
+      }
+
+      function secs() { return q('.pg.on > section'); }
+      function stext(s) { return (s.innerText || '').replace(/\s+/g, ' ').trim(); }
+      function heading(s) { var h = s.querySelector('h2,h1'); return h ? h.textContent.trim() : 'Bölüm'; }
+      function curIdx() { var l = secs(), b = 0, bd = 1e9; l.forEach(function (e, i) { var d = Math.abs(e.getBoundingClientRect().top - 70); if (d < bd) { bd = d; b = i; } }); return b; }
+      function goSec(n) { var l = secs(); if (!l.length) return; n = Math.max(0, Math.min(l.length - 1, n)); l[n].scrollIntoView({ behavior: 'smooth', block: 'start' }); show(heading(l[n]), 3000); say(stext(l[n]).slice(0, 1500)); }
+      function readPage() { show('Sayfa okunuyor · durdurmak için “dur” de', 4000); say(secs().map(stext).join('. ').slice(0, 7000)); }
+      function jump(id) { if (location.hash.slice(1) === id) { var e = $(id); if (e) e.scrollIntoView({ behavior: 'smooth' }); } else location.hash = id; }
+      function page(n, msg) { if (location.hash.slice(1) === n) scrollTo(0, 0); else location.hash = n; show(msg, 3000); say(msg); }
+      function tip(next) { jump('ipucu'); setTimeout(function () { if (next) $('tnext').click(); setTimeout(function () { say($('tcat').textContent.replace(' · bugün', '') + '. ' + $('ttxt').textContent + ' Bilgilendirme amaçlıdır; acil durumda 112’yi ara.'); }, 350); }, 250); }
+      function topic(txt) { show('Bilgi okunuyor', 3000); say(txt + ' Bilgilendirme amaçlıdır; acil durumda 112’yi ara.'); }
+
+      var CMD = [
+        [['dur', 'durdur', 'sus', 'sessiz', 'kes'], function () { stop(); show('Durduruldu', 2000); }],
+        [['sonraki ipucu', 'başka ipucu'], function () { tip(true); }],
+        [['ipucu', 'günün ipucu'], function () { tip(false); }],
+        [['sesli oku', 'sayfayı oku', 'baştan oku', 'oku'], readPage],
+        [['sonraki', 'sonraki bölüm', 'ileri', 'devam'], function () { goSec(curIdx() + 1); }],
+        [['önceki', 'önceki bölüm', 'geri'], function () { goSec(curIdx() - 1); }],
+        [['bölüm', 'bölümler', 'başlıklar', 'içindekiler'], function () { say('Bu sayfadaki bölümler: ' + secs().map(heading).join(', ')); }],
+        [['yukarı', 'yukarı kaydır'], function () { scrollBy({ top: -innerHeight * 0.8, behavior: 'smooth' }); }],
+        [['aşağı', 'aşağı kaydır'], function () { scrollBy({ top: innerHeight * 0.8, behavior: 'smooth' }); }],
+        [['en üst', 'başa dön', 'sayfa başı'], function () { scrollTo({ top: 0, behavior: 'smooth' }); say('Sayfanın başı'); }],
+        [['en alt', 'sayfa sonu'], function () { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); say('Sayfanın sonu'); }],
+        [['ana sayfa', 'uygulama sayfası', 'uygulama'], function () { page('uygulama', 'Uygulama sayfası'); }],
+        [['oyun', 'test', 'oyun sayfası', 'oyun ve test'], function () { page('oyun', 'Oyun ve test sayfası'); }],
+        [['proje', 'ekip', 'takım', 'proje sayfası'], function () { page('proje', 'Proje ve ekip sayfası'); }],
+        [['uygulamayı aç', 'uygulamayı başlat'], function () { var w = open(APP, '_blank'); if (w) say('Uygulama yeni sekmede açılıyor'); else say('Tarayıcı yeni sekmeyi engelledi. Üst menüdeki Uygulamayı aç bağlantısını kullan.'); }],
+        [['acil durum', 'acil durum kartı', '112', 'yüz on iki', 'bir bir iki'], function () { jump('kart112'); say('Acil durum. Önce 112’yi ara. Adresini, binayı ya da kapıyı net söyle. Yaralının durumunu ve nefes alıp almadığını belirt. Operatör söyleyene kadar hattan ayrılma.'); }],
+        [['burkulma'], function () { topic('Burkulmada hareketi bırak. Buzu doğrudan cilde koyma; ince bir beze sarıp 15 ile 20 dakika uygula. Şiddetli ağrı varsa ya da basamıyorsa sağlık birimine git.'); }],
+        [['burun', 'burun kanaması'], function () { topic('Burun kanamasında dik otur, başını geriye atma, hafifçe öne eğ. Burnunun yumuşak kısmını 10 dakika sık. Kanama 20 dakikada durmazsa sağlık birimine git ya da 112’yi ara.'); }],
+        [['yanık'], function () { topic('Hafif yanıkta bölgeyi akan serin suyun altında soğut. Diş macunu ve buz sürme. Kabarcıkları patlatma; bölgeyi temiz ve nemli bir bezle koru.'); }],
+        [['kesik'], function () { topic('Kanayan bölgeye temiz bir bezle doğrudan baskı uygula. Bezi kaldırıp kanamayı kontrol etmeye çalışma.'); }],
+        [['bayılma', 'bayıldı'], function () { topic('Nefes alan ama bayılan kişiyi sırtüstü yatır, bacaklarını hafifçe kaldır. Kısa sürede ayılmazsa 112’yi ara.'); }],
+        [['tema', 'temayı değiştir', 'koyu mod', 'açık mod', 'karanlık mod'], function () { $('theme').click(); say('Tema değişti'); }],
+        [['büyüt', 'yazıyı büyüt', 'büyük yazı'], function () { document.querySelector('#apanel [data-a="+"]').click(); say('Yazı büyütüldü'); }],
+        [['küçült', 'yazıyı küçült'], function () { document.querySelector('#apanel [data-a="-"]').click(); say('Yazı küçültüldü'); }],
+        [['yüksek kontrast', 'kontrast'], function () { $('hc').click(); say('Yüksek kontrast ' + ($('hc').checked ? 'açıldı' : 'kapandı')); }],
+        [['sunum modu', 'sunum'], function () { $('pbtn').click(); }],
+        [['yardım', 'komutlar', 'ne diyebilirim'], function () { say('Komutlar: sesli oku, dur, sonraki, önceki, bölümler, yukarı, aşağı, ana sayfa, oyun, proje, acil durum, günün ipucu, burkulma, burun kanaması, yanık, kesik, bayılma, tema, büyüt, küçült, yüksek kontrast, uygulamayı aç, mikrofonu kapat.'); }],
+        [['mikrofonu kapat', 'dinlemeyi kapat', 'sesli komutu kapat', 'kapat'], function () { stopListen(); }]
+      ];
+      function norm(s) { return s.toLocaleLowerCase('tr').replace(/[.,!?;:]/g, ' ').replace(/\s+/g, ' ').trim(); }
+      function has(t, ks) { var p = ' ' + t + ' '; return ks.some(function (k) { return p.indexOf(' ' + k + ' ') > -1; }); }
+      function run(t) {
+        show('🎙️ ' + t, 2000);
+        for (var i = 0; i < CMD.length; i++) { if (has(t, CMD[i][0])) { CMD[i][1](); return; } }
+        show('Anlayamadım: “' + t + '”', 3000); say('Anlayamadım. Yardım de.');
+      }
+
+      function startListen() {
+        if (!SR) { var m = 'Bu tarayıcı sesli komutu desteklemiyor. Chrome veya Edge kullan.'; show(m, 6000); say(m); return; }
+        rec = new SR(); rec.lang = 'tr-TR'; rec.continuous = true; rec.interimResults = false;
+        rec.onresult = function (e) { for (var i = e.resultIndex; i < e.results.length; i++) { if (!e.results[i].isFinal) continue; var t = norm(e.results[i][0].transcript); if (!t) continue; if (speaking && !has(t, CMD[0][0])) continue; run(t); } };
+        rec.onend = function () { if (active) setTimeout(function () { try { rec.start(); } catch (x) { } }, 300); };
+        rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { active = false; ui(); show('Mikrofon izni verilmedi.', 5000); } };
+        active = true; try { rec.start(); } catch (x) { } ui();
+        show('Dinliyorum · “yardım” de', 4000); say('Sesli komut açık. Komutları öğrenmek için yardım de.');
+      }
+      function stopListen() { active = false; try { rec && rec.stop(); } catch (x) { } ui(); show('Sesli komut kapalı', 2500); say('Sesli komut kapatıldı'); }
+
+      mic.onclick = function () { active ? stopListen() : startListen(); };
+      rb.onclick = function () { speaking ? stop() : readPage(); };
+      $('skipmic').onclick = function () { if (!active) startListen(); };
+      document.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+        var k = e.key.toLowerCase();
+        if (k === 'v') { active ? stopListen() : startListen(); }
+        else if (k === 'r') { speaking ? stop() : readPage(); }
+        else if (k === 'escape') stop();
+      });
+      if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge kullan)';
     })();
   </script>
 </body>
