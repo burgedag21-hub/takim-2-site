@@ -1669,5 +1669,122 @@
       if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge kullan)';
     })();
   </script>
+  <script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+
+  var I18N = {
+    tr: {
+      openApp: 'Uygulamayı aç', heroTitle: 'Kampüs Sağlık Asistanı',
+      heroLead: 'Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez.',
+      tryApp: 'Uygulamayı dene', androidApk: 'Android APK',
+      howLabel: 'Nasıl kullanılır', howTitle: 'Üç adımda',
+      step1T: 'Burkulma kartını bul', step1D: 'Ana sayfa → İlk Yardım Kartları → arama kutusuna "burkulma" yaz → karta dokun.',
+      step2T: 'Sağlık biriminin saatini öğren', step2D: 'Ana sayfada aşağı kaydır; Sağlık Birimi kutusunda saatler ve konum yazar.',
+      step3T: 'Asistana soru sor', step3D: 'Ana sayfa → Soru Sor → sorunu yaz → Gönder.',
+      emergencyLabel: 'Acil durum kartı', emergencyTitle: "112'yi ararken ne söylenir?",
+      copyBtn: 'Kopyala', copyNote: 'Çeviriler örnektir; bir ana dil konuşuru ile doğrulanmalı. Operatör söyleyene kadar hattan ayrılma.',
+      overviewLabel: 'Genel bakış', overviewTitle: 'Panik anında doğru ve güvenli ilk adım',
+      featuresLabel: 'Ne yapar', featuresTitle: 'Özellikler',
+      feat1T: 'İlk yardım kartları', feat1P: 'Burkulmadan boğulmaya 10 temel durum ve 6 ciddi vaka; adımlar, yapılmaması gerekenler ve kaynaklar.',
+      feat2T: 'Asistana sor', feat2P: 'Sorunu yaz; yapay zekâ yalnızca uygulamadaki kartlara dayanarak, numaralı adımlarla yanıt verir.',
+      feat3T: 'Ciddi vakada 112', feat3P: '"Nefes almıyor" gibi ifadelerde yanıt beklenmeden 112 uyarısı çıkar.',
+      feat4T: 'Benzer kartlar', feat4P: 'Her kartın altında en yakın üç kart gösterilir.',
+      feat5T: 'Sağlık birimi', feat5P: 'Çalışma saatleri ve konum tek ekranda; arama yapmadan önce onay istenir.',
+      feat6T: 'Erişilebilirlik', feat6P: 'Büyük yazı modu, koyu mod ve arayüz için dil seçimi.',
+      faqLabel: 'Merak edilenler', faqTitle: 'Sık sorulan sorular',
+      faq1Q: 'Teşhis koyar mı, ilaç önerir mi?', faq1A: 'Hayır. Asistan tanı koymaz, ilaç önermez; seni doğru ilk yardım kartına, gerektiğinde sağlık birimine ya da 112\'ye yönlendirir.',
+      faq2Q: 'Yanıtları nereden alıyor?', faq2A: 'Yalnızca uygulamadaki ilk yardım kartlarından. 10 temel kart hemşirelik kontrolünden geçti; kartta olmayan durumlarda yanıt kısıtlıdır.',
+      faq3Q: 'Ciddi bir durumda ne olur?', faq3A: '"Nefes almıyor" gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.',
+      faq4Q: 'Yapay zekâ anahtarı telefonda mı duruyor?', faq4A: 'Hayır. Uygulama yapay zekâya doğrudan bağlanmaz; istek sunucudaki bir API route\'tan geçer, anahtar yalnızca sunucuda durur.',
+      faq5Q: 'Hangi cihazlarda çalışır?', faq5A: 'Web\'de ve Android\'de çalışır (Expo ile tek kod). iPhone\'da Safari\'de açıp Paylaş → Ana Ekrana Ekle ile kurabilirsin.',
+      faq6Q: 'Gerçek bir acil durumda buna güvenebilir miyim?', faq6A: 'Hayır. Bu bir ders projesidir ve bilgilendirme amaçlıdır; acil durumda önce 112\'yi ara.'
+    },
+    en: {
+      openApp: 'Open app', heroTitle: 'Campus Health Assistant',
+      heroLead: 'A first-aid assistant that shows you step-by-step what to do when someone gets hurt on campus. It does not diagnose or recommend medication.',
+      tryApp: 'Try the app', androidApk: 'Android APK',
+      howLabel: 'How to use', howTitle: 'In three steps',
+      step1T: 'Find the sprain card', step1D: 'Home → First Aid Cards → type "sprain" → tap the card.',
+      step2T: 'Check health unit hours', step2D: 'Scroll down on home page; Health Unit box shows hours and location.',
+      step3T: 'Ask the assistant', step3D: 'Home → Ask → type your question → Send.',
+      emergencyLabel: 'Emergency card', emergencyTitle: 'What to say when calling 112?',
+      copyBtn: 'Copy', copyNote: 'Translations are examples and should be verified by a native speaker. Stay on the line until the operator tells you otherwise.',
+      overviewLabel: 'Overview', overviewTitle: 'The right first step in a panic',
+      featuresLabel: 'What it does', featuresTitle: 'Features',
+      feat1T: 'First aid cards', feat1P: '10 core situations and 6 critical cases — from sprains to choking — with steps, don\'ts and sources.',
+      feat2T: 'Ask the assistant', feat2P: 'Type your issue; the AI answers with numbered steps based only on the in-app cards.',
+      feat3T: '112 for critical cases', feat3P: 'Phrases like "not breathing" trigger a 112 alert without waiting for an answer.',
+      feat4T: 'Similar cards', feat4P: 'The three closest cards are shown below each card.',
+      feat5T: 'Health unit', feat5P: 'Hours and location on one screen; confirms before calling.',
+      feat6T: 'Accessibility', feat6P: 'Large text mode, dark mode and interface language selection.',
+      faqLabel: 'Questions', faqTitle: 'Frequently asked',
+      faq1Q: 'Does it diagnose or recommend meds?', faq1A: 'No. The assistant does not diagnose or recommend medication; it routes you to the right first-aid card, the health unit or 112 when needed.',
+      faq2Q: 'Where do answers come from?', faq2A: 'Only from the in-app first-aid cards. 10 core cards are nurse-reviewed; answers are limited for situations not on a card.',
+      faq3Q: 'What happens in a critical case?', faq3A: 'Phrases like "not breathing" trigger a 112 alert and a confirmed-call button without waiting for an answer.',
+      faq4Q: 'Is the AI key stored on the phone?', faq4A: 'No. The app never connects to the AI directly; requests go through a server-side API route, the key stays on the server.',
+      faq5Q: 'Which devices does it work on?', faq5A: 'Web and Android (single code with Expo). On iPhone, open in Safari and Share → Add to Home Screen.',
+      faq6Q: 'Can I rely on this in a real emergency?', faq6A: 'No. This is a class project for information only; call 112 first in an emergency.'
+    }
+  };
+
+  var K112 = {
+    tr: ['Yardıma ihtiyacım var.', 'Adres: ______ (bina / kapı adını söyleyin)', 'Biri yaralandı.', 'Nefes almıyor / bilinci kapalı.', 'Lütfen hemen gelin.'],
+    en: ['I need help.', 'Address: ______ (name the building / gate)', 'Someone is injured.', 'Not breathing / unconscious.', 'Please come immediately.']
+  };
+
+  var FLAG = { tr: '🇹🇷', en: '🇬🇧' };
+  var LANG_NAME = { tr: 'TR', en: 'EN' };
+  var currentLang = 'tr';
+
+  function applyLang(lang) {
+    if (!I18N[lang]) return;
+    currentLang = lang;
+    var dict = I18N[lang];
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n');
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+
+    var ol = $('kph');
+    if (ol && K112[lang]) {
+      ol.innerHTML = '';
+      K112[lang].forEach(function (t) {
+        var li = document.createElement('li');
+        li.textContent = t;
+        ol.appendChild(li);
+      });
+    }
+
+    document.querySelectorAll('.kb').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === lang); });
+    var flagEl = $('langFlag'), nameEl = $('langName');
+    if (flagEl) flagEl.textContent = FLAG[lang];
+    if (nameEl) nameEl.textContent = LANG_NAME[lang];
+    document.querySelectorAll('.lang-menu button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
+    root.lang = lang;
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+
+  try { var saved = localStorage.getItem('lang'); if (saved && I18N[saved]) currentLang = saved; } catch (e) {}
+
+  var langBtn = $('langBtn'), langMenu = $('langMenu');
+  if (langBtn && langMenu) {
+    langBtn.addEventListener('click', function (e) { e.stopPropagation(); langMenu.classList.toggle('on'); });
+    document.addEventListener('click', function () { langMenu.classList.remove('on'); });
+  }
+
+  document.querySelectorAll('.lang-menu button').forEach(function (b) {
+    b.addEventListener('click', function (e) { e.stopPropagation(); applyLang(b.getAttribute('data-lang')); langMenu.classList.remove('on'); });
+  });
+
+  document.querySelectorAll('.kb').forEach(function (b) {
+    b.onclick = function () { applyLang(b.getAttribute('data-l')); };
+  });
+
+  applyLang(currentLang);
+})();
+</script>
 </body>
 </html>
