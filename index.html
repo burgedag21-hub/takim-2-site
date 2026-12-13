@@ -1605,5 +1605,150 @@ applyLang(currentLang);
   applyLang(currentLang);
 })();
 </script>
+  <style>
+.ecgd{display:none!important}
+.how2{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:center}
+.steps2{list-style:none;display:grid;gap:14px;position:relative}
+.steps2::before{content:"";position:absolute;left:36px;top:40px;bottom:40px;width:2px;background:linear-gradient(var(--red),rgba(220,38,38,.08))}
+.steps2 li{position:relative;display:flex;align-items:flex-start;gap:16px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+.steps2 li:hover{transform:translateX(6px);border-color:rgba(220,38,38,.55);box-shadow:0 14px 30px -18px rgba(220,38,38,.6)}
+.steps2 .num{width:38px;height:38px;border-radius:12px;font-size:16px;margin-top:0;box-shadow:0 8px 20px -6px rgba(220,38,38,.8);position:relative;z-index:1}
+.steps2 li>div{flex:1}
+.steps2 b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.4;margin-bottom:2px}
+.steps2 li>div>span{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+.steps2 .si{font-style:normal;font-size:22px;opacity:.85}
+.showcase{position:relative;display:flex;justify-content:center;padding:10px 0}
+.showcase::before{content:"";position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(220,38,38,.4),transparent 70%);filter:blur(34px);pointer-events:none}
+.showcase .fl.s1{top:14%;left:-6px}
+.showcase .fl.s2{bottom:14%;right:-6px;animation-delay:-2.4s}
+.pphone{position:relative;width:290px;padding:10px;border-radius:42px;background:linear-gradient(160deg,#3a2326,#1a1011);border:1px solid #4a3236;box-shadow:0 40px 70px -28px rgba(220,38,38,.55),inset 0 0 0 2px rgba(255,255,255,.04);transform:rotate(-3deg);transition:transform .4s}
+.pphone:hover{transform:rotate(0) scale(1.02)}
+.pphone::before{content:"";position:absolute;top:19px;left:50%;width:84px;height:20px;transform:translateX(-50%);background:#0b0506;border-radius:99px;z-index:3}
+.pphone .sw{aspect-ratio:9/17.5;overflow:hidden;border-radius:32px;background:#fdeaec}
+.pphone .sw img{height:100%;object-fit:cover;object-position:top}
+.pphone .mk2{font-size:4.4cqw;height:100%}
+.pphone .mk-bar{padding:3em 1.2em .8em;font-size:.9em}
+.pphone .mk2-card{width:88%;margin:1.8em auto 0}
+.pphone .mk2-card small{font-size:.78em}
+.pphone .pill,.pphone .chs span{font-size:.7em}
+.pphone .ta{font-size:.8em}
+.pphone .gb{font-size:.9em}
+.pphone .note{width:88%;margin:1.2em auto 0;border-radius:12px;font-size:.68em}
+#dil{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-weight:700;font-size:13px;padding:0 8px}
+.kl{flex-wrap:wrap}
+@media(max-width:800px){.how2{grid-template-columns:1fr;gap:36px}.showcase .fl{display:none}}
+</style>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var q=function(x){return Array.prototype.slice.call(document.querySelectorAll(x))};
+var root=document.documentElement;
+
+/* 1) açılış yazılarını sil */
+var boot=document.querySelector('.boot'); if(boot) boot.remove();
+
+/* 2) nasıl kullanılır: yeni tasarım */
+$('nasil').innerHTML='<div class="how2"><div><div class="label">Nasıl kullanılır</div><h2>Üç adımda</h2><ol class="steps2">'
++'<li><span class="num">1</span><div><b>Burkulma kartını bul</b><span>Ana sayfa → İlk Yardım Kartları → arama kutusuna “burkulma” yaz → karta dokun.</span></div><em class="si">🔎</em></li>'
++'<li><span class="num">2</span><div><b>Sağlık biriminin saatini öğren</b><span>Ana sayfada aşağı kaydır; Sağlık Birimi kutusunda saatler ve konum yazar.</span></div><em class="si">🕒</em></li>'
++'<li><span class="num">3</span><div><b>Asistana soru sor</b><span>Ana sayfa → Soru Sor → sorunu yaz → Gönder.</span></div><em class="si">💬</em></li></ol></div>'
++'<div class="showcase"><div class="fl s1">📚 Kartlara dayalı yanıt</div><div class="fl s2">⚡ Saniyeler içinde</div><div class="pphone"><div class="sw ph"><div class="mk2"><div class="mk-bar">←&nbsp; Soru Sor</div>'
++'<div class="mk2-card"><span class="pill">Yapay zekâ asistanı</span><b>Ne öğrenmek istersiniz?</b><small>Asistan yalnızca uygulamadaki ilk yardım kartlarına dayanarak yanıt verir.</small><div class="ta">Sorunuzu yazın…</div><div class="chs"><span>burkulma kartında ne yapılır</span><span>sağlık birimi kaçta açılıyor</span></div><div class="gb">Gönder</div></div>'
++'<div class="note">Bu uygulama tıbbi tavsiye vermez. Acil durumda 112’yi arayın.</div></div>'
++'<img src="ekran-2.png" alt="Soru Sor ekranı" onload="this.style.display=\'block\';this.previousElementSibling.style.display=\'none\'"></div></div></div></div>';
+
+/* etiketlerdeki daktilo efektini kaldır (çeviri bozulmasın) */
+q('.label').forEach(function(l){var c=l.cloneNode(false);c.textContent=l.getAttribute('aria-label')||l.textContent;l.replaceWith(c)});
+
+/* 3) 112 kartı: TR EN DE RU AR */
+var P={
+ tr:['Yardıma ihtiyacım var.','Adres: ______ (bina / kapı adını söyle)','Biri yaralandı.','Nefes almıyor / bilinci kapalı.','Lütfen hemen gelin.'],
+ en:['I need help.','Address: ______ (name the building / gate)','Someone is injured.','Not breathing / unconscious.','Please come immediately.'],
+ de:['Ich brauche Hilfe.','Adresse: ______ (Gebäude / Tor nennen)','Jemand ist verletzt.','Atmet nicht / bewusstlos.','Bitte kommen Sie sofort.'],
+ ru:['Мне нужна помощь.','Адрес: ______ (назовите здание / вход)','Есть пострадавший.','Не дышит / без сознания.','Пожалуйста, приезжайте немедленно.'],
+ ar:['أحتاج إلى مساعدة.','العنوان: ______ (اذكر اسم المبنى / البوابة)','هناك شخص مصاب.','لا يتنفس / فاقد الوعي.','من فضلكم، تعالوا فورًا.']};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',ru:'Русский',ar:'العربية'}, kcur='tr';
+var kl=document.querySelector('.kl'); kl.innerHTML='';
+Object.keys(NAMES).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='kb';b.setAttribute('data-l',k);b.textContent=NAMES[k];b.onclick=function(){kdraw(k)};kl.appendChild(b)});
+function kdraw(l){kcur=l;var ol=$('kph');ol.innerHTML='';$('kbody').setAttribute('dir',l==='ar'?'rtl':'ltr');$('kbody').setAttribute('lang',l);
+ P[l].forEach(function(t){var li=document.createElement('li');li.textContent=t;ol.appendChild(li)});
+ q('.kb').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===l)})}
+var kc=$('kcopy').cloneNode(true);$('kcopy').replaceWith(kc);
+kc.onclick=function(){var t=P[kcur].join('\n'),b=kc,old=b.textContent;function ok(){b.textContent='✓';setTimeout(function(){b.textContent=old},1500)}
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else ok()};
+kdraw('tr');
+
+/* 4) site dili */
+var M={}, rows=[
+['Uygulama','App','App','Приложение'],['← Uygulama','← App','← App','← Приложение'],
+['Oyun & Test','Game & Quiz','Spiel & Test','Игра и тест'],['Proje & Ekip','Project & Team','Projekt & Team','Проект и команда'],
+['Dene','Try','Testen','Попробовать'],['Uygulamayı aç','Open the app','App öffnen','Открыть приложение'],
+['Uygulamayı dene','Try the app','App ausprobieren','Попробовать приложение'],['Yeni sekmede aç','Open in new tab','In neuem Tab öffnen','Открыть в новой вкладке'],
+['Web’de aç','Open on web','Im Web öffnen','Открыть в вебе'],['Kopyala','Copy','Kopieren','Копировать'],
+['Kampüs Sağlık Asistanı','Campus Health Assistant','Campus-Gesundheitsassistent','Кампусный помощник по здоровью'],
+['Hemşirelik × Yazılım','Nursing × Software','Pflege × Software','Сестринское дело × ПО'],
+['Yapay Zekâ','AI','KI','ИИ'],['Sağlık','Health','Gesundheit','Здоровье'],['Mobil ve Web','Mobile & Web','Mobil & Web','Мобильное и веб'],
+['Genel bakış','Overview','Überblick','Обзор'],['Panik anında doğru ve güvenli ilk adım','The right, safe first step in a panic','Der richtige, sichere erste Schritt bei Panik','Правильный и безопасный первый шаг в панике'],
+['Ne yapar','What it does','Was es kann','Что умеет'],['Özellikler','Features','Funktionen','Возможности'],
+['Günün ipucu','Tip of the day','Tipp des Tages','Совет дня'],['Bugün ne öğrenelim?','What do we learn today?','Was lernen wir heute?','Что узнаем сегодня?'],
+['Nasıl kullanılır','How to use','So funktioniert es','Как пользоваться'],['Üç adımda','In three steps','In drei Schritten','В три шага'],
+['Burkulma kartını bul','Find the sprain card','Die Verstauchungs-Karte finden','Найдите карточку «растяжение»'],
+['Ana sayfa → İlk Yardım Kartları → arama kutusuna “burkulma” yaz → karta dokun.','Home → First Aid Cards → type “sprain” in the search box → tap the card.','Startseite → Erste-Hilfe-Karten → „Verstauchung“ suchen → Karte antippen.','Главная → Карточки первой помощи → введите «растяжение» → нажмите на карточку.'],
+['Sağlık biriminin saatini öğren','Check the health unit hours','Öffnungszeiten der Gesundheitsstelle','Узнайте часы работы медпункта'],
+['Ana sayfada aşağı kaydır; Sağlık Birimi kutusunda saatler ve konum yazar.','Scroll down on the home page; the Health Unit box shows hours and location.','Auf der Startseite nach unten scrollen; das Feld Gesundheitsstelle zeigt Zeiten und Ort.','Прокрутите главную вниз; в блоке «Медпункт» указаны часы и адрес.'],
+['Asistana soru sor','Ask the assistant','Den Assistenten fragen','Задайте вопрос помощнику'],
+['Ana sayfa → Soru Sor → sorunu yaz → Gönder.','Home → Ask → write your question → Send.','Startseite → Frage stellen → Frage schreiben → Senden.','Главная → Задать вопрос → напишите вопрос → Отправить.'],
+['📚 Kartlara dayalı yanıt','📚 Answers based on cards','📚 Antworten aus Karten','📚 Ответы по карточкам'],['⚡ Saniyeler içinde','⚡ In seconds','⚡ In Sekunden','⚡ За секунды'],
+['Videolar','Videos','Videos','Видео'],['İzleyin','Watch','Ansehen','Смотрите'],
+['Merak edilenler','Curious about','Häufige Fragen','Вам интересно'],['Sık sorulan sorular','Frequently asked questions','Häufig gestellte Fragen','Частые вопросы'],
+['Canlı uygulama','Live app','Live-App','Живое приложение'],['Burada hemen dene','Try it right here','Gleich hier testen','Попробуйте прямо здесь'],
+['Telefonunda dene','Try it on your phone','Auf dem Handy testen','Попробуйте на телефоне'],
+['Tur','Tour','Tour','Тур'],['Uygulamayı gez','Explore the app','App entdecken','Обзор приложения'],
+['Canlı örnek','Live example','Live-Beispiel','Живой пример'],['Ölçüm sonucu','Measurement result','Messergebnis','Результат измерения'],
+['25 vakada asistan','Assistant on 25 cases','Assistent in 25 Fällen','Помощник на 25 случаях'],
+['Acil durum kartı','Emergency card','Notfallkarte','Карточка экстренной помощи'],
+['112’yi ararken ne söylenir?','What to say when calling 112?','Was sagt man beim Anruf der 112?','Что говорить при звонке на 112?'],
+['Nasıl yaptık','How we built it','So haben wir es gemacht','Как мы это сделали'],['Arka planda','Behind the scenes','Im Hintergrund','За кулисами'],
+['Veri akışı','Data flow','Datenfluss','Поток данных'],['Bir soru nasıl yanıtlanır?','How is a question answered?','Wie wird eine Frage beantwortet?','Как отвечают на вопрос?'],
+['Fark','Difference','Unterschied','Отличие'],['Neden bu asistan?','Why this assistant?','Warum dieser Assistent?','Почему этот помощник?'],
+['Başarılar','Achievements','Erfolge','Достижения'],['Şimdiye kadar','So far','Bisher','На данный момент'],
+['Vaka oyunu','Case game','Fallspiel','Игра-кейс'],['Sen olsan ne yapardın?','What would you do?','Was würdest du tun?','Что бы сделали вы?'],
+['Mini test','Mini quiz','Mini-Test','Мини-тест'],['Ne kadar biliyorsun?','How much do you know?','Wie viel weißt du?','Сколько вы знаете?'],
+['Kullanılanlar','Used','Verwendet','Использовано'],['Teknolojiler','Technologies','Technologien','Технологии'],
+['Takım','Team','Team','Команда'],['Arkasındaki 6 kişi','The 6 people behind it','Die 6 Personen dahinter','6 человек в команде'],
+['Sürüm notları','Release notes','Versionshinweise','Заметки о версиях'],['Haftadan haftaya','Week by week','Woche für Woche','Неделя за неделей'],
+['Oyun & Test sayfasına geç →','Go to Game & Quiz →','Zu Spiel & Test →','К игре и тесту →'],
+['Kod deposu','Code repository','Code-Repository','Репозиторий'],['Sunum modu (P)','Presentation mode (P)','Präsentationsmodus (P)','Режим презентации (P)'],
+['🔊 Sesli oku','🔊 Read aloud','🔊 Vorlesen','🔊 Озвучить'],['İlk ziyaret turu','First-visit tour','Einführungstour','Тур для новичков'],
+['Başlangıç','Start','Beginn','Начало'],['Sürüm','Version','Version','Версия'],['Teknoloji','Technology','Technik','Технологии'],['Canlı','Live','Live','Онлайн'],
+['Asistana sor','Ask the assistant','Assistenten fragen','Спросить помощника'],['Ciddi vakada 112','112 in serious cases','112 bei ernsten Fällen','112 в серьёзных случаях'],
+['İlk yardım kartları','First aid cards','Erste-Hilfe-Karten','Карточки первой помощи'],['Benzer kartlar','Similar cards','Ähnliche Karten','Похожие карточки'],
+['Sağlık birimi','Health unit','Gesundheitsstelle','Медпункт'],['Erişilebilirlik','Accessibility','Barrierefreiheit','Доступность'],
+['Uygulamayı değerlendir','Rate the app','App bewerten','Оцените приложение'],['Düşüncelerini yaz','Write your thoughts','Schreib deine Meinung','Напишите ваш отзыв'],
+['Gönder','Send','Senden','Отправить']
+];
+rows.forEach(function(r){M[r[0]]=r});
+var LEAD=['Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez.',
+ 'A first-aid assistant that shows, step by step, what to do when someone is hurt on campus. It does not diagnose or recommend drugs.',
+ 'Ein Erste-Hilfe-Assistent, der Schritt für Schritt zeigt, was zu tun ist, wenn jemand auf dem Campus verletzt wird. Keine Diagnosen, keine Medikamentenempfehlungen.',
+ 'Помощник по первой помощи: шаг за шагом показывает, что делать, если на кампусе кто-то пострадал. Не ставит диагнозы и не советует лекарства.'];
+var lead=document.querySelector('.lead'), leadHTML=lead.innerHTML, LG=['tr','en','de','ru'];
+function setLang(l){var i=LG.indexOf(l); if(i<0){i=0;l='tr'}
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,list=[];
+ while((n=w.nextNode())){var p=n.parentNode&&n.parentNode.tagName; if(p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA')continue; list.push(n)}
+ list.forEach(function(n){if(n._o===undefined)n._o=n.nodeValue; var k=n._o.trim(),r=M[k]; if(r)n.nodeValue=i?n._o.replace(k,r[i]):n._o});
+ if(i)lead.textContent=LEAD[i];else lead.innerHTML=leadHTML;
+ root.setAttribute('lang',l); kdraw(l); try{localStorage.setItem('dil',l)}catch(e){}}
+
+var sel=document.createElement('select');sel.id='dil';sel.setAttribute('aria-label','Dil / Language');
+[['tr','🇹🇷 TR'],['en','🇬🇧 EN'],['de','🇩🇪 DE'],['ru','🇷🇺 RU']].forEach(function(o){var op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+var nr=document.querySelector('.nr'); nr.insertBefore(sel,nr.firstChild);
+sel.onchange=function(){setLang(sel.value)};
+var saved='tr';try{saved=localStorage.getItem('dil')||'tr'}catch(e){}
+sel.value=saved; if(saved!=='tr') setLang(saved);
+})();
+</script>
+</body>
 </body>
 </html>
