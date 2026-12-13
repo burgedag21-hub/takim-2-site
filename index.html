@@ -592,7 +592,7 @@
 
 
     /* v13: teknolojik katman */
-    #cv { position: fixed; inset: 0; z-index: -1; pointer-events: none; } #bg i { display: none; } html.nofx #cv, html.nofx body::after { display: none; }
+    #bg i { display: none; } html.nofx #cv, html.nofx body::after { display: none; }
     body::after { content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0.05; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
     html[data-theme="light"] body::after { opacity: 0.03; }
     .boot { display: grid; gap: 3px; margin-top: 6px; text-align: left; font: 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
@@ -610,6 +610,31 @@
     @keyframes wipe { to { left: 100vw; } }
     @media print { body::after, #cv, #wipe { display: none !important; } }
     @media (max-width: 800px) { .hud::before { inset: -5px; } }
+
+
+    /* v14: sakin arka plan (kendiliğinden hareket yok; yalnızca kaydırınca yumuşakça kayar) */
+    .orb, #bg::before { animation: none !important; }
+    #bg::before { transform: translate3d(calc(var(--sp, 0) * -6%), calc(var(--sp, 0) * -8%), 0); transition: transform 0.9s ease-out; }
+    .orb { transform: translate3d(0, calc(var(--sp, 0) * -90px), 0); transition: background-color 1.4s ease, transform 0.9s ease-out; opacity: 0.2; }
+    #bg::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask: radial-gradient(ellipse at 50% 28%, #000, transparent 78%); mask: radial-gradient(ellipse at 50% 28%, #000, transparent 78%); }
+    html[data-theme="light"] #bg::after { background-image: radial-gradient(rgba(60, 20, 25, 0.09) 1px, transparent 1px); }
+    @keyframes flt { 50% { transform: translateY(-4px); } } .fl { animation-duration: 9s; }
+    .try::before { animation-duration: 16s; opacity: 0.6; } .b-c::before, .knum { animation-duration: 5s; }
+    @keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.3); } 50% { box-shadow: 0 0 22px 3px rgba(255, 90, 70, 0.32); } }
+    .marq div { animation-duration: 80s; } .hwrap .frame::after { animation-duration: 11s; opacity: 0.55; }
+    /* karşılaştırma + SSS */
+    .cmpw { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+    .cmp { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-size: 13.5px; }
+    .cmp th, .cmp td { padding: 15px 18px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; } .cmp tbody tr:last-child > * { border-bottom: 0; }
+    .cmp thead th { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: var(--muted); } .cmp tbody th { font-weight: 700; color: var(--text); }
+    .cmp .no { color: #f87171; } .cmp .mid { color: var(--muted); } .cmp .us { background: rgba(220, 38, 38, 0.1); color: var(--text); font-weight: 700; border-left: 1px solid rgba(220, 38, 38, 0.4); border-right: 1px solid rgba(220, 38, 38, 0.4); }
+    .cmp thead .us { background: var(--red); color: #fff; border-color: var(--red); }
+    html[data-theme="light"] .cmp .no { color: #b91c1c; }
+    .faq { display: grid; gap: 10px; max-width: 780px; }
+    .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 18px; transition: border-color 0.2s; } .faq details[open] { border-color: rgba(220, 38, 38, 0.5); }
+    .faq summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-weight: 700; font-size: 15px; letter-spacing: -0.02em; }
+    .faq summary::-webkit-details-marker { display: none; } .faq summary::after { content: "+"; color: var(--red); font-size: 22px; line-height: 1; transition: transform 0.25s; } .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p { padding: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
     /* açılış animasyonu */
     #intro { position: fixed; inset: 0; z-index: 100; --x: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
@@ -814,6 +839,19 @@
       </div>
     </section>
 
+    <section id="sss">
+      <div class="label">Merak edilenler</div>
+      <h2>Sık sorulan sorular</h2>
+      <div class="faq">
+        <details open><summary>Teşhis koyar mı, ilaç önerir mi?</summary><p>Hayır. Asistan tanı koymaz, ilaç önermez; seni doğru ilk yardım kartına, gerektiğinde sağlık birimine ya da 112’ye yönlendirir.</p></details>
+        <details><summary>Yanıtları nereden alıyor?</summary><p>Yalnızca uygulamadaki ilk yardım kartlarından. 10 temel kart hemşirelik kontrolünden geçti; kartta olmayan durumlarda yanıt kısıtlıdır.</p></details>
+        <details><summary>Ciddi bir durumda ne olur?</summary><p>“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.</p></details>
+        <details><summary>Yapay zekâ anahtarı telefonda mı duruyor?</summary><p>Hayır. Uygulama yapay zekâya doğrudan bağlanmaz; istek sunucudaki bir API route’tan geçer, anahtar yalnızca sunucuda durur.</p></details>
+        <details><summary>Hangi cihazlarda çalışır?</summary><p>Web’de ve Android’de çalışır (Expo ile tek kod). iPhone’da Safari’de açıp Paylaş → Ana Ekrana Ekle ile kurabilirsin.</p></details>
+        <details><summary>Gerçek bir acil durumda buna güvenebilir miyim?</summary><p>Hayır. Bu bir ders projesidir ve bilgilendirme amaçlıdır; acil durumda önce 112’yi ara.</p></details>
+      </div>
+    </section>
+
     <section id="canli">
       <div class="label">Canlı uygulama</div>
       <h2>Burada hemen dene</h2>
@@ -936,11 +974,18 @@
       <p class="mut">Yanıt aynı yoldan geri döner; anahtar hiçbir zaman telefona inmez.</p>
     </section>
 
-    <section id="durum">
-      <div class="label">Sistem durumu</div>
-      <h2>Canlı ölçümler</h2>
-      <div class="term"><div class="tbar"><i></i><i></i><i></i><span>ksa@durum ~ canlı</span></div><pre id="tout" class="tout">başlatılıyor…</pre></div>
-      <p class="mut">Değerler şu an senin tarayıcında ölçülür; uygulamanın kendi sunucu ölçümleri değildir.</p>
+    <section id="karsilastir">
+      <div class="label">Fark</div>
+      <h2>Neden bu asistan?</h2>
+      <div class="cmpw"><table class="cmp">
+        <thead><tr><th></th><th>Rastgele web araması</th><th>Genel sohbet botu</th><th class="us">Kampüs Sağlık Asistanı</th></tr></thead>
+        <tbody>
+          <tr><th>Yanıtın kaynağı belli mi?</th><td class="no">✕ Çoğu zaman değil</td><td class="mid">~ Değişken</td><td class="us">✓ Hep bir karta dayanır</td></tr>
+          <tr><th>Ciddi vakada 112 uyarısı</th><td class="mid">~ Sayfaya göre</td><td class="mid">~ Değişken</td><td class="us">✓ Yanıt beklenmeden</td></tr>
+          <tr><th>İlaç önerir mi?</th><td class="mid">~ Sayfaya göre</td><td class="mid">~ Bazen</td><td class="us">✓ Hiçbir zaman</td></tr>
+          <tr><th>Kampüse özel bilgi</th><td class="no">✕ Yok</td><td class="no">✕ Yok</td><td class="us">✓ Sağlık birimi ve kartlar</td></tr>
+        </tbody></table></div>
+      <p class="mut">Karşılaştırma tasarım hedeflerimizi gösterir; genel amaçlı araçlar farklı davranabilir.</p>
     </section>
 
     <section>
@@ -1556,42 +1601,18 @@
 
       T(function () { q('.hwrap,.quiz,.kbody').forEach(function (e) { e.classList.add('hud'); }); });
 
-      /* parçacık ağı (düşük yoğunluk, göz yormaz) */
-      T(function () { if (calm) return;
-        var c = document.createElement('canvas'); c.id = 'cv'; c.setAttribute('aria-hidden', 'true'); document.body.insertBefore(c, document.body.firstChild);
-        var x = c.getContext('2d'), W = 0, H = 0, P = [], mx = -999, my = -999, run = true, dpr = Math.min(2, devicePixelRatio || 1);
-        function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px'; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-          var N = W < 800 ? 34 : Math.min(78, Math.round(W * H / 22000)); P = []; for (var i = 0; i < N; i++) P.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: 1 + Math.random() * 1.5 }); }
-        size(); addEventListener('resize', size); addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; });
-        function step() { if (!run) return; requestAnimationFrame(step); if (root.classList.contains('nofx')) return; x.clearRect(0, 0, W, H);
-          var lt = root.getAttribute('data-theme') === 'light', col = lt ? '190,30,40' : '255,95,85', i, j, p, q2, dx, dy, d;
-          for (i = 0; i < P.length; i++) { p = P[i]; p.x += p.vx; p.y += p.vy; if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
-            dx = p.x - mx; dy = p.y - my; d = Math.sqrt(dx * dx + dy * dy); if (d < 120 && d > 0) { p.x += dx / d * 0.7; p.y += dy / d * 0.7; } }
-          for (i = 0; i < P.length; i++) { p = P[i]; for (j = i + 1; j < P.length; j++) { q2 = P[j]; dx = p.x - q2.x; dy = p.y - q2.y; d = Math.sqrt(dx * dx + dy * dy);
-            if (d < 130) { x.strokeStyle = 'rgba(' + col + ',' + ((1 - d / 130) * (lt ? 0.14 : 0.2)) + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(q2.x, q2.y); x.stroke(); } }
-            x.fillStyle = 'rgba(' + col + ',' + (lt ? 0.45 : 0.55) + ')'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); } }
-        document.addEventListener('visibilitychange', function () { var was = run; run = !document.hidden; if (run && !was) step(); }); step(); });
 
       /* sayfa geçişi: kırmızı ışık süpürmesi */
       T(function () { if (calm) return; var w = document.createElement('div'); w.id = 'wipe'; document.body.appendChild(w);
         document.addEventListener('click', function (e) { if (!(e.target.closest && e.target.closest('[data-pg]'))) return; w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); setTimeout(function () { w.classList.remove('go'); }, 700); }); });
 
-      /* sistem durumu terminali (gerçek ölçümler) */
-      T(function () { var out = $('tout'); if (!out) return;
-        var ping = null, pingErr = false, t0 = Date.now();
-        function dot(l, v) { var s = ('  ' + l + ' ').replace(/ /g, ' '); while (s.length < 30) s += '.'; return s + ' ' + v + '\n'; }
-        function nav() { var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; return n && n.loadEventEnd ? Math.round(n.loadEventEnd) : null; }
-        function doPing() { var s = performance.now(); fetch(APP, { mode: 'no-cors', cache: 'no-store' }).then(function () { ping = Math.round(performance.now() - s); pingErr = false; }).catch(function () { pingErr = true; }); }
-        function draw() { if (!out.getClientRects().length) return; var c = navigator.connection || {}, ln = nav(), ist = new Date().toLocaleTimeString('tr-TR', { timeZone: 'Europe/Istanbul' }), h = '<span class="dim">$ durum --canlı</span>\n';
-          h += dot('sayfa yükleme', ln ? '<span class="ok">' + ln + ' ms</span>' : '<span class="dim">ölçülüyor</span>');
-          h += dot('uygulama yanıtı', pingErr ? '<span class="bad">ulaşılamadı ✗</span>' : ping == null ? '<span class="dim">ölçülüyor…</span>' : '<span class="ok">' + ping + ' ms ✓</span>');
-          h += dot('çevrimiçi', navigator.onLine ? '<span class="ok">evet</span>' : '<span class="bad">hayır</span>');
-          h += dot('bağlantı', c.effectiveType ? c.effectiveType + (c.downlink ? ' · ' + c.downlink + ' Mb/s' : '') : '<span class="dim">bilinmiyor</span>');
-          h += dot('ekran', innerWidth + '×' + innerHeight + ' @' + (devicePixelRatio || 1) + 'x');
-          h += dot('tema', root.getAttribute('data-theme') === 'light' ? 'açık' : 'koyu');
-          h += dot('önbellek (PWA)', navigator.serviceWorker && navigator.serviceWorker.controller ? '<span class="ok">aktif</span>' : '<span class="dim">yok</span>');
-          h += dot('saat (İstanbul)', ist); h += '<span class="dim">açık kalma: ' + Math.round((Date.now() - t0) / 1000) + ' sn</span> <span class="cur">▌</span>'; out.innerHTML = h; }
-        doPing(); setInterval(function () { if (out.getClientRects().length) doPing(); }, 10000); setInterval(draw, 1000); draw(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement, tk = false;
+      function f() { tk = false; var h = document.documentElement.scrollHeight - innerHeight; root.style.setProperty('--sp', h > 0 ? Math.min(1, scrollY / h).toFixed(3) : 0); }
+      try { addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(f); } }, { passive: true }); f(); } catch (e) { }
     })();
   </script>
 </body>
