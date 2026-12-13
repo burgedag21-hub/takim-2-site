@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elif’e Nefes Ol · Seçimli Oyun</title>
+<style>
+:root{--bg:#140c0d;--card:#1c1113;--line:#2c1d1f;--text:#f7f1f1;--muted:#bcaeaf;--red:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(circle at 20% 0,#2a1215,var(--bg) 55%);color:var(--text);min-height:100vh;display:flex;justify-content:center;padding:18px;line-height:1.5}
+main{width:min(720px,100%)}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+small.k{color:var(--red);font-weight:800;letter-spacing:.12em;font-size:11px}
+h1{font-size:26px;letter-spacing:-.03em}
+.meter{min-width:200px;font-size:12px;color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:30%;border-radius:99px;background:#dc2626;transition:width .8s,background .8s}
+svg{width:100%;border-radius:18px;border:1px solid var(--line);background:linear-gradient(#1d2a22 0 62%,#243a2c 62%)}
+.card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.who{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--red);text-transform:uppercase;margin-bottom:4px}
+.txt{font-size:16px}
+.ch{display:grid;gap:10px;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.ch button{text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#231719;color:var(--text);transition:.2s}
+.ch button:hover{border-color:var(--red);transform:translateX(4px)}
+.ch b{color:var(--red);margin-right:6px}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:14px;animation:in .4s}
+.fb.ok{background:rgba(34,197,94,.14);border:1px solid #22c55e}
+.fb.no{background:rgba(220,38,38,.14);border:1px solid var(--red)}
+.go{margin-top:12px;background:var(--red);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:800}
+.end h2{font-size:24px;margin-bottom:6px}
+.rec{list-style:none;margin:12px 0;display:grid;gap:6px;font-size:14px}
+.tip{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.sh{animation:sh .35s infinite}
+.br{animation:br 10s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sh{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes br{0%,100%{transform:scale(.7);opacity:.3}40%{transform:scale(1.25);opacity:1}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crowd g{transition:transform 1.1s ease}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><small class="k">SEÇİMLİ OYUN · KAMPÜS</small><h1>Elif’e Nefes Ol</h1></div>
+    <div class="meter">Elif’in sakinliği<div class="bar"><i id="bar"></i></div></div>
+  </header>
+  <svg id="stage" viewBox="0 0 400 240" aria-label="Kampüs sahnesi">
+    <rect x="0" y="0" width="400" height="30" fill="#17221c"/>
+    <g class="crowd" id="crowd"></g>
+    <circle id="ring" class="br" cx="200" cy="112" r="38" fill="none" stroke="#4ade80" stroke-width="3" opacity="0"/>
+    <g id="elifw"><g id="elif" transform="translate(200,125)">
+      <ellipse cy="14" rx="16" ry="20" fill="#e11d48"/>
+      <circle cy="-14" r="13" fill="#f1c9a5"/>
+      <path d="M-13 -18 Q0 -34 13 -18 Q8 -24 0 -24 Q-8 -24 -13 -18" fill="#3b2314"/>
+      <circle cx="-4.5" cy="-14" r="1.6" fill="#222"/><circle cx="4.5" cy="-14" r="1.6" fill="#222"/>
+      <path id="mouth" d="M-5 -7 Q0 -11 5 -7" stroke="#7a2a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </g></g>
+    <text x="200" y="228" text-anchor="middle" fill="#9fb3a6" font-size="11">Elif · kantin önü</text>
+  </svg>
+  <section class="card" id="card"></section>
+</main>
+<script>
+const COL=['#60a5fa','#f59e0b','#a78bfa','#34d399','#f472b6','#fb923c','#38bdf8','#facc15','#c084fc','#4ade80','#f87171','#94a3b8'];
+const SC={
+ s1:{w:'Anlatıcı',t:'Kantinin önü. Arkadaşın Elif birden yere çöküyor; hızlı hızlı nefes alıyor, elleri titriyor. Etrafında 12 kişi toplandı: biri video çekiyor, biri “ambulans çağırın!” diye bağırıyor. Sen Kampüs Sağlık Asistanı’nı açtın. İlk söz senin.',
+  c:[{t:'Kalabalığa dön: “Lütfen geri çekilin, Elif’e alan açalım.”',ok:1,d:15,set:{crowd:'mid'},fb:'Kalabalık ve gürültü paniği büyütür. İlk iş alan açmak ve ortamı sakinleştirmek.'},
+     {t:'Elif’e koş, “Sakin ol! Sakin ol!” diye bağır.',ok:0,d:-10,fb:'“Sakin ol” demek ve bağırmak işe yaramaz; kişi zaten kontrol edemiyor. Yavaş, alçak sesle konuşmak gerekir.'}],n:'s2'},
+ s2:{w:'Elif',t:'“Kalbim çok hızlı atıyor… sanki öleceğim, nefes alamıyorum…” Yanına gidiyorsun.',
+  c:[{t:'Göz hizasına çök, yavaş ve kısa konuş: “Buradayım, yalnız değilsin. Bu geçecek.”',ok:1,d:15,fb:'Doğru: güven veren, kısa ve yavaş cümleler. Panik atak çok korkutucu ama tehlikeli değildir ve genelde 10–20 dakikada geçer.'},
+     {t:'“Kâğıt poşet getirin, içine nefes alsın!”',ok:0,d:-20,fb:'Eski bir “bilgi”. Poşete nefes almak oksijeni düşürebilir ve zararlıdır; önerilmez.'}],n:'s3'},
+ s3:{w:'Kalabalıktan bir ses',t:'“Su getirelim mi? Hepimiz etrafında duralım, yalnız kalmasın! Ben de yardım çağırmak için çekim yapıyorum.”',
+  c:[{t:'“Çekimi bırak. İki kişi Elif’le kalsın, diğerleri uzaklaşsın ve girişi açık tutsun.”',ok:1,d:10,set:{crowd:'far',helpers:1},fb:'Çok iyi: az ve sakin kişi yeter. Çekim yapmak kişiyi daha da utandırıp paniğini artırabilir.'},
+     {t:'“Herkes etrafında kalsın, onu yalnız bırakmayalım.”',ok:0,d:-10,set:{crowd:'close'},fb:'Niyet güzel ama sıkışık kalabalık nefes almayı zorlaştırır. Yakında az kişi, çevrede boşluk olmalı.'}],n:'s4'},
+ s4:{w:'Sen',t:'Elif hâlâ hızlı nefes alıyor, parmakları karıncalanıyor. Nefesini yavaşlatması gerek.',
+  c:[{t:'“Benimle say: burnundan 4 saniye al, ağzından 6 saniyede yavaşça ver.”',ok:1,d:20,set:{breath:1},fb:'Doğru. Yeşil halka nefes ritmini gösteriyor. Uzun verilen nefes vücudu sakinleştirir.'},
+     {t:'“Hızlı hızlı ve derin derin nefes al, havayı doldur!”',ok:0,d:-15,fb:'Bu, hiperventilasyonu artırır. Yavaş ve uzun nefes verme önemlidir.'}],n:'s5'},
+ s5:{w:'Elif',t:'Nefesi yavaşladı ama gözleri hâlâ dolu. “Bu daha önce de oldu, doktora gitmiştim… yine mi başladı?”',
+  c:[{t:'Dokunmadan önce sor, sonra ayak-ses-görüş: “Etrafında gördüğün 5 şeyi say.”',ok:1,d:15,fb:'Bu “5-4-3-2-1” tekniği, zihni korkudan şimdiki ana çeker. Dokunmadan önce izin sormak da önemli.'},
+     {t:'“Neden panik yaptın? Ne düşündün, anlat bakalım.”',ok:0,d:-10,fb:'Atak sırasında sebep sorgulamak yorar ve paniği artırır. Sebebi sonra, sakinleşince konuşursunuz.'}],n:'s6'},
+ s6:{w:'Anlatıcı',t:'Elif sakinleşiyor. Sağlık birimi ekibi kapıdan giriyor. Kalabalık dağılmadan duruyor.',
+  c:[{t:'Ekibe kısa bilgi ver: ne zaman başladı, neler yapıldı. Sonra Elif’e sor: “Ekiple konuşmak ister misin?”',ok:1,d:10,fb:'Harika: net bilgi + Elif’in kararına saygı. Sağlık ekibi gerekirse göğüs ağrısı gibi nedenleri de elemek için kontrol eder.'},
+     {t:'Kalabalığa “Bitti, dağılın” de ve Elif’i ekibi beklemeden tek başına eve gönder.',ok:0,d:-20,fb:'Kişiyi yalnız göndermek riskli. Sağlık ekibine teslim etmek ve yanında birinin kalması gerekir.'}],n:'end'}
+};
+const S={calm:30,crowd:'close',helpers:0,breath:0,id:'s1',log:[]};
+const $=i=>document.getElementById(i), card=$('card'), crowd=$('crowd');
+const els=COL.map((c,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+ g.innerHTML='<ellipse cy="12" rx="8" ry="11" fill="'+c+'"/><circle cy="-3" r="6.5" fill="#f1c9a5"/>';crowd.appendChild(g);return g;});
+function layout(){
+ const m={close:[85,52],mid:[125,74],far:[178,100]}[S.crowd];
+ els.forEach((g,i)=>{const a=i/12*Math.PI*2+.3;let x=200+Math.cos(a)*m[0],y=125+Math.sin(a)*m[1];
+  const h=S.helpers&&i<2; if(h){x=i?262:138;y=148;}
+  g.firstChild.setAttribute('fill',h?'#22c55e':COL[i]);
+  g.style.transform='translate('+x+'px,'+y+'px) scale('+(.75+y/420)+')';});
+ $('bar').style.width=S.calm+'%';
+ $('bar').style.background=S.calm<40?'#dc2626':S.calm<70?'#f59e0b':'#22c55e';
+ $('elif').classList.toggle('sh',S.calm<40);
+ $('mouth').setAttribute('d',S.calm<40?'M-5 -6 Q0 -11 5 -6':S.calm<70?'M-5 -7 L5 -7':'M-5 -8 Q0 -3 5 -8');
+ $('ring').setAttribute('opacity',S.breath?1:0);
+}
+function scene(){
+ const s=SC[S.id];
+ card.innerHTML='<div class="who">'+s.w+'</div><div class="txt">'+s.t+'</div><div class="ch">'+
+  s.c.map((c,i)=>'<button data-i="'+i+'"><b>'+(i+1)+'</b>'+c.t+'</button>').join('')+'</div>';
+ card.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+ layout();
+}
+function pick(i){
+ const s=SC[S.id],c=s.c[i];
+ S.calm=Math.max(0,Math.min(100,S.calm+c.d)); if(c.set)Object.assign(S,c.set);
+ S.log.push({t:c.t,ok:c.ok}); if(!c.ok&&navigator.vibrate)navigator.vibrate(120);
+ layout();
+ card.querySelector('.ch').outerHTML='<div class="fb '+(c.ok?'ok':'no')+'">'+(c.ok?'✅ ':'❌ ')+c.fb+'</div><button class="go" id="go">Devam →</button>';
+ $('go').onclick=()=>{S.id=s.n;S.id==='end'?end():scene();};
+}
+function end(){
+ const n=S.log.filter(x=>x.ok).length;
+ const r=n===6?['🏅 Kampüs Kahramanı','Elif güvende ve yalnız değil. Kalabalığı yönettin, nefesi sen yönlendirdin.']:
+  n>=4?['👍 İyi İş, Ama Eksikler Var','Elif sakinleşti ama bazı kararlar onu zorladı. Tekrar dene, daha iyisini yapabilirsin.']:
+  ['⚠️ Zor Bir Gün','Elif’in atağı uzadı ve zorlandı. Sorun değil: oyun bunu öğrenmek için var. Tekrar dene.'];
+ card.className='card end';
+ card.innerHTML='<h2>'+r[0]+'</h2><p>'+r[1]+'</p><ul class="rec">'+S.log.map(x=>'<li>'+(x.ok?'✅':'❌')+' '+x.t+'</li>').join('')+'</ul>'+
+  '<div class="tip"><b>Ne zaman 112?</b> Göğüs ağrısı kola ya da çeneye yayılıyorsa, bilinç kaybı varsa, nefes darlığı geçmiyorsa, belirtiler yaklaşık 20–30 dakikada düzelmiyorsa ya da kişinin bilinen bir kalp hastalığı varsa panik atak diye bekleme, 112’yi ara.<br><br>Bu oyun bilgilendirme amaçlıdır; tıbbi tavsiye yerine geçmez.</div>'+
+  '<button class="go" id="again">Tekrar oyna</button>';
+ $('again').onclick=()=>{Object.assign(S,{calm:30,crowd:'close',helpers:0,breath:0,id:'s1',log:[]});card.className='card';scene();};
+}
+document.addEventListener('keydown',e=>{const b=card.querySelectorAll('.ch button')[+e.key-1];if(b)b.click();else if(e.key==='Enter'&&$('go'))$('go').click();});
+scene();
+</script>
+</body>
+</html>
