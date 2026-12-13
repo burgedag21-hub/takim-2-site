@@ -578,6 +578,18 @@
     #fly { position: fixed; z-index: 101; margin: 0; transform-origin: 0 0; border-radius: 22px; background: var(--red, #dc2626); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); } #fly svg { width: 34px; height: 34px; }
     @media (prefers-reduced-motion: reduce) { html .nav .brand .logo { opacity: 1 !important; } .js .cr { opacity: 1; transform: none; } }
 
+
+    /* v12: yumuşak arka plan ışıltıları */
+    .orb { animation-duration: 36s; }
+    #bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+    #bg::before { content: ""; position: absolute; inset: -20%; background: radial-gradient(40% 35% at 20% 30%, rgba(220, 38, 38, 0.16), transparent 70%), radial-gradient(35% 30% at 80% 70%, rgba(190, 24, 93, 0.14), transparent 70%), radial-gradient(30% 28% at 60% 15%, rgba(255, 107, 91, 0.09), transparent 70%); animation: aur 50s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes aur { to { transform: translate3d(4%, 3%, 0) rotate(6deg) scale(1.08); } }
+    #bg i { position: absolute; bottom: -12px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 175, 155, 0.95), rgba(255, 90, 70, 0) 70%); opacity: 0; animation: rise linear infinite; will-change: transform, opacity; }
+    @keyframes rise { 0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; } 15% { opacity: 0.5; } 45% { opacity: 0.22; } 80% { opacity: 0.45; } 100% { transform: translate3d(var(--dx, 20px), -110vh, 0) scale(1); opacity: 0; } }
+    html[data-theme="light"] #bg { opacity: 0.55; } html[data-theme="light"] #bg i { background: radial-gradient(circle, rgba(220, 38, 38, 0.55), rgba(220, 38, 38, 0) 70%); }
+    html.nofx #bg, html.nofx .orb { display: none; }
+    @media print { #bg { display: none !important; } }
+
     /* açılış animasyonu */
     #intro { position: fixed; inset: 0; z-index: 100; --x: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
     #intro .big { width: 78px; height: 78px; border-radius: 22px; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pulse 1.4s ease-out 0.8s 1; }
@@ -768,15 +780,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="alt60">
-      <div class="label">İlk dakika</div>
-      <h2>İlk 60 saniyede ne olur?</h2>
-      <div class="stk" id="h60"><div class="stk-in">
-        <div class="htop"><div class="clk" id="clk">0 sn</div><div class="hbar"><i id="hbar"></i></div></div>
-        <div class="htrack" id="htr"><div class="hp on"><span>0 sn</span><b>Olay olur</b><p>Biri yaralanır; ilk saniyelerde ne yapacağını kimse bilmez.</p></div><div class="hp"><span>10 sn</span><b>Uygulamayı aç</b><p>Tek dokunuşla web’de açılır, kurulum gerekmez.</p></div><div class="hp"><span>20 sn</span><b>Kartı bul ya da sor</b><p>“Burkulma” yaz ya da Soru Sor’a durumu anlat.</p></div><div class="hp"><span>40 sn</span><b>Adımları uygula</b><p>Numaralı adımlar, yapılmaması gerekenler ve kaynakla birlikte.</p></div><div class="hp"><span>60 sn</span><b>Gerekirse 112</b><p>Ciddi ifadelerde 112 uyarısı beklenmeden çıkar.</p></div></div>
-      </div></div>
     </section>
 
     <section id="videolar">
@@ -1495,6 +1498,24 @@
         var ia = intro.getAnimations ? intro.getAnimations().filter(function (x) { return x.animationName === 'introOut'; })[0] : null;
         var el = ia && typeof ia.currentTime === 'number' ? ia.currentTime : performance.now();
         setTimeout(fly, Math.max(0, 2150 - el)); setTimeout(function () { root.classList.add('landed'); }, 4600);
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function T(f) { try { f(); } catch (e) { } }
+      T(function () {
+        var on = true; try { on = localStorage.getItem('fx') !== '0'; } catch (e) { }
+        var bg = document.createElement('div'); bg.id = 'bg'; bg.setAttribute('aria-hidden', 'true');
+        for (var k = 0; k < 18; k++) { var s = document.createElement('i'), z = 3 + Math.random() * 5;
+          s.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + z + 'px;height:' + z + 'px;animation-duration:' + (28 + Math.random() * 30) + 's;animation-delay:-' + (Math.random() * 50) + 's;--dx:' + (Math.random() * 80 - 40) + 'px'; bg.appendChild(s); }
+        document.body.insertBefore(bg, document.body.firstChild); root.classList.toggle('nofx', !on);
+        var pn = document.getElementById('apanel'); if (!pn) return;
+        var lb = document.createElement('label'), ck = document.createElement('input'); ck.type = 'checkbox'; ck.checked = on;
+        lb.appendChild(ck); lb.appendChild(document.createTextNode(' Arka plan ışıltıları'));
+        ck.onchange = function () { root.classList.toggle('nofx', !ck.checked); try { localStorage.setItem('fx', ck.checked ? '1' : '0'); } catch (e) { } };
+        pn.appendChild(lb);
       });
     })();
   </script>
