@@ -1350,8 +1350,8 @@ function fly() {
 var a = big.getBoundingClientRect(), b = tgt.getBoundingClientRect(), f = big.cloneNode(true);
 f.removeAttribute('class'); f.id = 'fly'; f.style.left = a.left + 'px'; f.style.top = a.top + 'px'; f.style.width = a.width + 'px'; f.style.height = a.height + 'px';
 document.body.appendChild(f); big.style.visibility = 'hidden'; intro.classList.add('out');
-var s = b.width / a.width, an = f.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')' }], { duration: 1000,easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' }
-}
+var s = b.width / a.width, an = f.animate([{ transform: 'none' }, { transform: 'translate(' + (b.left - a.left) + 'px,' + (b.top - a.top) + 'px) scale(' + s + ')' }], { duration: 1000,easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: 'forwards' });
+an.onfinish = function () { root.classList.add('landed'); f.remove(); };
 var ia = intro.getAnimations ? intro.getAnimations().filter(function (x) { return x.animationName === 'introOut'; })[0] : null;
 var el = ia && typeof ia.currentTime === 'number' ? ia.currentTime : performance.now();
 setTimeout(fly, Math.max(0, 2150 - el)); setTimeout(function () { root.classList.add('landed'); }, 4600);
