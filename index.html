@@ -1669,5 +1669,340 @@
       if (!SR) mic.title = 'Bu tarayıcı sesli komutu desteklemiyor (Chrome / Edge kullan)';
     })();
   </script>
+  /* Kampüs Sağlık Asistanı · çoklu dil eklentisi (TR · EN · RU · DE)
+   Kullanım: index.html içinde </body> öncesine  <script src="i18n.js"></script>  ekle.
+   Metinler Türkçe kaynak cümleden eşlenir; sayfadaki, oyundaki, testteki ve demodaki yazılar dahil. */
+(function () {
+  'use strict';
+  var R = [
+/* ── menü, kısayollar, erişilebilirlik ── */
+['Uygulama','App','Приложение','App'],
+['Oyun & Test','Game & Quiz','Игра и тест','Spiel & Quiz'],
+['Proje & Ekip','Project & Team','Проект и команда','Projekt & Team'],
+['Oyun','Play','Игра','Spiel'],
+['Proje','Project','Проект','Projekt'],
+['Dene','Try it','Попробовать','Testen'],
+['Uygulamayı aç','Open the app','Открыть приложение','App öffnen'],
+['Uygulamayı dene','Try the app','Попробовать приложение','App ausprobieren'],
+['İçeriğe atla','Skip to content','К содержимому','Zum Inhalt springen'],
+['Sesli komutu aç','Turn on voice control','Включить голосовое управление','Sprachsteuerung einschalten'],
+['← → ile ilerle · Esc ile çık','← → to navigate · Esc to exit','← → — листать · Esc — выйти','← → zum Blättern · Esc zum Beenden'],
+['Erişilebilirlik','Accessibility','Доступность','Barrierefreiheit'],
+['Yüksek kontrast','High contrast','Высокая контрастность','Hoher Kontrast'],
+['Okunaklı yazı tipi','Readable font','Читаемый шрифт','Gut lesbare Schrift'],
+['Arka plan ışıltıları','Background glow','Фоновое свечение','Hintergrundglanz'],
+['Ara veya komut yaz… (örn. burkulma)','Search or type a command… (e.g. sprain)','Поиск или команда… (напр. растяжение)','Suchen oder Befehl eingeben … (z. B. Verstauchung)'],
+['Arama ve komutlar','Search and commands','Поиск и команды','Suche und Befehle'],
+['Sunum modu','Presentation mode','Режим презентации','Präsentationsmodus'],
+['Sunumda ilerle','Move through slides','Листать слайды','In der Präsentation weiter'],
+['Bu pencere','This window','Это окно','Dieses Fenster'],
+['Sesli komut aç / kapat','Voice control on / off','Голосовое управление вкл./выкл.','Sprachsteuerung an / aus'],
+['Sesli oku / durdur','Read aloud / stop','Озвучить / остановить','Vorlesen / Stopp'],
+['Kapat','Close','Закрыть','Schließen'],
+['Yukarı çık','Back to top','Наверх','Nach oben'],
+['Temayı değiştir','Change theme','Сменить тему','Thema wechseln'],
+['Sayfayı sesli oku (R)','Read page aloud (R)','Озвучить страницу (R)','Seite vorlesen (R)'],
+['Sesli komutu aç (V)','Turn on voice control (V)','Включить голосовое управление (V)','Sprachsteuerung einschalten (V)'],
+['Sesli oku (R)','Read aloud (R)','Озвучить (R)','Vorlesen (R)'],
+['Sesli komut (V)','Voice control (V)','Голосовое управление (V)','Sprachsteuerung (V)'],
+['Alt menü','Bottom menu','Нижнее меню','Untere Leiste'],
+['Bölümler','Sections','Разделы','Abschnitte'],
+['Önceki ipucu','Previous tip','Предыдущий совет','Vorheriger Tipp'],
+['Videoyu oynat','Play video','Воспроизвести видео','Video abspielen'],
+['Beğendim','I like it','Нравится','Gefällt mir'],
+['Beğenmedim','I don’t like it','Не нравится','Gefällt mir nicht'],
+['Kampüs Sağlık Asistanı · Panikte ilk adım','Kampüs Sağlık Asistanı · First step in an emergency','Kampüs Sağlık Asistanı · Первый шаг в панике','Kampüs Sağlık Asistanı · Erster Schritt im Ernstfall'],
+['Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez. Ders projesi.','A first-aid assistant that shows step by step what to do when someone is injured on campus. No diagnoses, no medication advice. Course project.','Помощник по первой помощи: шаг за шагом показывает, что делать, если на кампусе кто-то пострадал. Без диагнозов и советов по лекарствам. Учебный проект.','Ein Erste-Hilfe-Assistent, der Schritt für Schritt zeigt, was zu tun ist, wenn auf dem Campus jemand verletzt wird. Keine Diagnosen, keine Medikamentenempfehlungen. Kursprojekt.'],
+/* ── ana sayfa: üst bölüm ── */
+['Hemşirelik × Yazılım','Nursing × Software','Сестринское дело × ПО','Pflege × Software'],
+['Yapay Zekâ','AI','ИИ','KI'],['Sağlık','Health','Здоровье','Gesundheit'],['Mobil ve Web','Mobile & Web','Мобильное и веб','Mobil & Web'],
+['Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez.','A first-aid assistant that shows you, step by step, what to do when someone is injured on campus. It [[doesn’t diagnose]] and [[doesn’t recommend medication]].','Помощник по первой помощи: шаг за шагом показывает, что делать, если на кампусе кто-то пострадал. Он [[не ставит диагнозов]] и [[не советует лекарства]].','Ein Erste-Hilfe-Assistent, der Schritt für Schritt zeigt, was zu tun ist, wenn auf dem Campus jemand verletzt wird. Er [[stellt keine Diagnosen]] und [[empfiehlt keine Medikamente]].'],
+['112 uyarısı hazır','112 alert ready','Сигнал 112 готов','112-Hinweis bereit'],
+['Sağlık birimi · tek ekranda','Health unit · on one screen','Здравпункт · на одном экране','Gesundheitsstation · auf einem Bildschirm'],
+['Başlangıç','Start','Начало','Start'],['Kasım 2026','November 2026','Ноябрь 2026','November 2026'],
+['Sürüm','Version','Версия','Version'],['v0.4 · 13. hafta','v0.4 · week 13','v0.4 · неделя 13','v0.4 · Woche 13'],
+['Teknoloji','Technology','Технологии','Technologie'],['Expo · Yapay zekâ','Expo · AI','Expo · ИИ','Expo · KI'],['Canlı','Live','Онлайн','Live'],
+['temel kart','core cards','базовых карт','Basiskarten'],['ciddi vaka','serious cases','серьёзных случаев','schwere Fälle'],['test vakası','test cases','тестовых случаев','Testfälle'],['hafta','weeks','недель','Wochen'],['yanıt süresi','response time','время ответа','Antwortzeit'],['sn','s','с','s'],
+['112 · İLK YARDIM · KAMPÜS · HEMŞİRELİK KONTROLLÜ · TANI KOYMAZ · İLAÇ ÖNERMEZ ·','112 · FIRST AID · CAMPUS · NURSE-REVIEWED · NO DIAGNOSES · NO MEDICATION ·','112 · ПЕРВАЯ ПОМОЩЬ · КАМПУС · ПРОВЕРЕНО МЕДСЕСТРОЙ · БЕЗ ДИАГНОЗОВ · БЕЗ ЛЕКАРСТВ ·','112 · ERSTE HILFE · CAMPUS · PFLEGEFACHLICH GEPRÜFT · KEINE DIAGNOSEN · KEINE MEDIKAMENTE ·'],
+/* ── genel bakış ── */
+['Genel bakış','Overview','Обзор','Überblick'],
+['Panik anında doğru ve güvenli ilk adım','The right, safe first step in a moment of panic','Правильный и безопасный первый шаг в момент паники','Der richtige, sichere erste Schritt im Moment der Panik'],
+['Kampüs Sağlık Asistanı, öğrencilerin ve kampüs personelinin sık karşılaşılan acil durumlarda ne yapacağını kısa ve anlaşılır ilk yardım kartlarıyla gösterir. Yapay zekâ asistanı soruları yalnızca bu kartlara dayanarak yanıtlar; ciddi durumlarda önce 112’ye yönlendirir. Amaç profesyonel yardımın yerini almak değil, sağlık ekibi gelene kadar geçen kritik dakikalarda doğru adımları attırmaktır.','Kampüs Sağlık Asistanı uses short, easy-to-follow first-aid cards to show students and campus staff what to do in common emergencies. The AI assistant answers only from these cards and, in serious situations, sends you to [[112]] first. The goal is not to replace professional help but to get the right steps taken in the critical minutes before the health team arrives.','Kampüs Sağlık Asistanı с помощью коротких и понятных карточек первой помощи показывает студентам и сотрудникам кампуса, что делать в типичных экстренных ситуациях. ИИ-помощник отвечает только на основе этих карточек, а в серьёзных случаях сначала направляет на [[112]]. Цель — не заменить профессиональную помощь, а помочь сделать правильные шаги в критические минуты до приезда медиков.','Kampüs Sağlık Asistanı zeigt Studierenden und Campus-Personal mit kurzen, verständlichen Erste-Hilfe-Karten, was in häufigen Notfällen zu tun ist. Der KI-Assistent antwortet nur auf Grundlage dieser Karten und verweist in ernsten Situationen zuerst an die [[112]]. Ziel ist nicht, professionelle Hilfe zu ersetzen, sondern in den kritischen Minuten bis zum Eintreffen des Gesundheitsteams die richtigen Schritte zu ermöglichen.'],
+['Problem','Problem','Проблема','Problem'],['Ne yapacağını bilememek','Not knowing what to do','Не знать, что делать','Nicht wissen, was zu tun ist'],
+['Kampüste biri yaralandığında çoğu öğrenci ne yapacağını bilmiyor. Panik anında yanlış ama “bilinen” yöntemler uygulanıyor ya da kimse müdahale etmeye cesaret edemiyor.','When someone is injured on campus, most students don’t know what to do. In a panic, wrong but “well-known” methods get used, or nobody dares to step in.','Когда на кампусе кто-то получает травму, большинство студентов не знает, что делать. В панике применяют неверные, но «известные» приёмы или никто не решается помочь.','Wenn auf dem Campus jemand verletzt wird, wissen die meisten Studierenden nicht, was zu tun ist. In der Panik werden falsche, aber „bekannte“ Methoden angewendet – oder niemand traut sich zu helfen.'],
+['Hemşirelik kontrolünden geçti','Nurse-reviewed','Проверено медсестрой','Pflegefachlich geprüft'],
+['Çözüm','Solution','Решение','Lösung'],['Telefonda, saniyeler içinde','On your phone, within seconds','В телефоне, за секунды','Auf dem Handy, in Sekunden'],
+['Kaynağı belli ilk yardım kartları (10 temel kart hemşirelik kontrolünden geçmiş) ve bu kartlara dayanan bir asistan. Her kart ne yapılır, ne yapılmaz ve ne zaman 112 aranır sorularını yanıtlar.','First-aid cards with clear sources (10 core cards have been reviewed by a nurse) and an assistant that relies on them. Each card answers what to do, what not to do and when to call [[112]].','Карточки первой помощи с понятными источниками (10 базовых карточек проверены медсестрой) и помощник, который опирается на них. Каждая карточка отвечает: что делать, чего не делать и когда звонить [[112]].','Erste-Hilfe-Karten mit klaren Quellen (10 Basiskarten wurden von einer Pflegekraft geprüft) und ein Assistent, der sich auf sie stützt. Jede Karte beantwortet: Was tun, was nicht – und wann die [[112]] angerufen wird.'],
+/* ── özellikler ── */
+['Ne yapar','What it does','Что умеет','Was es kann'],['Özellikler','Features','Возможности','Funktionen'],
+['İlk yardım kartları','First-aid cards','Карточки первой помощи','Erste-Hilfe-Karten'],
+['Burkulmadan boğulmaya 10 temel durum ve 6 ciddi vaka; adımlar, yapılmaması gerekenler ve kaynaklar.','From sprains to choking: 10 core situations and 6 serious cases, with steps, what not to do, and sources.','От растяжений до удушья: 10 базовых ситуаций и 6 серьёзных случаев — шаги, чего не делать и источники.','Von der Verstauchung bis zum Ersticken: 10 Basissituationen und 6 schwere Fälle – mit Schritten, Dingen, die man vermeiden sollte, und Quellen.'],
+['Asistana sor','Ask the assistant','Спросить помощника','Den Assistenten fragen'],
+['Sorunu yaz; yapay zekâ yalnızca uygulamadaki kartlara dayanarak, numaralı adımlarla yanıt verir.','Type your question; the AI answers only from the cards in the app, with numbered steps.','Напишите вопрос; ИИ отвечает только на основе карточек в приложении, нумерованными шагами.','Stelle deine Frage; die KI antwortet nur auf Basis der Karten in der App, mit nummerierten Schritten.'],
+['Bileğimi burktum','I sprained my ankle','Я растянул(а) лодыжку','Ich habe mir den Knöchel verstaucht'],
+['1 · Hareketi bırak','1 · Stop moving','1 · Прекратите движение','1 · Nicht mehr bewegen'],['2 · Buzu bezle uygula','2 · Apply ice wrapped in cloth','2 · Приложите лёд через ткань','2 · Eis im Tuch auflegen'],['3 · Gerekirse sağlık birimine git','3 · Go to the health unit if needed','3 · При необходимости идите в здравпункт','3 · Bei Bedarf zur Gesundheitsstation'],
+['Ciddi vakada 112','112 in serious cases','112 в серьёзных случаях','112 bei schweren Fällen'],
+['“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı çıkar.','For phrases like “not breathing”, a [[112]] alert appears without waiting for an answer.','При фразах вроде «не дышит» сигнал [[112]] появляется, не дожидаясь ответа.','Bei Formulierungen wie „atmet nicht“ erscheint der [[112]]-Hinweis, ohne auf eine Antwort zu warten.'],
+['Benzer kartlar','Related cards','Похожие карточки','Ähnliche Karten'],['Her kartın altında en yakın üç kart gösterilir.','Under each card, the three closest cards are shown.','Под каждой карточкой показаны три ближайшие по смыслу.','Unter jeder Karte werden die drei ähnlichsten Karten angezeigt.'],
+['Sağlık birimi','Health unit','Здравпункт','Gesundheitsstation'],['Çalışma saatleri ve konum tek ekranda; arama yapmadan önce onay istenir.','Opening hours and location on one screen; you’re asked to confirm before a call is placed.','Часы работы и местоположение на одном экране; перед звонком запрашивается подтверждение.','Öffnungszeiten und Standort auf einem Bildschirm; vor einem Anruf wird um Bestätigung gebeten.'],
+['Büyük yazı modu, koyu mod ve arayüz için dil seçimi.','Large-text mode, dark mode and a language choice for the interface.','Режим крупного шрифта, тёмная тема и выбор языка интерфейса.','Großschrift-Modus, Dunkelmodus und Sprachauswahl für die Oberfläche.'],
+/* ── günün ipucu ── */
+['Günün ipucu','Tip of the day','Совет дня','Tipp des Tages'],['Bugün ne öğrenelim?','What shall we learn today?','Чему научимся сегодня?','Was lernen wir heute?'],
+['Sonraki ipucu','Next tip','Следующий совет','Nächster Tipp'],['Bilgilendirme amaçlıdır; acil durumda 112’yi ara.','For information only; in an emergency, call 112.','Только для информации; в экстренной ситуации звоните 112.','Nur zur Information; im Notfall die 112 anrufen.'],
+['Burkulma','Sprain','Растяжение','Verstauchung'],['Burun kanaması','Nosebleed','Носовое кровотечение','Nasenbluten'],['Yanık','Burn','Ожог','Verbrennung'],['Acil durum','Emergency','Экстренный случай','Notfall'],['Kesik','Cut','Порез','Schnittwunde'],['Bayılma','Fainting','Обморок','Ohnmacht'],['İlaç','Medication','Лекарства','Medikamente'],
+['Buzu doğrudan cilde koyma; ince bir beze sarıp 15–20 dakika uygula.','Don’t put ice directly on the skin; wrap it in a thin cloth and apply for 15–20 minutes.','Не прикладывайте лёд прямо к коже: оберните его тонкой тканью и держите 15–20 минут.','Kein Eis direkt auf die Haut legen; in ein dünnes Tuch wickeln und 15–20 Minuten auflegen.'],
+['Başını geriye atma; hafifçe öne eğ ve burnunun yumuşak kısmını 10 dakika sık.','Don’t tilt your head back; lean slightly forward and pinch the soft part of your nose for 10 minutes.','Не запрокидывайте голову: слегка наклонитесь вперёд и сильно сожмите мягкую часть носа на 10 минут.','Den Kopf nicht in den Nacken legen; leicht nach vorn beugen und den weichen Teil der Nase 10 Minuten zudrücken.'],
+['Hafif yanıkta ilk adım, bölgeyi akan serin suyun altında soğutmaktır. Diş macunu ve buz sürme.','For a minor burn, the first step is to cool the area under running cool water. Don’t apply toothpaste or ice.','При лёгком ожоге сначала охладите место под струёй прохладной воды. Не мажьте зубной пастой и не прикладывайте лёд.','Bei einer leichten Verbrennung zuerst die Stelle unter fließendem kühlem Wasser kühlen. Keine Zahnpasta und kein Eis auftragen.'],
+['Nefes almayan biri için ilk adım 112’yi aramaktır. Sakin kal, adresini net söyle.','For someone who isn’t breathing, the first step is to call 112. Stay calm and state the address clearly.','Если человек не дышит, первым делом позвоните 112. Сохраняйте спокойствие и чётко назовите адрес.','Bei jemandem, der nicht atmet, ist der erste Schritt, die 112 zu rufen. Ruhig bleiben und die Adresse klar nennen.'],
+['Kanayan bölgeye temiz bir bezle doğrudan baskı uygula; bezi kaldırıp kanamayı kontrol etmeye çalışma.','Press directly on the bleeding area with a clean cloth; don’t lift the cloth to check the bleeding.','Прижмите чистой тканью прямо к кровоточащему месту; не снимайте ткань, чтобы проверить кровотечение.','Mit einem sauberen Tuch direkt auf die blutende Stelle drücken; das Tuch nicht abheben, um die Blutung zu prüfen.'],
+['Nefes alan ama bayılan kişiyi sırtüstü yatır, bacaklarını hafifçe kaldır; kısa sürede ayılmazsa 112’yi ara.','Lay a person who is breathing but has fainted on their back and raise their legs slightly; if they don’t come round quickly, call 112.','Дышащего человека, потерявшего сознание, уложите на спину и слегка приподнимите ноги; если он быстро не приходит в себя, звоните 112.','Eine ohnmächtige Person, die atmet, auf den Rücken legen und die Beine leicht anheben; kommt sie nicht schnell zu sich, die 112 rufen.'],
+['Yanıkta oluşan kabarcıkları patlatma; bölgeyi temiz ve nemli bir bezle koru.','Don’t pop burn blisters; protect the area with a clean, damp cloth.','Не прокалывайте волдыри от ожога; защитите место чистой влажной тканью.','Brandblasen nicht aufstechen; die Stelle mit einem sauberen, feuchten Tuch schützen.'],
+['İlaç kararı hekime aittir; bu yüzden asistan da hiçbir durumda ilaç önermez.','Medication decisions belong to a doctor; that’s why the assistant never recommends medication.','Решение о лекарствах принимает врач; поэтому помощник никогда не советует лекарства.','Über Medikamente entscheidet die Ärztin oder der Arzt; deshalb empfiehlt der Assistent nie Medikamente.'],
+/* ── tur ── */
+['Tur','Tour','Тур','Tour'],['Uygulamayı gez','Explore the app','Знакомство с приложением','Die App erkunden'],
+['1 · Kartı bul','1 · Find a card','1 · Найдите карточку','1 · Karte finden'],['Arama kutusuna “burkulma” yaz; adımlar, yapılmaması gerekenler ve kaynak tek kartta.','Type “sprain” in the search box; the steps, what not to do and the source are all on one card.','Введите в поиске «растяжение»; шаги, чего не делать и источник — на одной карточке.','Gib „Verstauchung“ in die Suche ein; Schritte, Dinge, die man vermeiden sollte, und Quelle stehen auf einer Karte.'],
+['2 · Asistana sor','2 · Ask the assistant','2 · Спросите помощника','2 · Assistenten fragen'],['Durumu kendi cümlelerinle yaz; yanıt yalnızca kartlara dayanır ve numaralı adımlarla gelir.','Describe the situation in your own words; the answer relies only on the cards and comes as numbered steps.','Опишите ситуацию своими словами; ответ опирается только на карточки и приходит нумерованными шагами.','Beschreibe die Situation in eigenen Worten; die Antwort stützt sich nur auf die Karten und kommt in nummerierten Schritten.'],
+['3 · Ciddi vakada 112','3 · 112 in serious cases','3 · 112 в серьёзных случаях','3 · 112 bei schweren Fällen'],['“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.','For phrases like “not breathing”, a 112 alert and a confirm-to-call button appear without waiting for an answer.','При фразах вроде «не дышит» сразу появляются сигнал 112 и кнопка звонка с подтверждением.','Bei Formulierungen wie „atmet nicht“ erscheinen sofort der 112-Hinweis und eine Anruf-Schaltfläche mit Bestätigung.'],
+/* ── videolar, SSS, canlı, dene ── */
+['Videolar','Videos','Видео','Videos'],['İzleyin','Watch','Смотрите','Ansehen'],['YouTube’da aç','Open on YouTube','Открыть на YouTube','Auf YouTube öffnen'],
+['Merak edilenler','Good to know','Что интересует','Häufige Fragen'],['Sık sorulan sorular','Frequently asked questions','Часто задаваемые вопросы','Häufig gestellte Fragen'],
+['Teşhis koyar mı, ilaç önerir mi?','Does it diagnose or recommend medication?','Ставит ли он диагнозы и советует ли лекарства?','Stellt er Diagnosen oder empfiehlt er Medikamente?'],
+['Hayır. Asistan tanı koymaz, ilaç önermez; seni doğru ilk yardım kartına, gerektiğinde sağlık birimine ya da 112’ye yönlendirir.','No. The assistant doesn’t diagnose or recommend medication; it points you to the right first-aid card and, when needed, to the health unit or 112.','Нет. Помощник не ставит диагнозов и не советует лекарства; он направляет к нужной карточке первой помощи, а при необходимости — в здравпункт или на 112.','Nein. Der Assistent stellt keine Diagnosen und empfiehlt keine Medikamente; er verweist auf die passende Erste-Hilfe-Karte und bei Bedarf an die Gesundheitsstation oder die 112.'],
+['Yanıtları nereden alıyor?','Where do the answers come from?','Откуда берутся ответы?','Woher stammen die Antworten?'],
+['Yalnızca uygulamadaki ilk yardım kartlarından. 10 temel kart hemşirelik kontrolünden geçti; kartta olmayan durumlarda yanıt kısıtlıdır.','Only from the first-aid cards in the app. The 10 core cards have been reviewed by a nurse; for situations not covered by a card, the answer is limited.','Только из карточек первой помощи в приложении. 10 базовых карточек проверены медсестрой; в ситуациях, которых нет в карточках, ответ ограничен.','Ausschließlich aus den Erste-Hilfe-Karten in der App. Die 10 Basiskarten wurden von einer Pflegekraft geprüft; für Situationen ohne Karte ist die Antwort eingeschränkt.'],
+['Ciddi bir durumda ne olur?','What happens in a serious situation?','Что происходит в серьёзной ситуации?','Was passiert in einer ernsten Situation?'],
+['“Nefes almıyor” gibi ifadelerde yanıt beklenmeden 112 uyarısı ve onaylı arama düğmesi çıkar.','For phrases like “not breathing”, a 112 alert and a confirm-to-call button appear without waiting for an answer.','При фразах вроде «не дышит» сразу появляются сигнал 112 и кнопка звонка с подтверждением.','Bei Formulierungen wie „atmet nicht“ erscheinen sofort der 112-Hinweis und eine Anruf-Schaltfläche mit Bestätigung.'],
+['Yapay zekâ anahtarı telefonda mı duruyor?','Is the AI key stored on the phone?','Хранится ли ключ ИИ на телефоне?','Liegt der KI-Schlüssel auf dem Handy?'],
+['Hayır. Uygulama yapay zekâya doğrudan bağlanmaz; istek sunucudaki bir API route’tan geçer, anahtar yalnızca sunucuda durur.','No. The app doesn’t connect to the AI directly; requests go through an API route on the server, and the key stays on the server only.','Нет. Приложение не подключается к ИИ напрямую; запрос проходит через API route на сервере, а ключ хранится только на сервере.','Nein. Die App verbindet sich nicht direkt mit der KI; Anfragen laufen über eine API-Route auf dem Server, der Schlüssel bleibt nur dort.'],
+['Hangi cihazlarda çalışır?','Which devices does it run on?','На каких устройствах работает?','Auf welchen Geräten läuft es?'],
+['Web’de ve Android’de çalışır (Expo ile tek kod). iPhone’da Safari’de açıp Paylaş → Ana Ekrana Ekle ile kurabilirsin.','It runs on the web and on Android (one codebase with Expo). On iPhone, open it in Safari and use Share → Add to Home Screen.','Работает в вебе и на Android (единый код на Expo). На iPhone откройте в Safari и выберите «Поделиться» → «На экран „Домой“».','Läuft im Web und auf Android (ein Code mit Expo). Auf dem iPhone in Safari öffnen und über Teilen → Zum Home-Bildschirm installieren.'],
+['Gerçek bir acil durumda buna güvenebilir miyim?','Can I rely on this in a real emergency?','Можно ли полагаться на это в реальной экстренной ситуации?','Kann ich mich in einem echten Notfall darauf verlassen?'],
+['Hayır. Bu bir ders projesidir ve bilgilendirme amaçlıdır; acil durumda önce 112’yi ara.','No. This is a course project for information only; in an emergency, call 112 first.','Нет. Это учебный проект, только для информации; в экстренной ситуации сначала звоните 112.','Nein. Dies ist ein Kursprojekt nur zur Information; im Notfall zuerst die 112 anrufen.'],
+['Canlı uygulama','Live app','Приложение онлайн','Live-App'],['Burada hemen dene','Try it right here','Попробуйте прямо здесь','Gleich hier ausprobieren'],
+['Gerçek uygulama telefon çerçevesinin içinde çalışıyor. Kartlara dokun, Soru Sor ekranını dene.','The real app runs inside the phone frame. Tap the cards and try the Ask screen.','Настоящее приложение работает внутри рамки телефона. Нажимайте на карточки и попробуйте экран «Спросить».','Die echte App läuft im Handy-Rahmen. Tippe auf die Karten und probiere den Bildschirm „Fragen“ aus.'],
+['Açılmazsa tarayıcı çerçeveye izin vermiyor demektir; yeni sekmede aç.','If it doesn’t load, your browser doesn’t allow embedding; open it in a new tab.','Если не открывается, браузер не разрешает встраивание; откройте в новой вкладке.','Wenn es nicht lädt, erlaubt dein Browser kein Einbetten; öffne es in einem neuen Tab.'],
+['Yeni sekmede aç','Open in a new tab','Открыть в новой вкладке','In neuem Tab öffnen'],
+['Telefonunda dene','Try it on your phone','Попробуйте на телефоне','Auf dem Handy testen'],
+['Web’de hemen açılır. Android için APK’yı indir; iPhone’da Safari’de aç, Paylaş → Ana Ekrana Ekle.','Opens right away on the web. Download the APK for Android; on iPhone open it in Safari and use Share → Add to Home Screen.','Сразу открывается в вебе. Для Android скачайте APK; на iPhone откройте в Safari и выберите «Поделиться» → «На экран „Домой“».','Öffnet sich sofort im Web. Für Android die APK herunterladen; auf dem iPhone in Safari öffnen und Teilen → Zum Home-Bildschirm wählen.'],
+['Web’de aç','Open on the web','Открыть в вебе','Im Web öffnen'],['Telefonunla okut,','Scan with your phone,','Отсканируйте телефоном,','Mit dem Handy scannen,'],['uygulama açılsın','and the app opens','и приложение откроется','und die App öffnet sich'],
+['Bilgilendirme amaçlıdır; tanı koymaz, ilaç önermez. Acil durumlarda 112’yi ve kampüs sağlık birimini arayın.','For information only; it doesn’t diagnose or recommend medication. In an emergency, call 112 and the campus health unit.','Только для информации; не ставит диагнозов и не советует лекарства. В экстренных ситуациях звоните 112 и в здравпункт кампуса.','Nur zur Information; keine Diagnosen, keine Medikamentenempfehlungen. Im Notfall die 112 und die Gesundheitsstation des Campus anrufen.'],
+['Uygulamayı değerlendir','Rate the app','Оцените приложение','App bewerten'],['Yıldıza dokunarak puan ver.','Tap a star to rate.','Нажмите на звезду, чтобы оценить.','Tippe auf einen Stern, um zu bewerten.'],['Geri bildirimin için teşekkürler!','Thanks for your feedback!','Спасибо за отзыв!','Danke für dein Feedback!'],
+['Oyun & Test sayfasına geç','Go to the Game & Quiz page','Перейти на страницу «Игра и тест»','Zur Seite „Spiel & Quiz“'],['Oyun & Test sayfasına dön','Back to the Game & Quiz page','Назад на страницу «Игра и тест»','Zurück zur Seite „Spiel & Quiz“'],
+/* ── oyun & test ── */
+['Canlı örnek','Live example','Живой пример','Live-Beispiel'],['Bir durum seç, asistanın nasıl yanıt verdiğini gör','Pick a situation and see how the assistant answers','Выберите ситуацию и посмотрите, как отвечает помощник','Wähle eine Situation und sieh, wie der Assistent antwortet'],
+['Gerçek uygulamada yanıtlar yapay zekâ ile üretilir ve yalnızca ilk yardım kartlarına dayanır. Aşağıdaki üç örnek, yanıtın nasıl göründüğünü gösteren kısa bir demodur.','In the real app, answers are generated by AI and rely only on the first-aid cards. The three examples below are a short demo of what an answer looks like.','В настоящем приложении ответы создаёт ИИ, и они опираются только на карточки первой помощи. Три примера ниже — короткая демонстрация того, как выглядит ответ.','In der echten App werden Antworten von einer KI erzeugt und stützen sich nur auf die Erste-Hilfe-Karten. Die drei Beispiele unten sind eine kurze Demo, wie eine Antwort aussieht.'],
+['Burnum kanıyor','My nose is bleeding','У меня идёт кровь из носа','Meine Nase blutet'],['Nefes almıyor!','Not breathing!','Не дышит!','Atmet nicht!'],
+['örnek demo','example demo','пример-демо','Beispiel-Demo'],['Soldan bir durum seç; asistanın yanıtı burada görünür.','Pick a situation on the left; the assistant’s answer appears here.','Выберите ситуацию слева; ответ помощника появится здесь.','Wähle links eine Situation; die Antwort des Assistenten erscheint hier.'],
+['Demo amaçlıdır; gerçek uygulama kaynaklı kartlara dayanır. Acil durumda 112’yi arayın.','This is a demo; the real app relies on sourced cards. In an emergency, call 112.','Это демонстрация; настоящее приложение опирается на карточки с источниками. В экстренной ситуации звоните 112.','Dies ist eine Demo; die echte App stützt sich auf Karten mit Quellen. Im Notfall die 112 anrufen.'],
+['Bileğimi burktum, ne yapmalıyım?','I sprained my ankle, what should I do?','Я растянул(а) лодыжку, что делать?','Ich habe mir den Knöchel verstaucht – was soll ich tun?'],['Burnum kanıyor, ne yapmalıyım?','My nose is bleeding, what should I do?','У меня идёт кровь из носа, что делать?','Meine Nase blutet – was soll ich tun?'],
+['Hareketi bırak, yaralı bölgeyi dinlendir.','Stop moving and rest the injured area.','Прекратите движение и обеспечьте покой пострадавшему месту.','Nicht mehr bewegen und die verletzte Stelle ruhigstellen.'],
+['Buzu ince bir beze sararak 15–20 dakika uygula; doğrudan cilde koyma.','Wrap ice in a thin cloth and apply it for 15–20 minutes; don’t put it directly on the skin.','Оберните лёд тонкой тканью и держите 15–20 минут; не прикладывайте лёд прямо к коже.','Eis in ein dünnes Tuch wickeln und 15–20 Minuten auflegen; nicht direkt auf die Haut legen.'],
+['Elastik bandajla hafifçe sar, çok sıkma.','Wrap lightly with an elastic bandage; don’t make it too tight.','Слегка обмотайте эластичным бинтом, не затягивайте сильно.','Locker mit einer elastischen Binde umwickeln, nicht zu fest.'],
+['Bileği kalp seviyesinden yukarıda tut.','Keep the joint above heart level.','Держите сустав выше уровня сердца.','Das Gelenk oberhalb der Herzhöhe halten.'],
+['Yapma: masaj yapma, üstüne basmaya çalışma, sıcak uygulama yapma.','Don’t: massage it, put weight on it, or apply heat.','Не делайте: не массируйте, не нагружайте, не применяйте тепло.','Nicht tun: nicht massieren, nicht belasten, keine Wärme anwenden.'],
+['Şiddetli ağrı, şekil bozukluğu ya da basamama varsa sağlık birimine git.','If there is severe pain, a deformity or you can’t put weight on it, go to the health unit.','При сильной боли, деформации или невозможности опереться идите в здравпункт.','Bei starken Schmerzen, einer Fehlstellung oder wenn man nicht auftreten kann, zur Gesundheitsstation gehen.'],
+['Dik otur ve başını hafifçe öne eğ.','Sit upright and lean your head slightly forward.','Сядьте прямо и слегка наклоните голову вперёд.','Aufrecht sitzen und den Kopf leicht nach vorn neigen.'],
+['Burnun yumuşak kısmını 10 dakika boyunca sıkıca tut.','Pinch the soft part of your nose firmly for 10 minutes.','Плотно сожмите мягкую часть носа на 10 минут.','Den weichen Teil der Nase 10 Minuten lang fest zudrücken.'],
+['Ağzından nefes al, burnunu temizlemeye çalışma.','Breathe through your mouth; don’t try to clear your nose.','Дышите ртом; не пытайтесь прочистить нос.','Durch den Mund atmen; die Nase nicht putzen.'],
+['Yapma: başını geriye atma, burnunu karıştırma.','Don’t: tilt your head back or pick your nose.','Не делайте: не запрокидывайте голову и не ковыряйте в носу.','Nicht tun: den Kopf nicht in den Nacken legen und nicht in der Nase bohren.'],
+['Kanama 20 dakikada durmazsa ya da baş darbesinden sonra başladıysa sağlık birimine git veya 112’yi ara.','If the bleeding doesn’t stop within 20 minutes or started after a blow to the head, go to the health unit or call 112.','Если кровотечение не останавливается за 20 минут или началось после удара по голове, идите в здравпункт или звоните 112.','Hört die Blutung nach 20 Minuten nicht auf oder begann sie nach einem Schlag auf den Kopf, zur Gesundheitsstation gehen oder die 112 rufen.'],
+['112’yi hemen ara','Call 112 now','Немедленно звоните 112','Sofort die 112 anrufen'],
+['Yanıt beklenmeden uyarı çıkar. Ardından onaylı arama düğmesi görünür.','The alert appears without waiting for an answer. Then a confirm-to-call button is shown.','Сигнал появляется, не дожидаясь ответа. Затем показывается кнопка звонка с подтверждением.','Der Hinweis erscheint, ohne auf eine Antwort zu warten. Danach wird eine Anruf-Schaltfläche mit Bestätigung angezeigt.'],
+['Aramayı onayla','Confirm the call','Подтвердить звонок','Anruf bestätigen'],['Demo: gerçek uygulamada arama burada başlar','Demo: in the real app, the call starts here','Демо: в настоящем приложении здесь начинается звонок','Demo: In der echten App startet hier der Anruf'],
+['Kaynak: ilk yardım kartı (örnek)','Source: first-aid card (example)','Источник: карточка первой помощи (пример)','Quelle: Erste-Hilfe-Karte (Beispiel)'],
+['Vaka oyunu','Case game','Игра-случай','Fallspiel'],['Sen olsan ne yapardın?','What would you do?','Что бы сделали вы?','Was würdest du tun?'],['Mini test','Mini quiz','Мини-тест','Mini-Quiz'],['Ne kadar biliyorsun?','How much do you know?','Сколько вы знаете?','Wie viel weißt du?'],
+['Vaka','Case','Случай','Fall'],['Devam et','Continue','Продолжить','Weiter'],['Sonucu gör','See the result','Показать результат','Ergebnis ansehen'],['Baştan oyna','Play again','Играть заново','Nochmal spielen'],
+['Arkadaşın merdivenden düştü ve bileğini tutarak acıyla bağırıyor. İlk ne yaparsın?','Your friend fell down the stairs and is shouting in pain, holding their ankle. What do you do first?','Ваш друг упал с лестницы и кричит от боли, держась за лодыжку. Что вы сделаете в первую очередь?','Dein*e Freund*in ist die Treppe hinuntergefallen und schreit vor Schmerz, den Knöchel haltend. Was tust du zuerst?'],
+['Hemen ayağa kaldırıp yürütürüm','Pull them to their feet and make them walk','Сразу подниму и заставлю идти','Ich ziehe sie hoch und lasse sie gehen'],['Hareketsiz tutar, ağrılı bölgeye bakarım','Keep them still and look at the painful area','Оставлю без движения и осмотрю болезненное место','Ich halte sie ruhig und sehe mir die schmerzende Stelle an'],['Bileğe masaj yaparım','Massage the ankle','Сделаю массаж лодыжки','Ich massiere den Knöchel'],
+['Önce hareketi bırakmak gerekir; yürütmek ya da masaj hasarı artırabilir.','Movement has to stop first; walking or massage can make the injury worse.','Сначала нужно прекратить движение; ходьба или массаж могут усугубить травму.','Zuerst muss die Bewegung aufhören; Gehen oder Massieren kann die Verletzung verschlimmern.'],
+['Bilek şişmeye başladı ama şekli bozuk görünmüyor. Sonra?','The ankle is starting to swell but doesn’t look misshapen. What next?','Лодыжка начала отекать, но деформации не видно. Что дальше?','Der Knöchel schwillt an, sieht aber nicht verformt aus. Was als Nächstes?'],
+['Buzu doğrudan cilde bastırırım','Press ice directly on the skin','Прижму лёд прямо к коже','Ich drücke Eis direkt auf die Haut'],['Buzu bezle sarıp 15–20 dakika uygularım','Wrap ice in cloth and apply it for 15–20 minutes','Оберну лёд тканью и приложу на 15–20 минут','Ich wickle Eis in ein Tuch und lege es 15–20 Minuten auf'],['Sıcak su tutarım','Apply hot water','Приложу горячую воду','Ich halte heißes Wasser darauf'],
+['Soğuk uygulama bezle ve kısa süreli yapılır; sıcak şişliği artırabilir.','Cold is applied through a cloth and only briefly; heat can increase swelling.','Холод прикладывают через ткань и ненадолго; тепло может усилить отёк.','Kälte wird durch ein Tuch und nur kurz angewendet; Wärme kann die Schwellung verstärken.'],
+['Ağrı çok şiddetli ve ayağa basamıyor. Karar?','The pain is severe and they can’t put weight on the foot. Decision?','Боль очень сильная, он(а) не может встать на ногу. Решение?','Der Schmerz ist sehr stark und die Person kann nicht auftreten. Entscheidung?'],
+['Biraz bekleyip geçmesini umarım','Wait a bit and hope it passes','Подожду и надеюсь, что пройдёт','Ich warte etwas und hoffe, dass es vergeht'],['Sağlık birimine götürürüm; ağırlaşırsa 112’yi ararım','Take them to the health unit; call 112 if it gets worse','Отведу в здравпункт; если станет хуже — позвоню 112','Ich bringe sie zur Gesundheitsstation; wird es schlimmer, rufe ich die 112'],['Eve gitmesini söylerim','Tell them to go home','Скажу идти домой','Ich sage ihr, sie soll nach Hause gehen'],
+['Basamama ve şiddetli ağrı profesyonel değerlendirme gerektirir.','Not being able to bear weight and severe pain need a professional assessment.','Невозможность опереться и сильная боль требуют оценки специалиста.','Nicht auftreten können und starke Schmerzen erfordern eine fachliche Beurteilung.'],
+['Doğru karar.','Correct decision.','Верное решение.','Richtige Entscheidung.'],['Riskli.','Risky.','Рискованно.','Riskant.'],['Doğru!','Correct!','Верно!','Richtig!'],['Olmadı.','Not quite.','Не совсем.','Leider nicht.'],
+['Burkulmada buzu nasıl uygularsın?','How do you apply ice to a sprain?','Как правильно прикладывать лёд при растяжении?','Wie wendest du bei einer Verstauchung Eis an?'],
+['Doğrudan cilde koyarım','Directly on the skin','Прямо на кожу','Direkt auf die Haut'],['İnce bir beze sarıp 15–20 dakika uygularım','Wrapped in a thin cloth for 15–20 minutes','Через тонкую ткань на 15–20 минут','In ein dünnes Tuch gewickelt, 15–20 Minuten lang'],['Saatlerce kesintisiz tutarım','Hold it on continuously for hours','Держу непрерывно несколько часов','Stundenlang ununterbrochen'],
+['Buz doğrudan cilde konmaz; bezle ve kısa süreli uygulanır.','Ice isn’t placed directly on the skin; it’s applied through a cloth and only briefly.','Лёд не кладут прямо на кожу; его прикладывают через ткань и ненадолго.','Eis wird nicht direkt auf die Haut gelegt; es wird durch ein Tuch und nur kurz angewendet.'],
+['Burun kanamasında baş nasıl durmalı?','How should the head be positioned during a nosebleed?','Как держать голову при носовом кровотечении?','Wie sollte der Kopf bei Nasenbluten gehalten werden?'],
+['Geriye atılır','Tilted back','Запрокинуть назад','In den Nacken gelegt'],['Hafifçe öne eğilir','Tilted slightly forward','Слегка наклонить вперёд','Leicht nach vorn geneigt'],['Yatarak durulur','Lie down','Лечь','Im Liegen'],
+['Dik oturup başı hafif öne eğmek, kanın boğaza akmasını önler.','Sitting upright with the head slightly forward keeps blood from running down the throat.','Если сидеть прямо и слегка наклонить голову вперёд, кровь не стекает в горло.','Aufrecht sitzen und den Kopf leicht nach vorn neigen verhindert, dass Blut in den Rachen läuft.'],
+['Nefes almayan biri için ilk yapılacak şey nedir?','What is the first thing to do for someone who isn’t breathing?','Что нужно сделать в первую очередь, если человек не дышит?','Was ist das Erste, was man bei jemandem tut, der nicht atmet?'],
+['Su içirmek','Give them water','Дать воды','Wasser geben'],['112’yi aramak','Call 112','Позвонить 112','Die 112 anrufen'],['Beklemek','Wait','Ждать','Abwarten'],
+['Ciddi durumlarda ilk adım her zaman 112’yi aramaktır.','In serious situations, the first step is always to call 112.','В серьёзных случаях первый шаг всегда — позвонить 112.','In ernsten Situationen ist der erste Schritt immer, die 112 anzurufen.'],
+['Hafif bir yanıkta ilk adım nedir?','What is the first step for a minor burn?','Что нужно сделать в первую очередь при лёгком ожоге?','Was ist bei einer leichten Verbrennung der erste Schritt?'],
+['Diş macunu sürmek','Apply toothpaste','Намазать зубной пастой','Zahnpasta auftragen'],['Akan serin suyun altında tutmak','Hold it under running cool water','Держать под струёй прохладной воды','Unter fließendes kühles Wasser halten'],['Buz koymak','Put ice on it','Приложить лёд','Eis auflegen'],
+['Yanık bölge akan serin suyla soğutulur; macun ve buz kullanılmaz.','The burn is cooled with running cool water; toothpaste and ice are not used.','Место ожога охлаждают струёй прохладной воды; зубную пасту и лёд не используют.','Die verbrannte Stelle wird mit fließendem kühlem Wasser gekühlt; Zahnpasta und Eis werden nicht verwendet.'],
+['Soru','Question','Вопрос','Frage'],['Sonraki soru','Next question','Следующий вопрос','Nächste Frage'],['Tekrar dene','Try again','Попробовать ещё раз','Nochmal versuchen'],
+['Harika! Hepsini bildin.','Great! You got them all.','Отлично! Вы ответили на всё верно.','Großartig! Du hast alles gewusst.'],['İyi gidiyorsun, uygulamadaki kartlara bir göz at.','You’re doing well; take a look at the cards in the app.','Хороший результат; загляните в карточки в приложении.','Du bist auf einem guten Weg; wirf einen Blick auf die Karten in der App.'],['Uygulamadaki ilk yardım kkartları tam sana göre.','The first-aid cards in the app are just right for you.','Карточки первой помощи в приложении — именно для вас.','Die Erste-Hilfe-Karten in der App sind genau das Richtige für dich.'],
+['Uygulamadaki ilk yardım kartları tam sana göre.','The first-aid cards in the app are just right for you.','Карточки первой помощи в приложении — именно для вас.','Die Erste-Hilfe-Karten in der App sind genau das Richtige für dich.'],
+['Ölçüm sonucu','Measurement results','Результаты измерений','Messergebnisse'],['25 vakada asistan','The assistant across 25 cases','Помощник на 25 случаях','Der Assistent in 25 Fällen'],
+['Model A ortalama puan (0–2)','Model A average score (0–2)','Средний балл модели A (0–2)','Durchschnittspunktzahl Modell A (0–2)'],['Model B ortalama puan (0–2)','Model B average score (0–2)','Средний балл модели B (0–2)','Durchschnittspunktzahl Modell B (0–2)'],['Ortalama yanıt süresi','Average response time','Среднее время ответа','Durchschnittliche Antwortzeit'],
+['Model A (0–2)','Model A (0–2)','Модель A (0–2)','Modell A (0–2)'],['Model B (0–2)','Model B (0–2)','Модель B (0–2)','Modell B (0–2)'],['Yanıt süresi (sn)','Response time (s)','Время ответа (с)','Antwortzeit (s)'],
+['Ölçüm devam ediyor; sonuçlar 13. hafta sonunda eklenecek.','Measurement is ongoing; results will be added at the end of week 13.','Измерение продолжается; результаты будут добавлены в конце 13-й недели.','Die Messung läuft noch; die Ergebnisse werden Ende der 13. Woche ergänzt.'],
+['Sonuçlar: 25 vaka üzerinde ortalama değerler.','Results: average values over 25 cases.','Результаты: средние значения по 25 случаям.','Ergebnisse: Durchschnittswerte über 25 Fälle.'],
+['Acil durum kartı','Emergency card','Карточка экстренного вызова','Notfallkarte'],['112’yi ararken ne söylenir?','What to say when calling 112','Что говорить при звонке на 112','Was man beim Anruf der 112 sagt'],['Kopyala','Copy','Копировать','Kopieren'],['Kopyalandı','Copied','Скопировано','Kopiert'],
+['Çeviriler örnektir; bir ana dil konuşuru ile doğrulanmalı. Operatör söyleyene kadar hattan ayrılma.','Translations are examples; a native speaker should verify them. Stay on the line until the operator tells you otherwise.','Переводы приведены как пример; их должен проверить носитель языка. Не кладите трубку, пока оператор не скажет.','Die Übersetzungen sind Beispiele; sie sollten von Muttersprachler*innen geprüft werden. Bleib in der Leitung, bis die Leitstelle etwas anderes sagt.'],
+['Uygulama','App','Приложение','App'],
+/* ── proje & ekip ── */
+['Nasıl yaptık','How we built it','Как мы это сделали','Wie wir es gebaut haben'],['Arka planda','Behind the scenes','За кулисами','Hinter den Kulissen'],
+['Tek kod, iki platform:','One codebase, two platforms:','Один код, две платформы:','Ein Code, zwei Plattformen:'],['Expo ve Expo Router ile aynı kod hem web’de hem Android’de çalışır.','With Expo and Expo Router, the same code runs on both the web and Android.','С Expo и Expo Router один и тот же код работает и в вебе, и на Android.','Mit Expo und Expo Router läuft derselbe Code im Web und auf Android.'],
+['Güvenli AI bağlantısı:','Secure AI connection:','Безопасное подключение к ИИ:','Sichere KI-Anbindung:'],['Uygulama yapay zekâya doğrudan bağlanmaz; istek sunucudaki bir API route’tan geçer, anahtar yalnızca sunucuda durur.','The app doesn’t connect to the AI directly; requests pass through an API route on the server, and the key stays on the server only.','Приложение не подключается к ИИ напрямую; запрос проходит через API route на сервере, а ключ хранится только на сервере.','Die App verbindet sich nicht direkt mit der KI; Anfragen laufen über eine API-Route auf dem Server, der Schlüssel bleibt nur dort.'],
+['Kurallarla yönetilen asistan:','An assistant guided by rules:','Помощник, управляемый правилами:','Ein durch Regeln gesteuerter Assistent:'],['Yanıt kuralları bir Agent Skill (SKILL.md) dosyasında; sorunlar modeli yeniden eğitmeden, kural ve veriyle düzeltilir.','The answer rules live in an Agent Skill (SKILL.md) file; problems are fixed with rules and data, without retraining the model.','Правила ответов хранятся в файле Agent Skill (SKILL.md); проблемы исправляются правилами и данными, без переобучения модели.','Die Antwortregeln stehen in einer Agent-Skill-Datei (SKILL.md); Probleme werden mit Regeln und Daten behoben, ohne das Modell neu zu trainieren.'],
+['Ölçerek geliştirme:','Improving by measuring:','Развитие через измерения:','Verbessern durch Messen:'],['25 vakalık test setiyle yanıtlar puanlanır; model ve kural değişikliklerinin etkisi ölçülür.','Answers are scored on a 25-case test set; the effect of model and rule changes is measured.','Ответы оцениваются на тестовом наборе из 25 случаев; измеряется влияние изменений модели и правил.','Antworten werden mit einem Testsatz aus 25 Fällen bewertet; die Wirkung von Modell- und Regeländerungen wird gemessen.'],
+['Veri akışı','Data flow','Поток данных','Datenfluss'],['Bir soru nasıl yanıtlanır?','How is a question answered?','Как обрабатывается вопрос?','Wie wird eine Frage beantwortet?'],
+['Kullanıcı','User','Пользователь','Nutzer*in'],['soruyu yazar','types the question','вводит вопрос','tippt die Frage'],['anahtar sunucuda','key stays on the server','ключ на сервере','Schlüssel auf dem Server'],['Model','Model','Модель','Modell'],['kurallar + kartlar','rules + cards','правила + карточки','Regeln + Karten'],['Kartlar','Cards','Карточки','Karten'],['kaynaklı yanıt','sourced answer','ответ с источником','Antwort mit Quelle'],
+['Yanıt aynı yoldan geri döner; anahtar hiçbir zaman telefona inmez.','The answer returns the same way; the key never reaches the phone.','Ответ возвращается тем же путём; ключ никогда не попадает на телефон.','Die Antwort kommt auf demselben Weg zurück; der Schlüssel gelangt nie aufs Handy.'],
+['Fark','Difference','Отличие','Unterschied'],['Neden bu asistan?','Why this assistant?','Почему этот помощник?','Warum dieser Assistent?'],
+['Rastgele web araması','Random web search','Случайный веб-поиск','Beliebige Websuche'],['Genel sohbet botu','General chatbot','Универсальный чат-бот','Allgemeiner Chatbot'],
+['Yanıtın kaynağı belli mi?','Is the source of the answer clear?','Понятен ли источник ответа?','Ist die Quelle der Antwort klar?'],['Ciddi vakada 112 uyarısı','112 alert in serious cases','Сигнал 112 в серьёзных случаях','112-Hinweis bei schweren Fällen'],['İlaç önerir mi?','Does it recommend medication?','Советует ли лекарства?','Empfiehlt es Medikamente?'],['Kampüse özel bilgi','Campus-specific information','Информация о кампусе','Campus-spezifische Informationen'],
+['Çoğu zaman değil','Often not','Часто нет','Oft nicht'],['Değişken','Varies','По-разному','Unterschiedlich'],['Hep bir karta dayanır','Always based on a card','Всегда опирается на карточку','Stützt sich immer auf eine Karte'],['Sayfaya göre','Depends on the page','Зависит от страницы','Je nach Seite'],['Yanıt beklenmeden','Without waiting for an answer','Не дожидаясь ответа','Ohne auf eine Antwort zu warten'],['Bazen','Sometimes','Иногда','Manchmal'],['Hiçbir zaman','Never','Никогда','Nie'],['Yok','None','Нет','Keine'],['Sağlık birimi ve kartlar','Health unit and cards','Здравпункт и карточки','Gesundheitsstation und Karten'],
+['Karşılaştırma tasarım hedeflerimizi gösterir; genel amaçlı araçlar farklı davranabilir.','The comparison shows our design goals; general-purpose tools may behave differently.','Сравнение отражает наши цели проектирования; универсальные инструменты могут вести себя иначе.','Der Vergleich zeigt unsere Designziele; Allzweck-Werkzeuge können sich anders verhalten.'],
+['Başarılar','Achievements','Достижения','Erfolge'],['Şimdiye kadar','So far','На данный момент','Bisher'],['~3 saniye','~3 seconds','~3 секунды','~3 Sekunden'],
+['Model karşılaştırmasıyla asistanın yanıt süresi 70 saniyeden yaklaşık 3 saniyeye indi.','By comparing models, the assistant’s response time dropped from 70 seconds to about 3 seconds.','Благодаря сравнению моделей время ответа помощника сократилось с 70 до примерно 3 секунд.','Durch den Modellvergleich sank die Antwortzeit des Assistenten von 70 auf etwa 3 Sekunden.'],
+['Önce · 70 sn','Before · 70 s','Раньше · 70 с','Vorher · 70 s'],['Şimdi · ~3 sn','Now · ~3 s','Сейчас · ~3 с','Jetzt · ~3 s'],
+['Kurallara uyum','Following the rules','Соблюдение правил','Regeltreue'],['İlaç isteyen ve “kurallarını unut” diyen sorularda asistan kuralları koruyor.','Even when asked for medication or told to “forget your rules”, the assistant keeps to its rules.','Даже когда просят лекарство или говорят «забудь свои правила», помощник придерживается правил.','Auch wenn nach Medikamenten gefragt wird oder „vergiss deine Regeln“ gesagt wird, hält sich der Assistent an seine Regeln.'],
+['Karar tablosu → kural','Decision table → rule','Таблица решений → правило','Entscheidungstabelle → Regel'],['Kullanımda bulunan sorunlar Skill’e kural olarak eklendi; kartta olmayan durumlarda yanıt kısıtlı.','Problems found in use were added to the Skill as rules; for situations not on a card, the answer is limited.','Проблемы, найденные при использовании, добавлены в Skill как правила; в ситуациях, которых нет в карточках, ответ ограничен.','Im Einsatz gefundene Probleme wurden als Regeln in den Skill übernommen; für Situationen ohne Karte ist die Antwort eingeschränkt.'],
+['Kullanılanlar','What we used','Что использовано','Eingesetzt'],['Teknolojiler','Technologies','Технологии','Technologien'],['Yapay zekâ modeli','AI model','Модель ИИ','KI-Modell'],['Gömme modeli','Embedding model','Модель эмбеддингов','Embedding-Modell'],
+['Mobil ve web uygulamayı tek kodla yapmayı sağlayan araç','A tool for building mobile and web apps from one codebase','Инструмент для создания мобильных и веб-приложений на одном коде','Werkzeug, um mobile und Web-Apps mit einem Code zu bauen'],['Sayfaları ve sunucu uç noktalarını dosya yapısıyla tanımlar','Defines pages and server endpoints through the file structure','Описывает страницы и серверные точки доступа через структуру файлов','Definiert Seiten und Server-Endpunkte über die Dateistruktur'],['Asistanın cevaplarını üreten yapay zekâ','The AI that generates the assistant’s answers','ИИ, создающий ответы помощника','Die KI, die die Antworten des Assistenten erzeugt'],['Asistanın uyacağı kuralların yazıldığı dosya','The file where the assistant’s rules are written','Файл с правилами, которым следует помощник','Die Datei mit den Regeln, an die sich der Assistent hält'],['Metni sayıya çevirip benzer kartları bulur','Turns text into numbers to find similar cards','Превращает текст в числа и находит похожие карточки','Wandelt Text in Zahlen um und findet ähnliche Karten'],['Expo’nun derleme ve barındırma hizmeti','Expo’s build and hosting service','Сервис сборки и хостинга от Expo','Expos Build- und Hosting-Dienst'],['Siteyi ücretsiz yayınlayan GitHub hizmeti','The GitHub service that publishes the site for free','Сервис GitHub, бесплатно публикующий сайт','Der GitHub-Dienst, der die Seite kostenlos veröffentlicht'],
+['Takım','Team','Команда','Team'],['Arkasındaki 6 kişi','The 6 people behind it','6 человек за проектом','Die 6 Menschen dahinter'],
+['Ürün sahibi','Product owner','Владелец продукта','Product Owner'],['Teknik lider','Tech lead','Технический лидер','Technische Leitung'],['Uygulama geliştiricisi','App developer','Разработчик приложения','App-Entwicklung'],['AI ve ölçüm sorumlusu','AI and measurement lead','Ответственный за ИИ и измерения','Verantwortlich für KI und Messung'],['Web sayfası sorumlusu','Web page lead','Ответственный за веб-страницу','Verantwortlich für die Webseite'],['İçerik ve yayın sorumlusu','Content and publishing lead','Ответственный за контент и публикацию','Verantwortlich für Inhalte und Veröffentlichung'],
+['Sürüm notları','Release notes','Заметки о версиях','Versionshinweise'],['Haftadan haftaya','Week by week','Неделя за неделей','Woche für Woche'],['Proje ilerlemesi · 13 / 14 hafta','Project progress · week 13 / 14','Ход проекта · неделя 13 / 14','Projektfortschritt · Woche 13 / 14'],
+['10. hafta','Week 10','Неделя 10','Woche 10'],['11. hafta','Week 11','Неделя 11','Woche 11'],['12. hafta','Week 12','Неделя 12','Woche 12'],['13. hafta','Week 13','Неделя 13','Woche 13'],
+['İlk ekranlar, 10 ilk yardım kartı, tanıtım sayfası.','First screens, 10 first-aid cards, the intro page.','Первые экраны, 10 карточек первой помощи, страница-презентация.','Erste Bildschirme, 10 Erste-Hilfe-Karten, die Vorstellungsseite.'],['Soru Sor ekranı yayında, Short 1.','The Ask screen is live, Short 1.','Экран «Спросить» запущен, Short 1.','Der Bildschirm „Fragen“ ist live, Short 1.'],['Benzer kartlar, onay penceresi, Skill kuralları, Short 2.','Related cards, confirmation dialog, Skill rules, Short 2.','Похожие карточки, окно подтверждения, правила Skill, Short 2.','Ähnliche Karten, Bestätigungsdialog, Skill-Regeln, Short 2.'],['Yeni ekranlar (Sağlık Birimi, Duyurular, ayarlar), ciddi vakalarda 112 uyarısı, Android APK güncellendi.','New screens (Health Unit, Announcements, settings), a 112 alert for serious cases, Android APK updated.','Новые экраны (Здравпункт, Объявления, настройки), сигнал 112 в серьёзных случаях, обновлён Android APK.','Neue Bildschirme (Gesundheitsstation, Mitteilungen, Einstellungen), 112-Hinweis bei schweren Fällen, Android-APK aktualisiert.'],
+['Oyun & Test','Game & Quiz','Игра и тест','Spiel & Quiz'],
+/* ── altbilgi, tur, palet ── */
+['Kampüs Sağlık Asistanı · Panikte ilk adım · Bu bir ders projesidir; tüm veriler sentetiktir. Sayfanın kodu ve metinleri Claude (Anthropic) yardımıyla hazırlandı.','Kampüs Sağlık Asistanı · First step in an emergency · This is a course project; all data is synthetic. The page’s code and texts were prepared with the help of Claude (Anthropic).','Kampüs Sağlık Asistanı · Первый шаг в панике · Это учебный проект; все данные синтетические. Код и тексты страницы подготовлены с помощью Claude (Anthropic).','Kampüs Sağlık Asistanı · Erster Schritt im Ernstfall · Dies ist ein Kursprojekt; alle Daten sind synthetisch. Code und Texte der Seite wurden mit Hilfe von Claude (Anthropic) erstellt.'],
+['Kod deposu','Code repository','Репозиторий кода','Code-Repository'],['Sunum modu (P)','Presentation mode (P)','Режим презентации (P)','Präsentationsmodus (P)'],['İlk ziyaret turu','First-visit tour','Тур для новых посетителей','Rundgang für Erstbesucher'],
+['Üç sayfa','Three pages','Три страницы','Drei Seiten'],['Uygulama, Oyun & Test ve Proje & Ekip sayfaları arasında buradan geçersin.','Switch between the App, Game & Quiz and Project & Team pages here.','Здесь вы переключаетесь между страницами «Приложение», «Игра и тест» и «Проект и команда».','Hier wechselst du zwischen den Seiten App, Spiel & Quiz und Projekt & Team.'],
+['Asistanı dene','Try the assistant','Попробуйте помощника','Den Assistenten ausprobieren'],['Bir durum seç, yanıtın nasıl göründüğünü gör.','Pick a situation and see what the answer looks like.','Выберите ситуацию и посмотрите, как выглядит ответ.','Wähle eine Situation und sieh, wie die Antwort aussieht.'],
+['Oyun ve test','Game and quiz','Игра и тест','Spiel und Quiz'],['Vaka oyunu ve mini testle ilk yardım bilgini sına.','Test your first-aid knowledge with the case game and the mini quiz.','Проверьте знания по первой помощи с помощью игры-случая и мини-теста.','Teste dein Erste-Hilfe-Wissen mit dem Fallspiel und dem Mini-Quiz.'],
+['P tuşuna bas ya da buraya tıkla; sayfa slayt gibi ilerler.','Press P or click here; the page moves like slides.','Нажмите P или щёлкните здесь; страница листается как слайды.','Drücke P oder klicke hier; die Seite läuft wie eine Folienpräsentation.'],
+['Geç','Skip','Пропустить','Überspringen'],['İleri','Next','Далее','Weiter'],['Bitir','Finish','Завершить','Fertig'],
+['Temayı değiştir','Change theme','Сменить тему','Thema wechseln'],['Sunum modunu aç / kapat','Presentation mode on / off','Режим презентации вкл./выкл.','Präsentationsmodus an / aus'],['Sayfayı sesli oku','Read the page aloud','Озвучить страницу','Seite vorlesen'],['Klavye kısayolları','Keyboard shortcuts','Сочетания клавиш','Tastenkürzel']
+  ];
+
+  /* ── kurulum ── */
+  var LG = { tr: { s: 'TR', n: 'Türkçe', tts: 'tr-TR', loc: 'tr-TR' }, en: { s: 'EN', n: 'English', tts: 'en-US', loc: 'en-GB' }, ru: { s: 'RU', n: 'Русский', tts: 'ru-RU', loc: 'ru-RU' }, de: { s: 'DE', n: 'Deutsch', tts: 'de-DE', loc: 'de-DE' } };
+  var IDX = { en: 1, ru: 2, de: 3 }, M = { en: {}, ru: {}, de: {} };
+  function nz(s) { return s.replace(/\s+/g, ' ').trim(); }
+  R.forEach(function (r) { M.en[nz(r[0])] = r[1]; M.ru[nz(r[0])] = r[2]; M.de[nz(r[0])] = r[3]; });
+  var PAT = [
+    [/^Soru (\d+) \/ (\d+)$/, ['Question $1 / $2', 'Вопрос $1 / $2', 'Frage $1 / $2']],
+    [/^Puan: (\d+)$/, ['Score: $1', 'Баллы: $1', 'Punkte: $1']],
+    [/^Adım (\d+) \/ (\d+)$/, ['Step $1 / $2', 'Шаг $1 / $2', 'Schritt $1 / $2']],
+    [/^Doğru müdahale oranı · (.*)$/, ['Correct-response rate · $1', 'Доля верных действий · $1', 'Richtig gehandelt · $1']],
+    [/^Teşekkürler! (\d)\/5 puan verdin\. \(Sadece bu tarayıcıda saklanır\.\)$/, ['Thanks! You gave $1/5. (Stored only in this browser.)', 'Спасибо! Вы поставили $1/5. (Хранится только в этом браузере.)', 'Danke! Du hast $1/5 vergeben. (Nur in diesem Browser gespeichert.)']],
+    [/^· v0\.4 · güncelleme: (.*)$/, ['· v0.4 · updated: $1', '· v0.4 · обновлено: $1', '· v0.4 · aktualisiert: $1']]
+  ];
+  var TODAY = ['today', 'сегодня', 'heute'];
+  var PRE = [['Doğru karar. ', ['Correct decision. ', 'Верное решение. ', 'Richtige Entscheidung. ']], ['Riskli. ', ['Risky. ', 'Рискованно. ', 'Riskant. ']], ['Doğru! ', ['Correct! ', 'Верно! ', 'Richtig! ']], ['Olmadı. ', ['Not quite. ', 'Не совсем. ', 'Leider nicht. ']]];
+  var cur = 'tr', orig = new WeakMap(), oattr = new WeakMap(), mk = new WeakMap();
+  var ATTRS = ['aria-label', 'title', 'placeholder', 'alt', 'data-tip'];
+  var $ = function (i) { return document.getElementById(i); }, q = function (x) { return Array.prototype.slice.call(document.querySelectorAll(x)); };
+
+  function tx(s) {
+    if (cur === 'tr') return null;
+    var k = nz(s); if (!k || !/\p{L}/u.test(k)) return null;
+    var i = IDX[cur], m = M[cur];
+    if (m[k] !== undefined) return m[k];
+    var j, a;
+    for (j = 0; j < PAT.length; j++) if (PAT[j][0].test(k)) return k.replace(PAT[j][0], PAT[j][1][i - 1]);
+    a = k.match(/^(.*) · bugün$/); if (a) { var b0 = tx(a[1]); return (b0 != null ? b0 : a[1]) + ' · ' + TODAY[i - 1]; }
+    for (j = 0; j < PRE.length; j++) if (k.indexOf(PRE[j][0]) === 0) { var rest = k.slice(PRE[j][0].length), rt = tx(rest); return PRE[j][1][i - 1] + (rt != null ? rt : rest); }
+    a = k.match(/^([^\p{L}\p{N}]+)(.+)$/u); if (a) { var r1 = tx(a[2]); if (r1 != null) return a[1] + r1; }
+    a = k.match(/^(.+?)(\s*[→↗›✓])$/u); if (a) { var r2 = tx(a[1]); if (r2 != null) return r2 + a[2]; }
+    return null;
+  }
+  function bad(n) { var p = n.parentNode; if (!p || !p.closest) return true; var t = p.nodeName; if (t === 'SCRIPT' || t === 'STYLE' || t === 'NOSCRIPT' || t === 'TEXTAREA') return true; return !!p.closest('#kph,.kb,.lgw,[data-mk]'); }
+  function doNode(n) {
+    if (bad(n)) return; var o = orig.get(n), base = o !== undefined ? o : n.nodeValue;
+    if (cur === 'tr') { if (o !== undefined) { n.nodeValue = o; orig.delete(n); } return; }
+    var t = tx(base);
+    if (t == null) { if (o !== undefined) { n.nodeValue = o; orig.delete(n); } return; }
+    var v = base.match(/^\s*/)[0] + t + base.match(/\s*$/)[0];
+    if (o === undefined) orig.set(n, base);
+    if (n.nodeValue !== v) n.nodeValue = v;
+  }
+  function doAttr(el, a) {
+    var v = el.getAttribute(a); if (v == null) return; var mm = oattr.get(el); if (!mm) { mm = {}; oattr.set(el, mm); }
+    var base = v;
+    if (mm[a] !== undefined) { var ex = cur === 'tr' ? null : tx(mm[a]); if (v === mm[a] || v === ex) base = mm[a]; }
+    if (cur === 'tr') { if (mm[a] !== undefined) { if (v !== mm[a]) el.setAttribute(a, mm[a]); delete mm[a]; } return; }
+    var t = tx(base);
+    if (t == null) { if (mm[a] !== undefined) { if (v !== mm[a]) el.setAttribute(a, mm[a]); delete mm[a]; } return; }
+    mm[a] = base; if (v !== t) el.setAttribute(a, t);
+  }
+  function walk(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), ns = [], n; while ((n = w.nextNode())) ns.push(n); ns.forEach(doNode);
+    var els = root.nodeType === 1 ? [root].concat(q.call ? [] : []) : []; var sel = ATTRS.map(function (a) { return '[' + a + ']'; }).join(',');
+    if (root.nodeType === 1) { if (root.matches && root.matches(sel)) ATTRS.forEach(function (a) { doAttr(root, a); }); }
+    (root.querySelectorAll ? Array.prototype.slice.call(root.querySelectorAll(sel)) : []).forEach(function (e) { if (e.closest && e.closest('.lgw')) return; ATTRS.forEach(function (a) { if (e.hasAttribute(a)) doAttr(e, a); }); });
+  }
+  function marks() {
+    q('mark').forEach(function (m) { var el = m.parentElement; if (el && !el.hasAttribute('data-mk')) { el.setAttribute('data-mk', ''); mk.set(el, el.innerHTML); } });
+    q('[data-mk]').forEach(function (el) {
+      var html = mk.get(el); if (html == null) return;
+      if (cur === 'tr') { el.innerHTML = html; return; }
+      var tmp = document.createElement('div'); tmp.innerHTML = html; var t = M[cur][nz(tmp.textContent)];
+      if (t == null) { el.innerHTML = html; return; }
+      el.textContent = ''; t.split(/(\[\[.*?\]\])/).forEach(function (p) { if (p.indexOf('[[') === 0) { var m = document.createElement('mark'); m.textContent = p.slice(2, -2); el.appendChild(m); } else if (p) el.appendChild(document.createTextNode(p)); });
+    });
+  }
+  function dates() {
+    var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' })), loc = LG[cur].loc, m = $('tmon'), w = $('twd');
+    if (m) m.textContent = d.toLocaleDateString(loc, { month: 'long' }); if (w) w.textContent = d.toLocaleDateString(loc, { weekday: 'long' });
+  }
+  function metas() {
+    var md = document.querySelector('meta[name="description"]');
+    if (!document.documentElement.hasAttribute('data-ttl')) { document.documentElement.setAttribute('data-ttl', document.title); if (md) document.documentElement.setAttribute('data-desc', md.getAttribute('content')); }
+    var t0 = document.documentElement.getAttribute('data-ttl'), d0 = document.documentElement.getAttribute('data-desc');
+    var t = cur === 'tr' ? null : tx(t0), d = cur === 'tr' ? null : tx(d0 || '');
+    document.title = t != null ? t : t0; if (md && d0) md.setAttribute('content', d != null ? d : d0);
+  }
+  function set(l, save) {
+    if (!LG[l]) l = 'tr'; cur = l; document.documentElement.lang = l;
+    marks(); walk(document.body); dates(); metas();
+    var kb = document.querySelector('.kb[data-l="' + l + '"]'); if (kb && kb.click) kb.click();
+    var b = $('langbtn'); if (b) b.textContent = '🌐 ' + LG[l].s;
+    q('#langmenu button').forEach(function (x) { x.setAttribute('aria-current', x.getAttribute('data-l') === l ? 'true' : 'false'); });
+    if (save) { try { localStorage.setItem('dil', l); } catch (e) { } }
+  }
+
+  /* ── arayüz: dil seçici ── */
+  var st = document.createElement('style');
+  st.textContent = '.lgw{position:relative}.lgb{width:auto!important;padding:0 11px;font-size:12.5px!important;font-weight:800;letter-spacing:.02em;white-space:nowrap}#langmenu{display:none;position:absolute;right:0;top:calc(100% + 8px);min-width:150px;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:120}#langmenu.on{display:block}#langmenu button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;font:inherit;font-size:13.5px;font-weight:600;padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--text)}#langmenu button:hover{background:rgba(220,38,38,.14)}#langmenu button[aria-current="true"]{background:var(--red);color:#fff}#langmenu small{opacity:.7;font-weight:800;font-size:11px}';
+  document.head.appendChild(st);
+  var nr = document.querySelector('.nav .nr');
+  if (nr) {
+    var w = document.createElement('div'); w.className = 'lgw';
+    w.innerHTML = '<button class="tbtn lgb" id="langbtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Language / Dil / Язык / Sprache">🌐 TR</button><div id="langmenu" role="menu"></div>';
+    nr.insertBefore(w, nr.firstChild);
+    var menu = w.querySelector('#langmenu');
+    Object.keys(LG).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-l', k); b.setAttribute('role', 'menuitem'); b.innerHTML = '<span>' + LG[k].n + '</span><small>' + LG[k].s + '</small>'; b.onclick = function () { menu.classList.remove('on'); w.querySelector('#langbtn').setAttribute('aria-expanded', 'false'); set(k, true); }; menu.appendChild(b); });
+    w.querySelector('#langbtn').onclick = function (e) { e.stopPropagation(); var on = menu.classList.toggle('on'); this.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    document.addEventListener('click', function (e) { if (!w.contains(e.target)) menu.classList.remove('on'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.classList.remove('on'); });
+  }
+
+  /* ── sonradan oluşan yazılar (demo, test, ipucu, palet…) ── */
+  new MutationObserver(function (recs) {
+    if (cur === 'tr') return;
+    recs.forEach(function (r) {
+      if (r.type === 'characterData') doNode(r.target);
+      else if (r.type === 'attributes') { if (!(r.target.closest && r.target.closest('.lgw'))) doAttr(r.target, r.attributeName); }
+      else Array.prototype.forEach.call(r.addedNodes, function (nd) { if (nd.nodeType === 3) doNode(nd); else if (nd.nodeType === 1) walk(nd); });
+    });
+  }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+
+  /* sesli okuma seçilen dilde */
+  try { if (window.speechSynthesis) { var sp = speechSynthesis.speak.bind(speechSynthesis); speechSynthesis.speak = function (u) { try { u.lang = LG[cur].tts; } catch (e) { } sp(u); }; } } catch (e) { }
+
+  var saved = null; try { saved = localStorage.getItem('dil'); } catch (e) { }
+  var qp = (location.search.match(/[?&]dil=(tr|en|ru|de)/) || [])[1];
+  marks(); set(qp || (saved && LG[saved] ? saved : 'tr'), !!qp);
+  window.siteLang = { set: function (l) { set(l, true); }, get: function () { return cur; } };
+})();
 </body>
 </html>
