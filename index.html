@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kampüs Sağlık Asistanı</title>
+  <title>Kampüs Sağlık Asistanı · Panikte ilk adım</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem("tema");if(!t&&matchMedia("(prefers-color-scheme: light)").matches)t="light";if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-  <meta name="description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez. Takım 2 ders projesi.">
+  <meta name="description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı. Tanı koymaz, ilaç önermez. Ders projesi.">
   <meta name="theme-color" content="#140c0d">
-  <meta property="og:type" content="website"><meta property="og:title" content="Kampüs Sağlık Asistanı · Takım 2"><meta property="og:description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı.">
+  <meta property="og:type" content="website"><meta property="og:title" content="Kampüs Sağlık Asistanı · Panikte ilk adım"><meta property="og:description" content="Kampüste biri yaralandığında ne yapacağınızı adım adım gösteren ilk yardım asistanı.">
   <meta property="og:url" content="https://burgedag21-hub.github.io/takim-2-site/"><meta property="og:image" content="https://burgedag21-hub.github.io/takim-2-site/og.png"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23dc2626'/%3E%3Cpath d='M12 6v12M6 12h12' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
@@ -496,6 +496,25 @@
       .split, .duo { grid-template-columns: 1fr; gap: 0; } .split .hd { position: static; }
     }
 
+
+    /* günün ipucu */
+    .tipc { display: grid; grid-template-columns: 150px 1fr; border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+    .tdate { background: linear-gradient(160deg, #dc2626, #b91c1c); color: #fff; text-align: center; padding: 24px 10px; display: flex; flex-direction: column; justify-content: center; }
+    .tdate span { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.9; }
+    .tdate b { font-size: 64px; font-weight: 800; letter-spacing: -0.05em; line-height: 1.05; }
+    .tdate em { font-style: normal; font-size: 13px; opacity: 0.92; text-transform: capitalize; }
+    .tbody { padding: 24px 26px; }
+    .tchip { display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #ef4444; background: #35161a; border: 1px solid #4a1d22; padding: 4px 12px; border-radius: 99px; margin-bottom: 12px; }
+    html[data-theme="light"] .tchip { background: #fde1e4; border-color: #f6c3c8; }
+    .ttxt { font-size: 20px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.35; min-height: 81px; transition: opacity 0.25s; }
+    .tfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 12px; }
+    .tdots { display: flex; gap: 7px; } .tdots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); cursor: pointer; transition: 0.2s; } .tdots i.on { background: var(--red); transform: scale(1.3); }
+    .tbtns { display: flex; gap: 8px; }
+    .tbtns button { font: inherit; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--text); cursor: pointer; transition: 0.2s; }
+    .tbtns button:hover { border-color: var(--red); }
+    .tbody small { color: var(--muted); font-size: 12px; }
+    @media (max-width: 800px) { .tipc { grid-template-columns: 1fr; } .tdate { flex-direction: row; gap: 12px; align-items: baseline; justify-content: center; padding: 14px; } .tdate b { font-size: 40px; } }
+
     /* açılış animasyonu */
     #intro { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--bg); background-image: radial-gradient(circle at 25% 20%, rgba(220, 38, 38, 0.28), transparent 45%), radial-gradient(circle at 80% 80%, rgba(220, 38, 38, 0.16), transparent 45%); animation: introOut 0.9s cubic-bezier(0.7, 0, 0.2, 1) 2.3s forwards; }
     #intro .big { width: 78px; height: 78px; border-radius: 22px; background: var(--red); display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px -10px rgba(220, 38, 38, 0.7); animation: logoIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) both, pulse 1.4s ease-out 0.8s 1; }
@@ -558,7 +577,7 @@
   <main id="top" class="box">
     <div class="pg on" id="pg-app">
     <section class="hero-sec">
-      <div class="crumbs">Takım 2<i>›</i>Projeler<i>›</i>Kampüs Sağlık Asistanı</div>
+      <div class="crumbs">Hemşirelik × Yazılım<i>›</i>Kampüs Sağlık Asistanı</div>
       <div class="hero">
         <div>
           <div class="chips"><span class="chip">Yapay Zekâ</span><span class="chip">Sağlık</span><span class="chip">Mobil ve Web</span></div>
@@ -576,7 +595,7 @@
             <div class="mk">
               <div class="mk-bar">Kampüs Sağlık Asistanı</div>
               <div class="mk-col">
-                <div class="mk-top"><span class="mk-logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span><span class="mk-tag">Takım 2 · Kampüs Sağlık</span></div>
+                <div class="mk-top"><span class="mk-logo"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/></svg></span><span class="mk-tag">Kampüs Sağlık</span></div>
                 <div class="mk-h">İlk yardım bilgisi,<br>her an yanınızda.</div>
                 <div class="mk-p">Kaynaklı ilk yardım kartları, yapay zekâ asistanı ve kampüs sağlık birimi bilgisi tek uygulamada.</div>
                 <div class="mk-btn">Asistana Sor</div>
@@ -668,23 +687,16 @@
       </div>
     </section>
 
-    <section id="birim">
-      <div class="label">Sağlık birimi</div>
-      <h2>Şu an açık mı?</h2>
-      <div class="unit">
-        <div class="uinfo">
-          <div class="st" id="ust"><i></i><span id="utx">Kontrol ediliyor…</span></div>
-          <h3>Kampüs Sağlık Birimi</h3>
-          <p>Merkez kampüs · Sağlık Birimi</p>
-          <ul class="hrs"><li id="hwd"><span>Pazartesi – Cuma</span><b>08:30 – 17:00</b></li><li id="hwe"><span>Cumartesi – Pazar</span><b>Kapalı</b></li></ul>
-          <small>Örnek veridir. Acil durumda önce 112’yi ara.</small>
-        </div>
-        <div class="umap">
-          <button class="hs on" type="button" style="left:50%;top:38%" data-t="Sağlık Birimi" data-d="Küçük yaralanmalar için ilk adres. Hafta içi 08:30–17:00 (örnek).">🏥</button>
-          <button class="hs" type="button" style="left:20%;top:62%" data-t="Güvenlik" data-d="Giriş kapısı; ambulansı yönlendirmek için aranabilir (örnek).">🛡️</button>
-          <button class="hs" type="button" style="left:80%;top:25%" data-t="Toplanma noktası" data-d="Tahliye durumlarında buluşma alanı (örnek).">🟢</button>
-          <button class="hs" type="button" style="left:76%;top:58%" data-t="Kalp cihazı (AED)" data-d="Konum örnektir; gerçek yerler için kampüs yönetimine sor.">🫀</button>
-          <div class="minfo" id="minfo"><b>Sağlık Birimi</b><span>Küçük yaralanmalar için ilk adres. Hafta içi 08:30–17:00 (örnek).</span></div>
+    <section id="ipucu">
+      <div class="label">Günün ipucu</div>
+      <h2>Bugün ne öğrenelim?</h2>
+      <div class="tipc">
+        <div class="tdate"><span id="tmon">Ay</span><b id="tday">1</b><em id="twd">Gün</em></div>
+        <div class="tbody">
+          <span class="tchip" id="tcat">İpucu</span>
+          <p class="ttxt" id="ttxt"></p>
+          <div class="tfoot"><div class="tdots" id="tdots"></div><div class="tbtns"><button id="tprev" type="button" aria-label="Önceki ipucu">‹</button><button id="tnext" type="button">Sonraki ipucu ›</button></div></div>
+          <small>Bilgilendirme amaçlıdır; acil durumda 112’yi ara.</small>
         </div>
       </div>
     </section>
@@ -835,7 +847,7 @@
 
     <section id="takim">
       <div class="label">Takım</div>
-      <h2>Takım 2</h2>
+      <h2>Arkasındaki 6 kişi</h2>
       <ul class="team shelf">
         <li><div class="av">FB</div><div><strong>Feyza Belinay Bögrek</strong><span>Ürün sahibi</span></div></li>
         <li><div class="av">İK</div><div><strong>İsmet Baran Kargaoğlu</strong><span>Teknik lider</span></div></li>
@@ -865,7 +877,7 @@
 
   <footer>
     <div class="box foot">
-      <span>Kampüs Sağlık Asistanı · Takım 2 · Bu bir ders projesidir; tüm veriler sentetiktir.<span id="upd"></span></span>
+      <span>Kampüs Sağlık Asistanı · Panikte ilk adım · Bu bir ders projesidir; tüm veriler sentetiktir.<span id="upd"></span></span>
       <span><a href="https://github.com/ismetbaran25/takim-2-ilk-yardim" target="_blank" rel="noopener noreferrer">Kod deposu</a> · <a href="https://www.youtube.com/shorts/ojJh-AvQC1M" target="_blank" rel="noopener noreferrer">YouTube</a> · <button class="plink" id="pbtn" type="button">Sunum modu (P)</button> · <button class="plink" id="rd" type="button">🔊 Sesli oku</button></span>
     </div>
   </footer>
@@ -885,15 +897,6 @@
         try { localStorage.setItem('tema', n); } catch (e) {}
       });
 
-      /* sağlık birimi: açık / kapalı (Türkiye saati) */
-      (function () {
-        var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
-        var d = now.getDay(), m = now.getHours() * 60 + now.getMinutes();
-        var wk = d >= 1 && d <= 5, open = wk && m >= 510 && m < 1020;
-        $('ust').className = 'st' + (open ? '' : ' off');
-        $('utx').textContent = open ? 'Şu an açık · 17:00’ye kadar' : 'Şu an kapalı · iş günlerinde 08:30’da açılır';
-        $(wk ? 'hwd' : 'hwe').classList.add('today');
-      })();
 
       /* mini test */
       var Q = [
@@ -1243,6 +1246,38 @@
             var n = mk('button', 'btn btn-red qnext', i === V.length - 1 ? 'Sonucu gör' : 'Devam et'); n.type = 'button'; n.onclick = function () { i++; go(); }; box.appendChild(n); }; op.appendChild(b); });
           box.appendChild(op); box.appendChild(fb); }
         go(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i); };
+      try {
+        var K = [
+          ['Burkulma', 'Buzu doğrudan cilde koyma; ince bir beze sarıp 15–20 dakika uygula.'],
+          ['Burun kanaması', 'Başını geriye atma; hafifçe öne eğ ve burnunun yumuşak kısmını 10 dakika sık.'],
+          ['Yanık', 'Hafif yanıkta ilk adım, bölgeyi akan serin suyun altında soğutmaktır. Diş macunu ve buz sürme.'],
+          ['Acil durum', 'Nefes almayan biri için ilk adım 112’yi aramaktır. Sakin kal, adresini net söyle.'],
+          ['Kesik', 'Kanayan bölgeye temiz bir bezle doğrudan baskı uygula; bezi kaldırıp kanamayı kontrol etmeye çalışma.'],
+          ['Bayılma', 'Nefes alan ama bayılan kişiyi sırtüstü yatır, bacaklarını hafifçe kaldır; kısa sürede ayılmazsa 112’yi ara.'],
+          ['Yanık', 'Yanıkta oluşan kabarcıkları patlatma; bölgeyi temiz ve nemli bir bezle koru.'],
+          ['İlaç', 'İlaç kararı hekime aittir; bu yüzden asistan da hiçbir durumda ilaç önermez.']
+        ];
+        var d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Istanbul' }));
+        var doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5), today = doy % K.length, cur = today;
+        $('tmon').textContent = d.toLocaleDateString('tr-TR', { month: 'long' });
+        $('tday').textContent = d.getDate();
+        $('twd').textContent = d.toLocaleDateString('tr-TR', { weekday: 'long' });
+        var dots = $('tdots');
+        function show(i, instant) {
+          cur = (i + K.length) % K.length; var t = $('ttxt');
+          function put() { t.textContent = K[cur][1]; $('tcat').textContent = K[cur][0] + (cur === today ? ' · bugün' : ''); t.style.opacity = 1; }
+          if (instant) put(); else { t.style.opacity = 0; setTimeout(put, 180); }
+          Array.prototype.forEach.call(dots.children, function (e, k) { e.classList.toggle('on', k === cur); });
+        }
+        K.forEach(function (_, i) { var e = document.createElement('i'); e.onclick = function () { show(i); }; dots.appendChild(e); });
+        $('tprev').onclick = function () { show(cur - 1); }; $('tnext').onclick = function () { show(cur + 1); };
+        show(today, true);
+      } catch (e) { }
     })();
   </script>
 </body>
