@@ -2271,5 +2271,79 @@ function lookup(k, l) {
 })();
 
 </script>
+  <script>
+/* ===== FİNAL HAFTASI EKLERİ · en sondaki </body> etiketinden hemen önce ===== */
+(function () {
+  function safe(f) { try { f(); } catch (e) { if (window.console) console.error(e); } }
+
+  /* 1) Çeviriler: [TR, EN, DE, RU]. İçerik eklenmeden ÖNCE sözlüğe yazılır */
+  var X = [
+    ['Ortalama puan (0–2)', 'Average score (0–2)', 'Durchschnittspunktzahl (0–2)', 'Средний балл (0–2)'],
+    ['Zor sorulardaki puan (0–2)', 'Score on hard questions (0–2)', 'Punktzahl bei schweren Fragen (0–2)', 'Балл по сложным вопросам (0–2)'],
+    ['Claude Sonnet 5.5 ortalama puan', 'Claude Sonnet 5.5 average score', 'Durchschnittspunktzahl Claude Sonnet 5.5', 'Средний балл Claude Sonnet 5.5'],
+    ['Gemini (Skill v2) ortalama puan', 'Gemini (Skill v2) average score', 'Durchschnittspunktzahl Gemini (Skill v2)', 'Средний балл Gemini (Skill v2)'],
+    ['Test vakası', 'Test cases', 'Testfälle', 'Тестовых случаев'],
+    ['⏱ Yanıt süresi: Gemini ortalama 2,7 sn · Claude 1,04 sn.', '⏱ Response time: Gemini averages 2.7 sec · Claude 1.04 sec.', '⏱ Antwortzeit: Gemini im Schnitt 2,7 s · Claude 1,04 s.', '⏱ Время ответа: Gemini в среднем 2,7 с · Claude 1,04 с.'],
+    ['⚠️ Claude’a sorular tek seferde sorulduğu için bu süre Gemini’ninkiyle karşılaştırılamaz.', '⚠️ Claude was asked all the questions in a single batch, so this time can’t be compared with Gemini’s.', '⚠️ Claude wurden alle Fragen in einem Durchgang gestellt, daher ist diese Zeit nicht mit der von Gemini vergleichbar.', '⚠️ Claude задали все вопросы за один раз, поэтому это время нельзя сравнивать со временем Gemini.'],
+    ['“Claude daha yüksek puan aldı, ama API’si ücretli; uygulamada ücretsiz Gemini (Skill v2) kalıyor. Skill’deki tek bir kural değişikliği zor sorulardaki puanı 1,64’ten 1,79’a çıkardı.”',
+     '“Claude scored higher, but its API is paid; the app keeps using the free Gemini (Skill v2). A single rule change in the Skill raised the score on hard questions from 1.64 to 1.79.”',
+     '„Claude erzielte mehr Punkte, aber seine API ist kostenpflichtig; die App bleibt beim kostenlosen Gemini (Skill v2). Eine einzige Regeländerung im Skill hob die Punktzahl bei schweren Fragen von 1,64 auf 1,79.“',
+     '«Claude набрал больше баллов, но его API платный; в приложении остаётся бесплатный Gemini (Skill v2). Одно изменение правила в Skill подняло балл по сложным вопросам с 1,64 до 1,79.»'],
+    ['Kaynak: Serhat’ın ölçümleri (docs/karsilastirma.md)', 'Source: Serhat’s measurements (docs/karsilastirma.md)', 'Quelle: Serhats Messungen (docs/karsilastirma.md)', 'Источник: измерения Серхата (docs/karsilastirma.md)'],
+    ['Sürüm 1.0', 'Version 1.0', 'Version 1.0', 'Версия 1.0'],
+    ['Eğitici oyunlar, 4 dil, sesli rehber, yeni görünüm, model karşılaştırması.', 'Educational games, 4 languages, voice guide, new look, model comparison.', 'Lehrspiele, 4 Sprachen, Sprachführung, neues Design, Modellvergleich.', 'Обучающие игры, 4 языка, голосовой гид, новый вид, сравнение моделей.']
+  ];
+  window.EN = window.EN || {};
+  window.DRX = window.DRX || {};
+  X.forEach(function (r) { window.EN[r[0]] = r[1]; window.DRX[r[0]] = [r[2], r[3]]; });
+
+  /* ondalık sayılar: İngilizcede nokta, Almanca/Rusçada virgül kalır */
+  [['1,52', '1.52'], ['1,56', '1.56'], ['1,96', '1.96'], ['1,64', '1.64'], ['1,79', '1.79'], ['2,00', '2.00'], ['1,96 / 2', '1.96 / 2'], ['1,56 / 2', '1.56 / 2']].forEach(function (n) {
+    window.EN[n[0]] = n[1]; window.DRX[n[0]] = [n[0], n[0]];
+  });
+
+  /* stil */
+  var css = document.createElement('style');
+  css.textContent =
+    '.result p.gh{margin:10px 0 0;text-align:left;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}' +
+    '.result p.cmt{margin-top:22px;font-size:14.5px;font-weight:600;color:var(--text);line-height:1.55}' +
+    '.result p.cn{margin-top:10px;font-size:12.5px;color:var(--muted)}' +
+    '.mtr i.cl{background:linear-gradient(90deg,#f59e0b,#fcd34d)}';
+  document.head.appendChild(css);
+
+  /* 2) Ölçüm bölümü: Claude karşılaştırması */
+  safe(function () {
+    var r = document.querySelector('#olcum .result'); if (!r) return;
+    r.innerHTML =
+      '<div class="row">' +
+        '<div><strong>1,96 / 2</strong>Claude Sonnet 5.5 ortalama puan</div>' +
+        '<div><strong>1,56 / 2</strong>Gemini (Skill v2) ortalama puan</div>' +
+        '<div><strong>25</strong>Test vakası</div>' +
+      '</div>' +
+      '<div class="mch">' +
+        '<p class="gh">Ortalama puan (0–2)</p>' +
+        '<div><span>Gemini (Skill v1)</span><span class="mtr"><i style="width:76%"></i></span><em>1,52</em></div>' +
+        '<div><span>Gemini (Skill v2)</span><span class="mtr"><i style="width:78%"></i></span><em>1,56</em></div>' +
+        '<div><span>Claude Sonnet 5.5</span><span class="mtr"><i class="cl" style="width:98%"></i></span><em>1,96</em></div>' +
+        '<p class="gh">Zor sorulardaki puan (0–2)</p>' +
+        '<div><span>Gemini (Skill v1)</span><span class="mtr"><i style="width:82%"></i></span><em>1,64</em></div>' +
+        '<div><span>Gemini (Skill v2)</span><span class="mtr"><i style="width:90%"></i></span><em>1,79</em></div>' +
+        '<div><span>Claude Sonnet 5.5</span><span class="mtr"><i class="cl" style="width:100%"></i></span><em>2,00</em></div>' +
+      '</div>' +
+      '<p class="cmt">“Claude daha yüksek puan aldı, ama API’si ücretli; uygulamada ücretsiz Gemini (Skill v2) kalıyor. Skill’deki tek bir kural değişikliği zor sorulardaki puanı 1,64’ten 1,79’a çıkardı.”</p>' +
+      '<p class="cn">⏱ Yanıt süresi: Gemini ortalama 2,7 sn · Claude 1,04 sn.</p>' +
+      '<p class="cn">⚠️ Claude’a sorular tek seferde sorulduğu için bu süre Gemini’ninkiyle karşılaştırılamaz.</p>' +
+      '<p class="cn">Kaynak: Serhat’ın ölçümleri (docs/karsilastirma.md)</p>';
+  });
+
+  /* 3) Sürüm notları: Sürüm 1.0 */
+  safe(function () {
+    var tl = document.querySelector('.tl'); if (!tl || tl.querySelector('.v10')) return;
+    var li = document.createElement('li'); li.className = 'v10';
+    li.innerHTML = '<b>Sürüm 1.0</b><span>Eğitici oyunlar, 4 dil, sesli rehber, yeni görünüm, model karşılaştırması.</span>';
+    tl.appendChild(li);
+  });
+})();
+</script>
 </body>
 </html>
