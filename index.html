@@ -2346,5 +2346,22 @@ function lookup(k, l) {
   });
 })();
 </script>
+  <style>
+.lang-btn .flag, .lang-menu .flag { display: none !important; }
+.nav .btn { white-space: nowrap; }
+</style>
+<script>
+(function () {
+  var re = /[\u{1F1E6}-\u{1F1FF}]{2}\s*/gu;
+  function clean() {
+    document.querySelectorAll('.kb, .lang-menu button').forEach(function (b) {
+      var w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) { if (re.test(n.nodeValue)) { re.lastIndex = 0; n.nodeValue = n.nodeValue.replace(re, ''); } re.lastIndex = 0; }
+    });
+  }
+  clean();
+  setTimeout(clean, 1500);
+})();
+</script>
 </body>
 </html>
